@@ -99,6 +99,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         TraceLog.Write($"[YTDLP] Starting download: {downloadItem.Id}");
 
         downloadItem.Status = DownloadStatus.Started;
+        downloadItem.StatusNote = null;
         downloadItem.StartedAt = DateTime.UtcNow;
         downloadItem.CanStart = false;
         downloadItem.CanPause = true;
@@ -187,6 +188,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         }
 
         downloadItem.Status = DownloadStatus.Started;
+        downloadItem.StatusNote = null;
         downloadItem.CanPause = true;
         downloadItem.CanResume = false;
         downloadItem.CanCancel = true;
@@ -245,6 +247,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         downloadItem.BytesDownloaded = 0;
         downloadItem.TotalBytes = 0;
         downloadItem.ErrorMessage = null;
+        downloadItem.StatusNote = null;
         downloadItem.StartedAt = null;
         downloadItem.CompletedAt = null;
         downloadItem.CanStart = true;
@@ -763,7 +766,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
             // Update download item status to show burn-in is in progress
             downloadItem.Progress = 0;
-            downloadItem.ErrorMessage = "Burning in subtitles...";
+            downloadItem.StatusNote = "Burning in subtitles...";
             _downloadStatusChanged.OnNext(downloadItem);
 
             // Create temporary output path
@@ -774,7 +777,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             {
                 // Map burn-in progress to download progress (0-100)
                 downloadItem.Progress = p * 100;
-                downloadItem.ErrorMessage = $"Burning in subtitles... {downloadItem.Progress:F0}%";
+                downloadItem.StatusNote = $"Burning in subtitles... {downloadItem.Progress:F0}%";
                 _downloadStatusChanged.OnNext(downloadItem);
 
                 if ((int)downloadItem.Progress % 10 == 0) // Log every 10%
@@ -795,7 +798,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             if (!success)
             {
                 TraceLog.Write($"[BURN-IN] Failed to burn in subtitles");
-                downloadItem.ErrorMessage = "Failed to burn in subtitles, continuing with original video";
+                downloadItem.StatusNote = "Subtitles couldn't be burned in (the video was kept without them)";
                 _downloadStatusChanged.OnNext(downloadItem);
 
                 // Clean up temp file if it exists
@@ -863,7 +866,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             }
 
             downloadItem.Progress = 100;
-            downloadItem.ErrorMessage = null;
+            downloadItem.StatusNote = null;
             TraceLog.Write($"[BURN-IN] Subtitle burn-in process completed successfully");
         }
         catch (OperationCanceledException)
@@ -875,7 +878,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         {
             TraceLog.Write($"[BURN-IN] Error during burn-in process: {ex.Message}");
             TraceLog.Write($"[BURN-IN] Stack trace: {ex.StackTrace}");
-            downloadItem.ErrorMessage = $"Subtitle burn-in failed: {ex.Message}";
+            downloadItem.StatusNote = $"Subtitle burn-in failed: {ex.Message}";
             _downloadStatusChanged.OnNext(downloadItem);
             // Don't throw - we have the video, just without burned subtitles
         }
@@ -1357,6 +1360,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             .FirstOrDefault();
     }
 
+    /// <summary>StatusNote prefix used when AI subtitles could not be created.</summary>
+    public const string AiSubtitleFailurePrefix = "AI subtitles not created: ";
+
     private async Task ProcessAiSubtitlesAsync(
         DownloadItem downloadItem,
         FormatProfile profile,
@@ -1375,12 +1381,16 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                     $"{Path.GetFileNameWithoutExtension(videoPath)}.srt");
 
                 TraceLog.Write($"[AI-SUBS] No subtitles from source, generating with Whisper ({language})");
-                downloadItem.ErrorMessage = "Generating AI subtitles...";
+                downloadItem.StatusNote = "Generating AI subtitles...";
                 _downloadStatusChanged.OnNext(downloadItem);
 
+                // Service reports 0-0.2 while downloading the model (first use only),
+                // then Whisper's real percentage mapped to 0.3-0.95
                 var progress = new Progress<double>(p =>
                 {
-                    downloadItem.ErrorMessage = $"Generating AI subtitles... {p * 100:F0}%";
+                    downloadItem.StatusNote = p < 0.2
+                        ? $"Downloading AI subtitle model (one time, ~141 MB)... {p / 0.2 * 100:F0}%"
+                        : $"Generating AI subtitles... {Math.Clamp((p - 0.3) / 0.65, 0, 1) * 100:F0}%";
                     _downloadStatusChanged.OnNext(downloadItem);
                 });
 
@@ -1389,8 +1399,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
                 if (!generated || !File.Exists(subtitlePath))
                 {
-                    TraceLog.Write("[AI-SUBS] Generation failed, keeping video without subtitles");
-                    downloadItem.ErrorMessage = null;
+                    var reason = _subtitleGenerationService.LastFailureReason ?? "unknown error";
+                    TraceLog.Write($"[AI-SUBS] Generation failed ({reason}), keeping video without subtitles");
+                    // Kept on the card after completion; the dashboard also shows a warning
+                    downloadItem.StatusNote = $"{AiSubtitleFailurePrefix}{reason}";
                     return;
                 }
             }
@@ -1398,7 +1410,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             // yt-dlp embedding was disabled for this download, so embed ourselves when asked
             if (profile.SubtitleStyle == SubtitleStyle.Embedded)
             {
-                downloadItem.ErrorMessage = "Embedding subtitles...";
+                downloadItem.StatusNote = "Embedding subtitles...";
                 _downloadStatusChanged.OnNext(downloadItem);
 
                 if (await _subtitleBurnInService.EmbedSubtitlesAsync(videoPath, subtitlePath, cancellationToken))
@@ -1407,7 +1419,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 }
             }
 
-            downloadItem.ErrorMessage = null;
+            downloadItem.StatusNote = null;
         }
         catch (OperationCanceledException)
         {
@@ -1417,7 +1429,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         {
             // Subtitles are best-effort; never fail a finished download because of them
             TraceLog.Write($"[AI-SUBS] Error: {ex.Message}");
-            downloadItem.ErrorMessage = null;
+            downloadItem.StatusNote = $"{AiSubtitleFailurePrefix}{ex.Message}";
         }
     }
 

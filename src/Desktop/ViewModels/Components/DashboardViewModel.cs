@@ -31,6 +31,7 @@ public partial class DashboardViewModel : ViewModelBase
     private readonly SettingsService _settingsService;
     private readonly IDownloadService _downloadService;
     private readonly IQueryResolver _queryResolver;
+    private readonly SystemNotificationService _systemNotifications;
     private readonly DisposableCollector _eventRoot = new();
 
     public DashboardViewModel(
@@ -39,7 +40,8 @@ public partial class DashboardViewModel : ViewModelBase
         DialogManager dialogManager,
         SettingsService settingsService,
         IDownloadService downloadService,
-        IQueryResolver queryResolver
+        IQueryResolver queryResolver,
+        SystemNotificationService systemNotifications
     )
     {
         _viewModelManager = viewModelManager;
@@ -48,6 +50,7 @@ public partial class DashboardViewModel : ViewModelBase
         _settingsService = settingsService;
         _downloadService = downloadService;
         _queryResolver = queryResolver;
+        _systemNotifications = systemNotifications;
 
         // Explicitly initialize IsBusy to false
         IsBusy = false;
@@ -81,8 +84,35 @@ public partial class DashboardViewModel : ViewModelBase
             if (!_completionHandled.Add(downloadItem.Id))
                 return;
 
+            // AI subtitles are best-effort: the video is kept, but say why subtitles are missing
+            var aiSubtitleProblem =
+                downloadItem.StatusNote?.StartsWith(
+                    Core.Services.YtDlpDownloadService.AiSubtitleFailurePrefix,
+                    StringComparison.Ordinal
+                ) == true
+                    ? downloadItem.StatusNote
+                    : null;
+            if (aiSubtitleProblem != null)
+                _snackbarManager.NotifyWarning($"{downloadItem.Title}: {aiSubtitleProblem}");
+
             if (_settingsService.NotifyOnComplete)
-                _snackbarManager.NotifySuccess($"Downloaded: {downloadItem.Title}");
+            {
+                // Windows notification only when the user is in another app; in-app message
+                // when the app is in front (a toast for the window you're looking at is noise).
+                if (SystemNotificationService.IsAppInForeground())
+                {
+                    if (aiSubtitleProblem == null)
+                        _snackbarManager.NotifySuccess($"Downloaded: {downloadItem.Title}");
+                }
+                else
+                {
+                    var body =
+                        aiSubtitleProblem == null
+                            ? downloadItem.Title
+                            : $"{downloadItem.Title}\n{aiSubtitleProblem}";
+                    _ = _systemNotifications.ShowDownloadCompleteAsync(body, downloadItem.FilePath);
+                }
+            }
 
             if (_settingsService.OpenFolderAfterDownload)
             {
@@ -184,6 +214,9 @@ public partial class DashboardViewModel : ViewModelBase
             return;
         }
 
+        // Once per new app version, ask about notifications before the first download starts
+        await AskAboutNotificationsOnceAsync();
+
         TraceLog.Write("[DEBUG] ProcessQueryAsync: Starting");
         TraceLog.Write($"[DEBUG] IsBusy before: {IsBusy}");
         IsBusy = true;
@@ -233,6 +266,50 @@ public partial class DashboardViewModel : ViewModelBase
             TraceLog.Write($"[DEBUG] Finally block: Setting IsBusy to false");
             IsBusy = false;
             TraceLog.Write($"[DEBUG] IsBusy after finally: {IsBusy}");
+        }
+    }
+
+    /// <summary>
+    /// Asks "Turn on download notifications?" the first time the user starts a download in
+    /// each new version of the app (never at startup). Not now turns notifications off.
+    /// </summary>
+    private async Task AskAboutNotificationsOnceAsync()
+    {
+        if (!_systemNotifications.IsSupported)
+            return;
+        if (_settingsService.NotificationPromptVersion == Program.VersionString)
+            return;
+
+        // Record first so the question can't repeat even if the dialog is interrupted
+        _settingsService.NotificationPromptVersion = Program.VersionString;
+        _settingsService.Save();
+
+        var prompt = new MessageBoxViewModel
+        {
+            Title = "Get notified when downloads finish?",
+            Message =
+                "Turn on Windows notifications to know the moment a download is done, even "
+                + "while you're in another app. Each notification has Open file and Show in "
+                + "folder buttons.\n\n"
+                + "You can change this any time in Settings › Downloads › Notify When Done.",
+            PrimaryButtonText = "Turn On",
+            SecondaryButtonText = "Not now",
+        };
+
+        var turnOn = await _dialogManager.ShowDialogAsync(prompt) == true;
+        _settingsService.NotifyOnComplete = turnOn;
+        _settingsService.Save();
+        TraceLog.Write($"[NOTIFY] Notification prompt answered: {(turnOn ? "on" : "off")}");
+
+        if (turnOn)
+        {
+            // Registers the app with Windows' notification system now, not on first use
+            if (_systemNotifications.EnsureInitialized())
+                _snackbarManager.NotifySuccess("Notifications are on");
+            else
+                _snackbarManager.NotifyWarning(
+                    "Windows notifications aren't available on this PC; you'll see in-app messages instead"
+                );
         }
     }
 
@@ -1002,6 +1079,15 @@ public partial class DashboardViewModel : ViewModelBase
     /// <summary>
     /// Opens a URL in the default browser (cross-platform)
     /// </summary>
+    [RelayCommand]
+    private void OpenHelpCenter() => OpenUrl(TutorialViewModel.HelpCenterUrl);
+
+    [RelayCommand]
+    private void OpenTerms() => OpenUrl(TutorialViewModel.TermsUrl);
+
+    [RelayCommand]
+    private void OpenPrivacy() => OpenUrl(TutorialViewModel.PrivacyUrl);
+
     private static void OpenUrl(string url)
     {
         try

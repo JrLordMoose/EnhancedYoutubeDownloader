@@ -284,8 +284,9 @@
                                     <StackPanel Grid.Column="0" Spacing="4">
                                         <TextBlock Text="AI Subtitle Generation (Experimental)"
                                                   FontSize="14"/>
-                                        <TextBlock Text="Generate subtitles using AI when not available"
+                                        <TextBlock Text="When a video has no subtitles, create them on your PC with OpenAI Whisper (downloads a ~141 MB model once; slower than downloading)"
                                                   FontSize="12"
+                                                  TextWrapping="Wrap"
                                                   Foreground="{DynamicResource AppSecondaryTextBrush}"/>
                                     </StackPanel>
                                     <ToggleSwitch Grid.Column="1"
@@ -378,14 +379,35 @@
                                     <StackPanel Grid.Column="0" Spacing="4">
                                         <TextBlock Text="Notify When Done"
                                                   FontSize="14"/>
-                                        <TextBlock Text="Show a notification when each download finishes"
+                                        <TextBlock Text="Windows notification when a download finishes while you're in another app"
                                                   FontSize="12"
+                                                  TextWrapping="Wrap"
                                                   Foreground="{DynamicResource AppSecondaryTextBrush}"/>
                                     </StackPanel>
                                     <ToggleSwitch Grid.Column="1"
                                                  IsChecked="{Binding Settings.NotifyOnComplete, Mode=TwoWay}"
                                                  VerticalAlignment="Center"/>
                                 </Grid>
+                                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,-4,0,0">
+                                    <Button Content="Send test notification"
+                                            Command="{Binding SendTestNotificationCommand}"
+                                            Theme="{DynamicResource MaterialOutlineButton}"
+                                            Padding="12,4"
+                                            FontSize="12"/>
+                                    <Button Content="Windows notification settings ›"
+                                            Command="{Binding OpenWindowsNotificationSettingsCommand}"
+                                            Theme="{DynamicResource MaterialFlatButton}"
+                                            Foreground="{DynamicResource AppAccentTextBrush}"
+                                            Padding="4,4"
+                                            FontSize="12"
+                                            Cursor="Hand"
+                                            ToolTip.Tip="Sounds, banners and Do not disturb are controlled by Windows"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding NotificationTestStatus}"
+                                           IsVisible="{Binding NotificationTestStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
                             </StackPanel>
 
                             <Separator Background="{DynamicResource MaterialDesignDivider}"/>
@@ -708,6 +730,23 @@
                                                     Padding="0"
                                                     Cursor="Hand"
                                                     ToolTip.Tip="https://www.thiinkmediagraphics.com/"/>
+                                            <!-- Legal links -->
+                                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                                <Button Content="Terms of Use"
+                                                        Command="{Binding OpenTermsCommand}"
+                                                        Theme="{DynamicResource MaterialFlatButton}"
+                                                        Foreground="{DynamicResource AppSecondaryTextBrush}"
+                                                        FontSize="12"
+                                                        Padding="0"
+                                                        Cursor="Hand"/>
+                                                <Button Content="Privacy Policy"
+                                                        Command="{Binding OpenPrivacyCommand}"
+                                                        Theme="{DynamicResource MaterialFlatButton}"
+                                                        Foreground="{DynamicResource AppSecondaryTextBrush}"
+                                                        FontSize="12"
+                                                        Padding="0"
+                                                        Cursor="Hand"/>
+                                            </StackPanel>
                                         </StackPanel>
 
                                         <Separator Background="{DynamicResource MaterialDesignDivider}"/>

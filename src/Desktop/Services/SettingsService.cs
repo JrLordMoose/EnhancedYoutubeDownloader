@@ -152,13 +152,23 @@ public partial class SettingsService : SettingsBase, INotifyPropertyChanged
 
     private bool _notifyOnComplete = true;
 
-    /// <summary>Show a notification when a download finishes.</summary>
+    /// <summary>
+    /// Notify when a download finishes: a Windows notification while the app is in the
+    /// background, an in-app message while it's in front.
+    /// </summary>
     [DefaultValue(true)]
     public bool NotifyOnComplete
     {
         get => _notifyOnComplete;
         set => SetField(ref _notifyOnComplete, value);
     }
+
+    /// <summary>
+    /// App version (x.y.z) in which the "turn on notifications?" question was last asked.
+    /// The question is asked once per new version, on the first download in that version.
+    /// </summary>
+    [DefaultValue("")]
+    public string NotificationPromptVersion { get; set; } = string.Empty;
 
     private string _defaultDownloadPath = string.Empty;
 

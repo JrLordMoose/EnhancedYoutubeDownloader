@@ -45,7 +45,7 @@ Name: "desktopuninstall"; Description: "Create desktop uninstaller shortcut%n(Yo
 Name: "launchafterinstall"; Description: "Launch {#MyAppName} after installation"; GroupDescription: "Post-installation:"; Flags: checkedonce
 
 [Files]
-Source: "src\Desktop\bin\Release\net9.0\win-x64\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "src\Desktop\bin\Release\net9.0-windows10.0.17763.0\win-x64\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]

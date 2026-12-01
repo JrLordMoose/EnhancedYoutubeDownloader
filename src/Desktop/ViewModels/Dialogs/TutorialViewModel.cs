@@ -20,6 +20,14 @@ public partial class TutorialViewModel : DialogViewModelBase
 
     public const string CreatorSiteUrl = "https://www.thiinkmediagraphics.com/";
 
+    // Notion Help Center (published to the web by Thiink Media Graphics)
+    public const string HelpCenterUrl =
+        "https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2";
+    public const string TermsUrl =
+        "https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5";
+    public const string PrivacyUrl =
+        "https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9";
+
     public string Title => "How to Use Enhanced YouTube Downloader";
 
     public TutorialViewModel()
@@ -35,6 +43,15 @@ public partial class TutorialViewModel : DialogViewModelBase
 
     [RelayCommand]
     private void OpenCreatorSite() => OpenUrl(CreatorSiteUrl);
+
+    [RelayCommand]
+    private void OpenHelpCenter() => OpenUrl(HelpCenterUrl);
+
+    [RelayCommand]
+    private void OpenTerms() => OpenUrl(TermsUrl);
+
+    [RelayCommand]
+    private void OpenPrivacy() => OpenUrl(PrivacyUrl);
 
     [RelayCommand]
     private void CloseDialog()

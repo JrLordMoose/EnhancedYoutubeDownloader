@@ -12,11 +12,14 @@ using EnhancedYoutubeDownloader.Core.Utils;
 /// </summary>
 public class SubtitleGenerationService : ISubtitleGenerationService, IDisposable
 {
-    private const string ModelName = "ggml-base.bin"; // 74MB base model
+    // OpenAI Whisper "base" (multilingual), whisper.cpp GGML format: 147,951,465 bytes (~141 MB)
+    private const string ModelName = "ggml-base.bin";
     private readonly string _modelDirectory;
     private readonly ISubtitleBurnInService _ffmpeg;
     private WhisperFactory? _whisperFactory;
     private bool _disposed;
+
+    public string? LastFailureReason { get; private set; }
 
     public SubtitleGenerationService(ISubtitleBurnInService ffmpeg)
     {
@@ -34,46 +37,54 @@ public class SubtitleGenerationService : ISubtitleGenerationService, IDisposable
         IProgress<double>? progress = null,
         CancellationToken cancellationToken = default)
     {
+        LastFailureReason = null;
+        var stage = "preparing";
         try
         {
             if (!File.Exists(videoFilePath))
             {
-                throw new FileNotFoundException($"Video file not found: {videoFilePath}");
+                LastFailureReason = "the downloaded video file couldn't be found";
+                return false;
             }
 
-            // Ensure model is downloaded
-            progress?.Report(0.05);
+            // Ensure model is downloaded (progress 0.0 - 0.2)
+            progress?.Report(0.0);
             if (!await IsModelAvailableAsync())
             {
+                stage = "model";
                 await DownloadModelAsync(new Progress<double>(p => progress?.Report(p * 0.2)), cancellationToken);
             }
 
             progress?.Report(0.2);
 
             // Initialize Whisper factory if not already done
+            stage = "load";
             var modelPath = Path.Combine(_modelDirectory, ModelName);
             _whisperFactory ??= WhisperFactory.FromPath(modelPath);
 
-            progress?.Report(0.25);
-
-            // Create processor with language settings
+            // Create processor with language settings. Whisper reports real progress in
+            // percent; map it to 0.3 - 0.95 of the overall bar.
             using var processor = _whisperFactory.CreateBuilder()
                 .WithLanguage(string.IsNullOrWhiteSpace(language) ? "auto" : language)
+                .WithProgressHandler(percent => progress?.Report(0.3 + Math.Clamp(percent, 0, 100) / 100.0 * 0.65))
                 .Build();
-
-            progress?.Report(0.3);
 
             var subtitles = new List<SubtitleSegment>();
             var totalSegments = 0;
-            var processedSegments = 0;
 
             // Whisper only accepts 16 kHz mono PCM WAV, so extract that from the video first
+            stage = "audio";
+            progress?.Report(0.25);
             var wavPath = Path.Combine(Path.GetTempPath(), $"eyd-whisper-{Guid.NewGuid():N}.wav");
             if (!await _ffmpeg.ExtractWavAudioAsync(videoFilePath, wavPath, cancellationToken))
             {
                 TraceLog.Write("[AI-SUBS] Audio extraction failed");
+                LastFailureReason = "the video's audio couldn't be read";
                 return false;
             }
+
+            stage = "transcribe";
+            progress?.Report(0.3);
 
             try
             {
@@ -89,12 +100,6 @@ public class SubtitleGenerationService : ISubtitleGenerationService, IDisposable
                         EndTime = segment.End,
                         Text = segment.Text.Trim()
                     });
-
-                    processedSegments++;
-
-                    // Report progress (30% to 90% during processing)
-                    var processingProgress = 0.3 + (processedSegments * 0.6 / Math.Max(totalSegments, 1));
-                    progress?.Report(Math.Min(processingProgress, 0.9));
                 }
             }
             finally
@@ -103,11 +108,12 @@ public class SubtitleGenerationService : ISubtitleGenerationService, IDisposable
                     File.Delete(wavPath);
             }
 
-            progress?.Report(0.9);
+            progress?.Report(0.95);
 
             if (subtitles.Count == 0)
             {
                 TraceLog.Write("[AI-SUBS] Whisper produced no speech segments");
+                LastFailureReason = "no speech was found in the video";
                 return false;
             }
 
@@ -123,7 +129,14 @@ public class SubtitleGenerationService : ISubtitleGenerationService, IDisposable
         }
         catch (Exception ex)
         {
-            TraceLog.Write($"Failed to generate subtitles: {ex.Message}");
+            TraceLog.Write($"Failed to generate subtitles ({stage}): {ex.Message}");
+            LastFailureReason = stage switch
+            {
+                "model" => "the AI model (~141 MB) couldn't be downloaded. Check your internet connection and try again",
+                "load" => @"the AI model couldn't be loaded. Delete %AppData%\EnhancedYoutubeDownloader\WhisperModels and try again",
+                "audio" => "the video's audio couldn't be read",
+                _ => $"transcription failed ({ex.Message})",
+            };
             return false;
         }
     }

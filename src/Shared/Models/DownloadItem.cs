@@ -54,6 +54,14 @@ public partial class DownloadItem : ObservableObject
     [ObservableProperty]
     private DateTime? _completedAt;
 
+    /// <summary>
+    /// Extra status shown on the card: a post-processing step while running (e.g. "Generating
+    /// AI subtitles... 40%") or a warning kept after completion (e.g. AI subtitles failed).
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FormattedProgressInfo))]
+    private string? _statusNote;
+
     /// <summary>True while a started download waits for a free slot (Parallel downloads limit).</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(FormattedProgressInfo))]
@@ -134,6 +142,9 @@ public partial class DownloadItem : ObservableObject
                 ? "Paused"
                 : Status == DownloadStatus.Completed
                     ? $"100.0% • {FormattedDuration} • {FormatBytes(TotalBytes > 0 ? TotalBytes : BytesDownloaded)}"
+                      + (string.IsNullOrWhiteSpace(StatusNote) ? string.Empty : $" • {StatusNote}")
+                    : Status == DownloadStatus.Started && !string.IsNullOrWhiteSpace(StatusNote)
+                        ? StatusNote!
                     : Status == DownloadStatus.Queued
                         ? "Queued: press Start to download"
                     : Status == DownloadStatus.Canceled

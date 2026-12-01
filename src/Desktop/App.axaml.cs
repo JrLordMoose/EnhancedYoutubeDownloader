@@ -133,6 +133,7 @@ public class App : Application, IDisposable
             );
         });
         services.AddSingleton<INotificationService, NotificationService>();
+        services.AddSingleton<SystemNotificationService>();
         services.AddSingleton<IQueryResolver, QueryResolver>();
         services.AddSingleton<IDependencyValidator, DependencyValidator>();
 

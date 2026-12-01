@@ -20,6 +20,22 @@
         <converters:PlatformToIconConverter x:Key="PlatformToIconConverter"/>
     </Window.Resources>
 
+    <Window.Styles>
+        <!-- Muted footer links: secondary text colour reads well on light and dark themes -->
+        <Style Selector="Button.footerLink">
+            <Setter Property="Foreground" Value="{DynamicResource AppSecondaryTextBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Opacity" Value="0.85"/>
+        </Style>
+        <Style Selector="Button.footerLink:pointerover">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+    </Window.Styles>
+
     <Design.DataContext>
         <vm:MainViewModel />
     </Design.DataContext>
@@ -29,6 +45,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
@@ -287,6 +304,34 @@
                                           LoadingSubtext="Please wait while we fetch video information"/>
             </Grid>
         </Grid>
+
+        <!-- Footer: help and legal links (muted, unobtrusive) -->
+        <Border Grid.Row="2"
+                BorderBrush="{DynamicResource MaterialDividerBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="12,2">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           Text="Created by Mustapha C.A Jr · Thiink Media Graphics"
+                           FontSize="11"
+                           Opacity="0.85"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Classes="footerLink" Theme="{DynamicResource MaterialFlatButton}" Content="Help Center"
+                            Command="{Binding Dashboard.OpenHelpCenterCommand}"/>
+                    <TextBlock Text="·" FontSize="11" VerticalAlignment="Center" Opacity="0.6"
+                               Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                    <Button Classes="footerLink" Theme="{DynamicResource MaterialFlatButton}" Content="Terms of Use"
+                            Command="{Binding Dashboard.OpenTermsCommand}"/>
+                    <TextBlock Text="·" FontSize="11" VerticalAlignment="Center" Opacity="0.6"
+                               Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                    <Button Classes="footerLink" Theme="{DynamicResource MaterialFlatButton}" Content="Privacy Policy"
+                            Command="{Binding Dashboard.OpenPrivacyCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
 
         <!-- Snackbar Host (Bottom Center): sized to its content so it only covers the
              snackbars themselves and their Close/action buttons stay clickable -->

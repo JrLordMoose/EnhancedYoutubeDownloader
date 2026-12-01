@@ -181,6 +181,11 @@
                                                Text="Select any title or error message, then right-click › Copy (or Ctrl+C) to share it in a bug report."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Notifications"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="Turn on Notify When Done to get a Windows notification, with Open file and Show in folder buttons, when a download finishes while you're in another app. Settings › Downloads has a test button."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Updates"/>
                                     <TextBlock Grid.Column="1" Classes="body"
                                                Text="When a new version is out, the app asks at startup. Update Now shows a progress window, then the app closes, installs and reopens by itself. Later installs it the next time you close the app. To check any time: Settings › General › Check for updates now."/>
@@ -220,7 +225,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Subtitles"/>
-                                    <TextBlock Grid.Column="1" Classes="body" Text="Download subtitles in your language as Embedded (toggle in your player), Burned-In (always visible) or a separate .srt file. AI Subtitles create them with Whisper when a video has none (slower; downloads a ~74 MB model once)."/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Download subtitles in your language as Embedded (toggle in your player), Burned-In (always visible) or a separate .srt file. AI Subtitles create them on your PC with OpenAI's Whisper when a video has none (slower; downloads a ~141 MB model once)."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Tags"/>
@@ -228,7 +233,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Behavior"/>
-                                    <TextBlock Grid.Column="1" Classes="body" Text="Auto-start downloads, open the folder when one finishes, and show a notification when done."/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Auto-start downloads, open the folder when one finishes, and Notify When Done (a Windows notification while you're in another app)."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Storage"/>
@@ -283,6 +288,14 @@
                                 <TextBlock Text="🐞  Report a Bug / Suggest" FontSize="14"/>
                             </Button>
                         </Grid>
+                        <Button Classes="Outline"
+                                Height="44"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Command="{Binding OpenHelpCenterCommand}"
+                                ToolTip.Tip="Tutorials, settings explained, glossary and FAQ">
+                            <TextBlock Text="📖  Help Center: tutorials, glossary and FAQ" FontSize="14"/>
+                        </Button>
                     </StackPanel>
 
                     <!-- ===== About / credit ===== -->
@@ -299,6 +312,22 @@
                                     Padding="0"
                                     Cursor="Hand"
                                     ToolTip.Tip="https://www.thiinkmediagraphics.com/"/>
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <Button Content="Terms of Use"
+                                        Command="{Binding OpenTermsCommand}"
+                                        Theme="{DynamicResource MaterialFlatButton}"
+                                        Foreground="{DynamicResource AppSecondaryTextBrush}"
+                                        FontSize="12"
+                                        Padding="0"
+                                        Cursor="Hand"/>
+                                <Button Content="Privacy Policy"
+                                        Command="{Binding OpenPrivacyCommand}"
+                                        Theme="{DynamicResource MaterialFlatButton}"
+                                        Foreground="{DynamicResource AppSecondaryTextBrush}"
+                                        FontSize="12"
+                                        Padding="0"
+                                        Cursor="Hand"/>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
 

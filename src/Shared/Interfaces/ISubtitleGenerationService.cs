@@ -22,6 +22,12 @@ public interface ISubtitleGenerationService
         CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Plain-language reason the last <see cref="GenerateSubtitlesAsync"/> call returned false
+    /// (for example "no speech was found"), or null after a success.
+    /// </summary>
+    string? LastFailureReason { get; }
+
+    /// <summary>
     /// Checks if the Whisper model is downloaded and ready
     /// </summary>
     /// <returns>True if model is available, false otherwise</returns>

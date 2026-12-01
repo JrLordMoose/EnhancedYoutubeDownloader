@@ -5,6 +5,8 @@
 > 📬 **Get notified of new releases:** [Sign up for update emails](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform). We'll email you directly from **Thiink Media Graphics** whenever a new version is out.
 >
 > 🐞 **Found a bug or have an idea?** Tell us on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform). Your reports shape the next release.
+>
+> 📖 **New to the app?** The [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2) has tutorials, every setting explained, a glossary and an FAQ.
 
 A free, open-source Windows app for downloading videos and audio from YouTube, TikTok, X / Twitter, Facebook and 1,800+ other sites, with a clean queue, subtitles, MP3 export and automatic updates.
 
@@ -44,7 +46,8 @@ The landing page has the download button, screenshots, an install walkthrough an
 - 🚀 **Multi-Platform Downloads** - YouTube, TikTok, X/Twitter, Facebook, Dailymotion, SoundCloud and 1,800+ sites via yt-dlp, with real titles and thumbnails (Instagram, Reddit and Vimeo need a cookies.txt)
 - 🚀 **Automatic Updates** - Prompted on startup with a progress window, or check any time from Settings › General › Check for updates now (Windows)
 - 🚀 **Light and Dark Themes** - Follows Windows automatically or pick one
-- 🚀 **Better Feedback** - Notifications when downloads finish, selectable/copyable text, a built-in How-to-Use guide
+- 🚀 **Windows Notifications** - Get notified when a download finishes while you're in another app, with **Open file** and **Show in folder** buttons (opt-in)
+- 🚀 **Better Feedback** - Selectable/copyable text, a built-in How-to-Use guide and a [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 - 🚀 **Performance Optimization** - Parallel downloads and retry logic
 
 ## 📘 How to Use
@@ -76,9 +79,9 @@ Click **Tutorial** in the app any time for the full guide.
 | **Downloads** | Parallel Downloads | How many download at once (the rest wait in line) |
 | | Default Quality / Format / MP3 Quality | What the download window starts with; MP3 Quality sets the audio bitrate (Best VBR, 320, 192, 128 kbps) |
 | | Subtitles / Subtitle Language / Style | Download subtitles in your language: **Embedded** (toggle in your player), **Burned-In** (always visible) or a separate **.srt** file |
-| | AI Subtitles | Creates subtitles with Whisper when a video has none (slower; downloads a ~74 MB model once) |
+| | AI Subtitles | Creates subtitles on your PC with OpenAI Whisper ("base" model) when a video has none. Slower than downloading; downloads a ~141 MB model once, then works offline. Shows real progress and tells you if it fails |
 | | Tags | Adds title, artist and cover art to the file |
-| | Auto-start / Open Folder / Notify When Done | Start downloads right away, open the folder when one finishes, show a notification |
+| | Auto-start / Open Folder / Notify When Done | Start downloads right away, open the folder when one finishes, and get a Windows notification while you're in another app. **Send test notification** and **Windows notification settings** sit right below it |
 | | Storage | Default download folder, and where the app keeps its cache (restart after changing) |
 | **Advanced** | Authentication | A **cookies.txt** file for sites that need sign-in (recommended), or browser cookies (only Firefox works on Windows). See the [Cookies Guide](COOKIES_GUIDE.md). |
 | | Cache Management | Shows the size of saved video info and clears it |
@@ -312,6 +315,14 @@ src/
 
 - **Mustapha C.A Jr** - Creator and developer
 - **[Thiink Media Graphics](https://www.thiinkmediagraphics.com/)** ([ThiinkMG](https://github.com/ThiinkMG) on GitHub) - Design, graphics and landing page
+
+## Terms of Use & Privacy
+
+**In short:** the app is free and open source, has no accounts, ads, analytics or telemetry, and keeps your downloads, settings and cookies on your computer. Use it only for content you have the right to download and follow each site's rules.
+
+- 📜 [Terms of Use](https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5)
+- 🔒 [Privacy Policy](https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9)
+- 📖 [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 
 ## License
 

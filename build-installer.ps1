@@ -27,7 +27,7 @@ Write-Host ""
 # Define paths
 $ProjectRoot = $PSScriptRoot
 $ProjectFile = Join-Path $ProjectRoot "src\Desktop\EnhancedYoutubeDownloader.csproj"
-$PublishDir = Join-Path $ProjectRoot "src\Desktop\bin\$Configuration\net9.0\win-x64\publish"
+$PublishDir = Join-Path $ProjectRoot "src\Desktop\bin\$Configuration\net9.0-windows10.0.17763.0\win-x64\publish"
 $ReleaseDir = Join-Path $ProjectRoot "release"
 $InnoSetupScript = Join-Path $ProjectRoot "setup.iss"
 

@@ -185,9 +185,11 @@ public partial class SettingsViewModel : DialogViewModelBase
         DialogManager dialogManager,
         ViewModelManager viewModelManager,
         ICacheService cacheService,
-        UpdateCoordinator updateCoordinator
+        UpdateCoordinator updateCoordinator,
+        SystemNotificationService systemNotifications
     )
     {
+        _systemNotifications = systemNotifications;
         _settings = settingsService;
         _dialogManager = dialogManager;
         _viewModelManager = viewModelManager;
@@ -282,6 +284,29 @@ public partial class SettingsViewModel : DialogViewModelBase
 
     [RelayCommand]
     private void OpenCreatorSite() => OpenUrl(TutorialViewModel.CreatorSiteUrl);
+
+    [RelayCommand]
+    private void OpenTerms() => OpenUrl(TutorialViewModel.TermsUrl);
+
+    [RelayCommand]
+    private void OpenPrivacy() => OpenUrl(TutorialViewModel.PrivacyUrl);
+
+    private readonly SystemNotificationService _systemNotifications;
+
+    [ObservableProperty]
+    private string? _notificationTestStatus;
+
+    [RelayCommand]
+    private async Task SendTestNotificationAsync()
+    {
+        NotificationTestStatus = await _systemNotifications.SendTestAsync()
+            ? "Sent. If you don't see it, check Windows notification settings and Do not disturb."
+            : "Windows notifications aren't available on this PC.";
+    }
+
+    [RelayCommand]
+    private void OpenWindowsNotificationSettings() =>
+        SystemNotificationService.OpenWindowsNotificationSettings();
 
     private static void OpenUrl(string url)
     {
