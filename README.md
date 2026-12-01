@@ -126,7 +126,7 @@ The app checks for updates at startup and asks **Update Now / Later**. Update No
 
 #### Windows
 Download and run the installer:
-1. **[Download EnhancedYoutubeDownloader-Setup-v0.4.14.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.4.14/EnhancedYoutubeDownloader-Setup-v0.4.14.exe)** (~93 MB)
+1. **[Download EnhancedYoutubeDownloader-Setup-v0.4.15.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.4.15/EnhancedYoutubeDownloader-Setup-v0.4.15.exe)** (~93 MB)
 2. Run the installer and follow the setup wizard
 
 **⚠️ Windows SmartScreen Warning**
@@ -274,7 +274,7 @@ dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r win-x6
 # 2. Build installer with Inno Setup
 "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
 
-# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.4.14.exe
+# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.4.15.exe
 ```
 
 **Installer Features:**
