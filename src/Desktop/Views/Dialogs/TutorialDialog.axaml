@@ -127,7 +127,7 @@
                                 <Border Grid.RowSpan="2" Classes="badge" Margin="0,0,12,0"><TextBlock Text="3"/></Border>
                                 <TextBlock Grid.Column="1" Classes="heading" Text="Manage your downloads"/>
                                 <TextBlock Grid.Column="1" Grid.Row="1" Classes="body" Margin="0,4,0,0"
-                                           Text="Each download shows progress, speed and time left. Pause stops it; Resume starts that download again from the beginning. Cancel stops it, Restart downloads it again, Open shows the finished file in its folder, and Delete removes it from the list (your saved file stays)."/>
+                                           Text="Each download shows progress, speed and time left. Pause stops it; Resume starts that download again from the beginning. Cancel stops it, Restart downloads it again, Link shows the original video link to copy or open, Open shows the finished file in its folder, and Delete removes it from the list (your saved file stays)."/>
                             </Grid>
                         </Border>
 
@@ -237,7 +237,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Storage"/>
-                                    <TextBlock Grid.Column="1" Classes="body" Text="Default download folder, and where the app keeps its cache (restart after changing)."/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Default download folder (the app also asks once after each update), and where it keeps its cache (restart after changing)."/>
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -258,8 +258,8 @@
                                     <TextBlock Grid.Column="1" Classes="body" Text="Where the app is installed (updates go here). Open it in Explorer or run the uninstaller."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
-                                    <TextBlock Classes="label" Text="Reset / About"/>
-                                    <TextBlock Grid.Column="1" Classes="body" Text="Restore every setting to its default, see your version, and check for updates."/>
+                                    <TextBlock Classes="label" Text="Startup, Reset, About"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Optionally ask for the download folder every time the app opens (off by default). Reset restores every setting and asks the first-run questions again. About shows your version and checks for updates."/>
                                 </Grid>
                             </StackPanel>
                         </Border>

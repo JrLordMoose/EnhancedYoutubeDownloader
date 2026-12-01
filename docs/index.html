@@ -243,6 +243,30 @@
                 "@type": "Answer",
                 "text": "Yes, Enhanced YouTube Downloader supports both subtitle downloading and professional burned-in subtitles. The burned-in subtitles feature Netflix-style formatting with proper styling, black backgrounds, and perfect positioning, removing all WebVTT formatting codes."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I change where my downloads are saved?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The app asks where to save downloads the first time you open each new version. Change it any time in Settings > Downloads > Default Download Location, or turn on Settings > Advanced > Ask for download folder at startup to be asked every time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I copy or open the original video link?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click Link on any download to copy the video's address or open the original video on its site."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why don't I see notification pop-ups?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Turn on Settings > Downloads > Notify When Done and use Send test notification. If notifications reach the Windows notification center without popping up, Windows Do not disturb is on: turn it off or make the app a priority app."
+              }
             }
           ]
         }
@@ -383,7 +407,7 @@
                         </svg>
                     </div>
                     <h3>Unified Queue</h3>
-                    <p>Every download in one list with progress, Open, Restart and Delete, plus up to 10 downloads at the same time.</p>
+                    <p>Every download in one list with progress, Link, Open, Restart and Delete, plus up to 10 downloads at the same time. Link copies the video's address or opens the original video.</p>
                 </div>
 
                 <div class="feature-card">
@@ -466,14 +490,24 @@
                     <p>Pick quality, format and where to save</p>
                     <span class="expand-icon" aria-hidden="true">🔍</span>
                 </div>
+                <div class="screenshot-card" onclick="openLightbox('images/app-video-link.png', 'Copy or open the original link')">
+                    <img src="images/app-video-link.png" alt="Video link box with the original YouTube link, Copy Link and Open original video" loading="lazy" width="1186" height="793">
+                    <p>Copy or open the original video link</p>
+                    <span class="expand-icon" aria-hidden="true">🔍</span>
+                </div>
+                <div class="screenshot-card" onclick="openLightbox('images/app-folder-prompt.png', 'Choose your download folder')">
+                    <img src="images/app-folder-prompt.png" alt="Where should your downloads be saved? prompt with Keep This Folder and Choose Folder" loading="lazy" width="1186" height="793">
+                    <p>Pick where downloads are saved</p>
+                    <span class="expand-icon" aria-hidden="true">🔍</span>
+                </div>
                 <div class="screenshot-card" onclick="openLightbox('images/app-tutorial.png', 'Built-in tutorial')">
                     <img src="images/app-tutorial.png" alt="How to Use tutorial dialog with numbered Quick Start steps" loading="lazy" width="1186" height="793">
                     <p>A built-in guide to every feature</p>
                     <span class="expand-icon" aria-hidden="true">🔍</span>
                 </div>
-                <div class="screenshot-card" onclick="openLightbox('images/app-settings-downloads.png', 'Download settings')">
-                    <img src="images/app-settings-downloads.png" alt="Settings Downloads tab with parallel downloads, default quality, format, MP3 quality and subtitles" loading="lazy" width="1186" height="793">
-                    <p>Defaults for quality, format, MP3 and subtitles</p>
+                <div class="screenshot-card" onclick="openLightbox('images/app-settings-notifications.png', 'Notifications')">
+                    <img src="images/app-settings-notifications.png" alt="Settings Downloads tab with Notify When Done, Send test notification and Windows notification status" loading="lazy" width="1186" height="793">
+                    <p>Windows notifications with a test button</p>
                     <span class="expand-icon" aria-hidden="true">🔍</span>
                 </div>
                 <div class="screenshot-card" onclick="openLightbox('images/app-settings-advanced.png', 'Sign-in and cache')">
@@ -766,6 +800,42 @@
                     </button>
                     <div class="faq-answer">
                         <p>Yes, Enhanced YouTube Downloader supports both subtitle downloading and professional burned-in subtitles. The burned-in subtitles feature Netflix-style formatting with proper styling, black backgrounds, and perfect positioning, removing all WebVTT formatting codes.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do I change where my downloads are saved?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The first time you open each new version, the app asks <strong>"Where should your downloads be saved?"</strong>: choose a folder or keep the current one (your Videos folder by default). You can change it any time in <strong>Settings › Downloads › Default Download Location</strong>. Want to be asked every time? Turn on <strong>Settings › Advanced › Ask for download folder at startup</strong> (off by default). Resetting all settings asks again, like the first run.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do I copy or open the original video link?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Click <strong>Link</strong> on any download. A small window shows the video's address with <strong>Copy Link</strong> (puts it on your clipboard) and <strong>Open original video</strong> (opens it on YouTube, TikTok or wherever it came from).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Why don't I see notification pop-ups?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Check <strong>Settings › Downloads › Notify When Done</strong> is on and click <strong>Send test notification</strong>; the line under it says whether Windows allows the app's notifications. If notifications appear in the Windows notification center but don't pop up, <strong>Do not disturb</strong> is on: turn it off, or add Enhanced YouTube Downloader as a priority app in Windows Settings › System › Notifications.</p>
                     </div>
                 </div>
             </div>

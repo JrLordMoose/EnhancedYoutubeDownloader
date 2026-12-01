@@ -15,7 +15,7 @@ A free, open-source Windows app for downloading videos and audio from YouTube, T
 ## 🌐 [View Landing Page](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/)
 
 <br>
-<img width="1186" alt="Enhanced YouTube Downloader main window with two finished downloads" src="docs/images/app-main-window.png" />
+<img width="1186" alt="Enhanced YouTube Downloader main window with a finished download and its Link, Open, Restart and Delete buttons" src="docs/images/app-main-window.png" />
 </br>
 <p>&nbsp;</p>
 
@@ -46,6 +46,8 @@ The landing page has the download button, screenshots, an install walkthrough an
 - 🚀 **Multi-Platform Downloads** - YouTube, TikTok, X/Twitter, Facebook, Dailymotion, SoundCloud and 1,800+ sites via yt-dlp, with real titles and thumbnails (Instagram, Reddit and Vimeo need a cookies.txt)
 - 🚀 **Automatic Updates** - Prompted on startup with a progress window, or check any time from Settings › General › Check for updates now (Windows)
 - 🚀 **Light and Dark Themes** - Follows Windows automatically or pick one
+- 🚀 **Copy or Open the Original Link** - Every download has a **Link** button: copy the video's link or open the original video on its site
+- 🚀 **Choose Your Download Folder** - The app asks where to save downloads the first time you open each new version (and after a settings reset)
 - 🚀 **Windows Notifications** - A native Windows notification each time a download finishes (kept in the notification center), with **Open file** and **Show in folder** buttons (opt-in)
 - 🚀 **Better Feedback** - Selectable/copyable text, a built-in How-to-Use guide and a [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 - 🚀 **Performance Optimization** - Parallel downloads and retry logic
@@ -54,10 +56,16 @@ The landing page has the download button, screenshots, an install walkthrough an
 
 1. **Paste a link (or search).** Paste a video, Short, playlist or channel link from any supported site, or type words to search YouTube, then press Enter or **Download**. The app fetches the real title and thumbnail first.
 2. **Pick quality, format and where to save.** MP4 is video that plays everywhere, WebM is smaller video, and MP3 is audio only. Choose a quality (Best, 1080p, 720p, 480p, 360p or Audio Only) and where to save; single videos also let you toggle subtitles and tags. For playlists, tick the videos you want.
-3. **Manage downloads.** Each one shows progress, speed and time left. You can Pause, Resume (starts that download again from the beginning), Cancel, Restart, **Open** (shows the file in its folder) or Delete (removes it from the list; the file stays). Select any title or error and right-click › **Copy**.
+3. **Manage downloads.** Each one shows progress, speed and time left. You can Pause, Resume (starts that download again from the beginning), Cancel, Restart, **Link** (copy the video's link or open the original video), **Open** (shows the file in its folder) or Delete (removes it from the list; the file stays). Select any title or error and right-click › **Copy**.
 4. **If a site asks you to sign in,** the app asks automatically. Choose a `cookies.txt` file. See the **[🍪 Cookies Guide](COOKIES_GUIDE.md)**.
 
+The first time you open a new version, the app asks **where your downloads should be saved**. Pick a folder or keep the current one; change it later in Settings › Downloads › Default Download Location.
+
 Click **Tutorial** in the app any time for the full guide.
+
+<img width="49%" alt="Where should your downloads be saved? prompt" src="docs/images/app-folder-prompt.png" />
+<img width="49%" alt="Video link box with Copy Link and Open original video" src="docs/images/app-video-link.png" />
+
 
 <img width="49%" alt="How-to-Use tutorial (dark)" src="docs/images/app-tutorial.png" />
 <img width="49%" alt="How-to-Use tutorial (light)" src="docs/images/app-tutorial-light.png" />
@@ -82,13 +90,14 @@ Click **Tutorial** in the app any time for the full guide.
 | | AI Subtitles | Creates subtitles on your PC with OpenAI Whisper ("base" model) when a video has none. Slower than downloading; downloads a ~141 MB model once, then works offline. Shows real progress and tells you if it fails |
 | | Tags | Adds title, artist and cover art to the file |
 | | Auto-start / Open Folder / Notify When Done | Start downloads right away, open the folder when one finishes, and get a Windows notification each time one finishes. **Send test notification** and **Windows notification settings** sit right below it |
-| | Storage | Default download folder, and where the app keeps its cache (restart after changing) |
+| | Storage | Default download folder (the app also asks once after each update), and where it keeps its cache (restart after changing) |
 | **Advanced** | Authentication | A **cookies.txt** file for sites that need sign-in (recommended), or browser cookies (only Firefox works on Windows). See the [Cookies Guide](COOKIES_GUIDE.md). |
 | | Cache Management | Shows the size of saved video info and clears it |
 | | Installation | Where the app is installed (updates go here), with **Open in Explorer** and **Uninstall** |
-| | Reset / About | Restore every setting to default, see your version, check for updates |
+| | Startup & Reset | **Ask for download folder at startup** (off by default) asks every time the app opens. **Reset All Settings** restores defaults and asks the first-run questions again |
+| | About | Your version, credits, Terms and Privacy links, and **Check for Updates** |
 
-<img width="49%" alt="Settings, Downloads tab" src="docs/images/app-settings-downloads.png" />
+<img width="49%" alt="Settings, Downloads tab: Notify When Done with Send test notification" src="docs/images/app-settings-notifications.png" />
 <img width="49%" alt="Settings, Advanced tab with cookies sign-in" src="docs/images/app-settings-advanced.png" />
 
 ### Updating
