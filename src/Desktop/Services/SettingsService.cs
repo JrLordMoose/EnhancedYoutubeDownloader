@@ -170,6 +170,27 @@ public partial class SettingsService : SettingsBase, INotifyPropertyChanged
     [DefaultValue("")]
     public string NotificationPromptVersion { get; set; } = string.Empty;
 
+    /// <summary>
+    /// App version (x.y.z) in which the "where should downloads be saved?" question was last
+    /// asked at startup. Empty after a settings reset, so it's asked again like a first run.
+    /// </summary>
+    [DefaultValue("")]
+    public string DownloadFolderPromptVersion { get; set; } = string.Empty;
+
+    private bool _askDownloadFolderOnStartup;
+
+    /// <summary>Ask where to save downloads every time the app opens (Settings › Advanced).</summary>
+    [DefaultValue(false)]
+    public bool AskDownloadFolderOnStartup
+    {
+        get => _askDownloadFolderOnStartup;
+        set => SetField(ref _askDownloadFolderOnStartup, value);
+    }
+
+    /// <summary>Where downloads go when no default folder is set (matches the download code).</summary>
+    public static string FallbackDownloadPath =>
+        Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
+
     private string _defaultDownloadPath = string.Empty;
 
     [DefaultValue("")]

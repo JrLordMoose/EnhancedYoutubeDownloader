@@ -258,6 +258,14 @@
                                                         Command="{Binding $parent[ItemsControl].DataContext.Dashboard.CancelDownloadCommand}"
                                                         CommandParameter="{Binding}"
                                                         IsVisible="{Binding CanCancel}"/>
+                                                <!-- Link Button: copy or open the original video link -->
+                                                <Button Content="Link"
+                                                        Classes="Outline"
+                                                        MinWidth="80"
+                                                        ToolTip.Tip="Copy the video's link or open the original video"
+                                                        Command="{Binding $parent[ItemsControl].DataContext.Dashboard.ShowVideoLinkCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        IsVisible="{Binding HasSourceUrl}"/>
                                                 <!-- Open Button -->
                                                 <Button Content="Open"
                                                         Classes="Outline"

@@ -1093,6 +1093,51 @@ public partial class DashboardViewModel : ViewModelBase
     /// <summary>
     /// Opens a URL in the default browser (cross-platform)
     /// </summary>
+    /// <summary>
+    /// "Link" on a download card: shows the original video link with Copy Link and
+    /// Open original video.
+    /// </summary>
+    [RelayCommand]
+    private async Task ShowVideoLinkAsync(DownloadItem download)
+    {
+        var url = download.SourceUrl;
+        if (string.IsNullOrWhiteSpace(url))
+            return;
+
+        var box = new MessageBoxViewModel
+        {
+            Title = "Video link",
+            Message = $"{download.Title}\n\n{url}",
+            PrimaryButtonText = "Copy Link",
+            SecondaryButtonText = "Close",
+            HelpLinkText = $"Open original video on {download.PlatformDisplayName} ›",
+            HelpLinkUrl = url,
+        };
+
+        if (await _dialogManager.ShowDialogAsync(box) != true)
+            return;
+
+        try
+        {
+            if (
+                AvaloniaExtensions.TryGetMainWindow(out var window)
+                && window.Clipboard is { } clipboard
+            )
+            {
+                await clipboard.SetTextAsync(url);
+                _snackbarManager.NotifySuccess("Link copied to clipboard");
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            TraceLog.Write($"[LINK] Copy failed: {ex.Message}");
+        }
+        _snackbarManager.NotifyWarning(
+            "Couldn't copy the link. Select it in the window and press Ctrl+C."
+        );
+    }
+
     [RelayCommand]
     private void OpenHelpCenter() => OpenUrl(TutorialViewModel.HelpCenterUrl);
 

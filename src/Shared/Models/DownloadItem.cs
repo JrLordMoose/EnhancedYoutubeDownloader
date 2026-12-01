@@ -14,7 +14,14 @@ public partial class DownloadItem : ObservableObject
     [NotifyPropertyChangedFor(nameof(Author))]
     [NotifyPropertyChangedFor(nameof(Duration))]
     [NotifyPropertyChangedFor(nameof(ThumbnailUrl))]
+    [NotifyPropertyChangedFor(nameof(SourceUrl))]
+    [NotifyPropertyChangedFor(nameof(HasSourceUrl))]
     private IVideo? _video;
+
+    /// <summary>The original link the video was downloaded from (YouTube, TikTok, etc.).</summary>
+    public string? SourceUrl => Video?.Url;
+
+    public bool HasSourceUrl => !string.IsNullOrWhiteSpace(SourceUrl);
 
     [ObservableProperty]
     private string? _filePath;

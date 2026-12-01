@@ -677,7 +677,7 @@
 
                             <!-- Reset Settings Section -->
                             <StackPanel Spacing="8">
-                                <TextBlock Text="Reset"
+                                <TextBlock Text="Startup &amp; Reset"
                                           FontSize="14"
                                           FontWeight="Medium"/>
                                 <Border Background="{DynamicResource MaterialDesignCardBackground}"
@@ -686,7 +686,20 @@
                                         CornerRadius="4"
                                         Padding="16">
                                     <StackPanel Spacing="12">
-                                        <TextBlock Text="Reset all settings to their default values"
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="Ask for download folder at startup" FontSize="14"/>
+                                                <TextBlock Text="Every time the app opens, ask where to save downloads. (It's always asked once after an update or a reset.)"
+                                                           FontSize="12"
+                                                           TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                                            </StackPanel>
+                                            <ToggleSwitch Grid.Column="1"
+                                                          IsChecked="{Binding Settings.AskDownloadFolderOnStartup, Mode=TwoWay}"
+                                                          VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Separator Background="{DynamicResource MaterialDesignDivider}"/>
+                                        <TextBlock Text="Reset all settings to their default values (you'll be asked for your download folder again next time the app opens)"
                                                   FontSize="12"
                                                   Foreground="{DynamicResource AppSecondaryTextBrush}"
                                                   TextWrapping="Wrap"/>

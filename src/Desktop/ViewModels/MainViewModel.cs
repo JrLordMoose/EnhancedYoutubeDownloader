@@ -100,8 +100,57 @@ public partial class MainViewModel : ViewModelBase
     {
         await ShowDevelopmentBuildMessageAsync();
         await ShowFFmpegMessageAsync();
-        // Check for updates on startup
+        // Check for updates on startup (an accepted update restarts into the new version,
+        // which then asks the folder question below)
         await CheckForUpdatesAsync();
+        await AskDownloadFolderAsync();
+    }
+
+    /// <summary>
+    /// Asks where downloads should be saved: once per new app version (and again after a
+    /// settings reset), or every launch when Settings › Advanced says so.
+    /// </summary>
+    private async Task AskDownloadFolderAsync()
+    {
+        var firstRunOfVersion =
+            _settingsService.DownloadFolderPromptVersion != Program.VersionString;
+        if (!firstRunOfVersion && !_settingsService.AskDownloadFolderOnStartup)
+            return;
+
+        // Record first so an interrupted dialog doesn't repeat it for this version
+        _settingsService.DownloadFolderPromptVersion = Program.VersionString;
+        _settingsService.Save();
+
+        var current = string.IsNullOrWhiteSpace(_settingsService.DefaultDownloadPath)
+            ? SettingsService.FallbackDownloadPath
+            : _settingsService.DefaultDownloadPath;
+
+        var prompt = new Dialogs.MessageBoxViewModel
+        {
+            Title = "Where should your downloads be saved?",
+            Message =
+                $"Downloads are saved to:\n{current}\n\n"
+                + "Choose a different folder, or keep this one.\n\n"
+                + "You can change it any time in Settings › Downloads › Default Download Location. "
+                + "To be asked every time the app opens, turn on Settings › Advanced › "
+                + "Ask for download folder at startup.",
+            PrimaryButtonText = "Choose Folder…",
+            SecondaryButtonText = "Keep This Folder",
+        };
+
+        if (await _dialogManager.ShowDialogAsync(prompt) != true)
+            return;
+
+        var selected = await _dialogManager.PromptFolderPathAsync(
+            "Choose where to save downloads",
+            current
+        );
+        if (string.IsNullOrWhiteSpace(selected))
+            return;
+
+        _settingsService.DefaultDownloadPath = selected;
+        _settingsService.Save();
+        SnackbarManager.NotifySuccess($"Downloads will be saved to {selected}");
     }
 
     protected override void Dispose(bool disposing)

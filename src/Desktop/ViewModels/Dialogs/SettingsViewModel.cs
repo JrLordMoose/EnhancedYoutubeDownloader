@@ -166,10 +166,7 @@ public partial class SettingsViewModel : DialogViewModelBase
 
     public string ActualDownloadPath =>
         string.IsNullOrWhiteSpace(Settings.DefaultDownloadPath)
-            ? Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),
-                "Downloads"
-            )
+            ? SettingsService.FallbackDownloadPath
             : Settings.DefaultDownloadPath;
 
     public string ActualCachePath =>
@@ -447,6 +444,8 @@ public partial class SettingsViewModel : DialogViewModelBase
                 + "•  Default quality, format, MP3 quality, subtitles and tags\n"
                 + "•  Download and cache folders\n"
                 + "•  Your cookies.txt file and browser sign-in choice\n\n"
+                + "Next time the app opens it asks where to save downloads and whether to turn on "
+                + "notifications, like the first time.\n\n"
                 + "Your downloaded videos and the download list are not touched. "
                 + "This can't be undone.",
             PrimaryButtonText = "Reset Settings",
