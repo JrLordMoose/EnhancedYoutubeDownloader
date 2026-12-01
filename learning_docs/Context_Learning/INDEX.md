@@ -1,6 +1,6 @@
 # Context Learning Index
 
-**Last Updated**: 2026-12-01 · **Total**: 8 · **Critical**: 5
+**Last Updated**: 2026-12-01 · **Total**: 9 · **Critical**: 5
 
 ---
 
@@ -21,6 +21,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-01 | [How Windows Connects a Desktop App to Notifications](December%202026/2026-12-01_Context_Session_40c.md) | ui | No Windows permission prompt; an app shows in Windows notification settings only after its first toast. Diagnose via registry + a PowerShell test toast. Always send the toast; set DisplayName/icon ourselves. |
 | 2026-12-01 | [Dialogs That Look Fine in Code but Render Wrong](December%202026/2026-12-01_Context_Session_40.md) | ui | Fixed dialog widths; no ScrollViewer in DialogHost content; Runs on one line; screenshot every changed dialog at 800 px, dark + light. |
 | 2026-12-01 | [Native Windows Notifications Change the Build Target](December%202026/2026-12-01_Context_Session_40b.md) | build | See Critical. Also: Git Bash sed -i strips CRLF; write edit scripts to files. |
 | 2026-08-22 | [yt-dlp Requires a Bundled JavaScript Runtime](August%202026/2026-08-22_Context_Session_37.md) | build | Also: update-yt-dlp and add-JS-runtime must be tested as **separate variables**; updating alone produces a convincing false fix. |
