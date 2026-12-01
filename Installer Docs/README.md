@@ -30,3 +30,4 @@ Acceptance is only recorded on the user's PC (settings.json and the installer's 
 | Version | Date | Notes |
 |---|---|---|
 | 1.0 | 2026-12-01 | First versioned terms (app v0.4.16) |
+| 1.1 | 2026-12-01 | Terms §7 Updates and §14 Changes rewritten for required updates and explicit acceptance (no more "continuing to use means you accept"); Privacy §3, §8, §12 to match. Ships with the next app release (v0.4.17) |

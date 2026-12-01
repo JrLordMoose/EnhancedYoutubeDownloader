@@ -366,7 +366,7 @@ src/
 
 **In short:** the app is free and open source, has no accounts, ads, analytics or telemetry, and keeps your downloads, settings and cookies on your computer. Use it only for content you have the right to download and follow each site's rules.
 
-You accept the terms once (when installing, or the first time you open the app). The current version is **1.0, last updated December 1, 2026**; every version is kept in [Installer Docs](Installer%20Docs). Updates only ask again when the version changes.
+You accept the terms once (when installing, or the first time you open the app). The current version is **1.1, last updated December 1, 2026** (v1.1 makes the "changes to these terms" and "updates" sections match the accept-once and required-update flow; the app asks for it with the next update); every version is kept in [Installer Docs](Installer%20Docs). Updates only ask again when the version changes.
 
 - 📜 [Terms of Use](https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5)
 - 🔒 [Privacy Policy](https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9)
