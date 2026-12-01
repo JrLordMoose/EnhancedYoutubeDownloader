@@ -159,6 +159,7 @@ public class App : Application, IDisposable
         services.AddTransient<SettingsViewModel>();
         services.AddTransient<TutorialViewModel>();
         services.AddTransient<ErrorDialogViewModel>();
+        services.AddTransient<DuplicateDownloadViewModel>();
     }
 
     public override void Initialize()

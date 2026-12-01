@@ -187,6 +187,19 @@ public partial class SettingsService : SettingsBase, INotifyPropertyChanged
         set => SetField(ref _askDownloadFolderOnStartup, value);
     }
 
+    private DuplicateDownloadAction _duplicateDownloadAction = DuplicateDownloadAction.Ask;
+
+    /// <summary>
+    /// What happens when a download's file already exists (Settings › Advanced › Duplicate
+    /// Downloads). Ask = show the dialog every time (default).
+    /// </summary>
+    [DefaultValue(DuplicateDownloadAction.Ask)]
+    public DuplicateDownloadAction DuplicateDownloadAction
+    {
+        get => _duplicateDownloadAction;
+        set => SetField(ref _duplicateDownloadAction, value);
+    }
+
     /// <summary>Where downloads go when no default folder is set (matches the download code).</summary>
     public static string FallbackDownloadPath =>
         Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);

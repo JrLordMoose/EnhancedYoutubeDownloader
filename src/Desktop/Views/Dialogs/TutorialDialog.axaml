@@ -258,6 +258,10 @@
                                     <TextBlock Grid.Column="1" Classes="body" Text="Where the app is installed (updates go here). Open it in Explorer or run the uninstaller."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Duplicate Downloads"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="What happens when a video is already in your folder: ask every time (default), replace it, save a new copy (&quot;Video (2).mp4&quot;) or rename and save."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Startup, Reset, About"/>
                                     <TextBlock Grid.Column="1" Classes="body" Text="Optionally ask for the download folder every time the app opens (off by default). Reset restores every setting and asks the first-run questions again. About shows your version and checks for updates."/>
                                 </Grid>

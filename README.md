@@ -47,6 +47,7 @@ The landing page has the download button, screenshots, an install walkthrough an
 - 🚀 **Automatic Updates** - Prompted on startup with a progress window, or check any time from Settings › General › Check for updates now (Windows)
 - 🚀 **Light and Dark Themes** - Follows Windows automatically or pick one
 - 🚀 **Copy or Open the Original Link** - Every download has a **Link** button: copy the video's link or open the original video on its site
+- 🚀 **Duplicate Downloads** - Already have that video? Choose **Replace existing video**, **Keep both** (saved as "Video (N).mp4", the next number up) or **Rename and save**. Remember your choice, or set it in Settings › Advanced
 - 🚀 **Choose Your Download Folder** - The app asks where to save downloads the first time you open each new version (and after a settings reset)
 - 🚀 **Windows Notifications** - A native Windows notification each time a download finishes (kept in the notification center), with **Open file** and **Show in folder** buttons (opt-in)
 - 🚀 **Better Feedback** - Selectable/copyable text, a built-in How-to-Use guide and a [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
@@ -65,6 +66,11 @@ Click **Tutorial** in the app any time for the full guide.
 
 <img width="49%" alt="Where should your downloads be saved? prompt" src="docs/images/app-folder-prompt.png" />
 <img width="49%" alt="Video link box with Copy Link and Open original video" src="docs/images/app-video-link.png" />
+
+**Already downloaded it?** If a file with the same name is already in the folder, the app asks what to do: **Replace existing video**, **Keep both (save as a new copy)** or **Rename and save…**. Copies use the next number up: with `Video.mp4` and `Video (1).mp4` in the folder, the new one is `Video (2).mp4`. Tick **Remember my choice** to stop being asked, or change it in Settings › Advanced › Duplicate Downloads.
+
+<img width="49%" alt="Duplicate download dialog with Replace, Keep both and Rename and save" src="docs/images/app-duplicate-dialog.png" />
+<img width="49%" alt="Settings, Advanced, Duplicate Downloads options" src="docs/images/app-settings-duplicates.png" />
 
 
 <img width="49%" alt="How-to-Use tutorial (dark)" src="docs/images/app-tutorial.png" />
@@ -94,6 +100,7 @@ Click **Tutorial** in the app any time for the full guide.
 | **Advanced** | Authentication | A **cookies.txt** file for sites that need sign-in (recommended), or browser cookies (only Firefox works on Windows). See the [Cookies Guide](COOKIES_GUIDE.md). |
 | | Cache Management | Shows the size of saved video info and clears it |
 | | Installation | Where the app is installed (updates go here), with **Open in Explorer** and **Uninstall** |
+| | Duplicate Downloads | What happens when the file already exists: **Always ask every time** (default), **Replace existing video**, **Download as a new copy** (`Video (N).mp4`, highest number + 1) or **Rename and save** (a Save window to type a new name) |
 | | Startup & Reset | **Ask for download folder at startup** (off by default) asks every time the app opens. **Reset All Settings** restores defaults and asks the first-run questions again |
 | | About | Your version, credits, Terms and Privacy links, and **Check for Updates** |
 

@@ -254,6 +254,14 @@
             },
             {
               "@type": "Question",
+              "name": "What happens if I download a video I already have?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The app asks whether to replace the existing video, keep both (saved as Video (N).mp4, the next number up) or rename and save. Tick Remember my choice, or set it in Settings > Advanced > Duplicate Downloads."
+              }
+            },
+            {
+              "@type": "Question",
               "name": "How do I copy or open the original video link?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -493,6 +501,11 @@
                 <div class="screenshot-card" onclick="openLightbox('images/app-video-link.png', 'Copy or open the original link')">
                     <img src="images/app-video-link.png" alt="Video link box with the original YouTube link, Copy Link and Open original video" loading="lazy" width="1186" height="793">
                     <p>Copy or open the original video link</p>
+                    <span class="expand-icon" aria-hidden="true">🔍</span>
+                </div>
+                <div class="screenshot-card" onclick="openLightbox('images/app-duplicate-dialog.png', 'Already have that video?')">
+                    <img src="images/app-duplicate-dialog.png" alt="Duplicate download dialog with Replace existing video, Keep both and Rename and save" loading="lazy" width="1186" height="793">
+                    <p>Replace, keep both or rename duplicates</p>
                     <span class="expand-icon" aria-hidden="true">🔍</span>
                 </div>
                 <div class="screenshot-card" onclick="openLightbox('images/app-folder-prompt.png', 'Choose your download folder')">
@@ -812,6 +825,18 @@
                     </button>
                     <div class="faq-answer">
                         <p>The first time you open each new version, the app asks <strong>"Where should your downloads be saved?"</strong>: choose a folder or keep the current one (your Videos folder by default). You can change it any time in <strong>Settings › Downloads › Default Download Location</strong>. Want to be asked every time? Turn on <strong>Settings › Advanced › Ask for download folder at startup</strong> (off by default). Resetting all settings asks again, like the first run.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What happens if I download a video I already have?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>If a file with the same name is already in your folder, the app asks what to do: <strong>Replace existing video</strong>, <strong>Keep both (save as a new copy)</strong> or <strong>Rename and save…</strong> (a Save window to type a new name). Copies use the next number up, so with "Video.mp4" and "Video (1).mp4" already there, the new one is "Video (2).mp4". Nothing is overwritten unless you choose Replace. Tick <strong>Remember my choice</strong> to stop being asked, or change it any time in <strong>Settings › Advanced › Duplicate Downloads</strong>.</p>
                     </div>
                 </div>
 

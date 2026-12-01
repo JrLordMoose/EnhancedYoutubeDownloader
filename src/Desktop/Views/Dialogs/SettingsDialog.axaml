@@ -675,6 +675,63 @@
 
                             <Separator Background="{DynamicResource MaterialDesignDivider}"/>
 
+                            <!-- Duplicate Downloads (linked from the duplicate-download dialog) -->
+                            <StackPanel x:Name="DuplicateDownloadsSection" Spacing="8">
+                                <TextBlock Text="Duplicate Downloads"
+                                          FontSize="14"
+                                          FontWeight="Medium"/>
+                                <Border Background="{DynamicResource MaterialDesignCardBackground}"
+                                        BorderBrush="{DynamicResource MaterialDesignDivider}"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Padding="16">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="What happens when a video you download already exists in the save folder with the same name."
+                                                   FontSize="12"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                                        <RadioButton GroupName="DuplicateDownloads"
+                                                     IsChecked="{Binding DuplicateAsk, Mode=TwoWay}">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="Always ask every time" FontSize="13"/>
+                                                <TextBlock Text="Choose Replace or Keep both each time (default)"
+                                                           FontSize="12" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                                            </StackPanel>
+                                        </RadioButton>
+                                        <RadioButton GroupName="DuplicateDownloads"
+                                                     IsChecked="{Binding DuplicateReplace, Mode=TwoWay}">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="Replace existing video" FontSize="13"/>
+                                                <TextBlock Text="Overwrite the file that's already there"
+                                                           FontSize="12" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                                            </StackPanel>
+                                        </RadioButton>
+                                        <RadioButton GroupName="DuplicateDownloads"
+                                                     IsChecked="{Binding DuplicateKeepBoth, Mode=TwoWay}">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="Download as a new copy" FontSize="13"/>
+                                                <TextBlock Text="Keep both: save as &quot;Video (1).mp4&quot;, &quot;Video (2).mp4&quot; and so on"
+                                                           FontSize="12" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                                            </StackPanel>
+                                        </RadioButton>
+                                        <RadioButton GroupName="DuplicateDownloads"
+                                                     IsChecked="{Binding DuplicateRename, Mode=TwoWay}">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="Rename and save" FontSize="13"/>
+                                                <TextBlock Text="Open a Save window in the folder to type a new name"
+                                                           FontSize="12" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                                            </StackPanel>
+                                        </RadioButton>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <Separator Background="{DynamicResource MaterialDesignDivider}"/>
+
                             <!-- Reset Settings Section -->
                             <StackPanel Spacing="8">
                                 <TextBlock Text="Startup &amp; Reset"

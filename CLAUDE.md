@@ -588,6 +588,7 @@ src/
 - **SettingsDialog** - TabControl with 3 sections (General, Downloads, Advanced)
 - **Sign-in prompt** (MessageBox) - offers a cookies.txt file or Firefox cookies when a site requires sign-in
 - **MessageBoxDialog** - Icon, title, message, primary/secondary buttons
+- **DuplicateDownloadDialog** - File already exists: Replace / Keep both / Rename and save, "Remember my choice", link to Settings › Advanced › Duplicate Downloads (`SettingsService.DuplicateDownloadAction`). Copy names come from `Core/Utils/DuplicateFileNaming` ("Name (N).ext", N = highest existing + 1, never fills gaps)
 - **ErrorDialog** - Error icon, message, expandable details, category badge, action buttons
 
 ### Shared Models (`src/Shared/Models/`)

@@ -182,7 +182,9 @@ public class DialogManager : IDisposable
     /// <returns>Selected file path, or null if cancelled</returns>
     public async Task<string?> PromptSaveFilePathAsync(
         string? defaultFileName = null,
-        Dictionary<string, string[]>? fileTypeChoices = null
+        Dictionary<string, string[]>? fileTypeChoices = null,
+        string? startFolder = null,
+        string? title = null
     )
     {
         // Get the main window
@@ -222,14 +224,22 @@ public class DialogManager : IDisposable
         // Configure save file picker options
         var options = new FilePickerSaveOptions
         {
-            Title = "Save File",
+            Title = title ?? "Save File",
             SuggestedFileName = defaultFileName,
             FileTypeChoices = fileTypes,
             DefaultExtension = fileTypeChoices?.FirstOrDefault().Value?.FirstOrDefault(),
         };
 
-        // If a default filename is provided, try to set the suggested start location
+        // Start in the given folder (e.g. "Rename and save" opens the download's own folder)
         if (
+            !string.IsNullOrWhiteSpace(startFolder)
+            && await storageProvider.TryGetFolderFromPathAsync(startFolder) is { } startAt
+        )
+        {
+            options.SuggestedStartLocation = startAt;
+        }
+        // If a default filename is provided, try to set the suggested start location
+        else if (
             !string.IsNullOrWhiteSpace(defaultFileName)
             && await TryGetSuggestedFolderAsync(storageProvider) is { } suggestedFolder
         )

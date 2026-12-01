@@ -1,0 +1,129 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:EnhancedYoutubeDownloader.ViewModels.Dialogs"
+             mc:Ignorable="d" d:DesignWidth="580" d:DesignHeight="360"
+             x:Class="EnhancedYoutubeDownloader.Views.Dialogs.DuplicateDownloadDialog"
+             x:DataType="vm:DuplicateDownloadViewModel"
+             Width="580">
+
+    <Design.DataContext>
+        <vm:DuplicateDownloadViewModel />
+    </Design.DataContext>
+
+    <!-- Same structure as MessageBoxDialog: fixed width, Auto rows, no ScrollViewer
+         (a ScrollViewer collapses inside DialogHost; see learning 40). -->
+    <Border Background="{DynamicResource MaterialDesignPaper}"
+            CornerRadius="8"
+            BoxShadow="0 8 16 0 #40000000">
+        <Grid RowDefinitions="Auto,Auto,Auto">
+
+            <!-- Header -->
+            <Border Grid.Row="0"
+                    Background="{DynamicResource MaterialDesignCardBackground}"
+                    BorderBrush="{DynamicResource MaterialDesignDivider}"
+                    BorderThickness="0,0,0,1"
+                    Padding="24,20">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Viewbox Grid.Column="0" Width="32" Height="32" Margin="0,0,16,0">
+                        <Canvas Width="24" Height="24">
+                            <!-- Two stacked files -->
+                            <Path Fill="{DynamicResource AppAccentBrush}"
+                                  Data="M16,1H4C2.9,1 2,1.9 2,3V17H4V3H16V1M19,5H8C6.9,5 6,5.9 6,7V21C6,22.1 6.9,23 8,23H19C20.1,23 21,22.1 21,21V7C21,5.9 20.1,5 19,5M19,21H8V7H19V21Z"/>
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Title}"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Body -->
+            <Border Grid.Row="1" Padding="24,18">
+                <StackPanel Spacing="14">
+                    <SelectableTextBlock Text="{Binding Message}"
+                                         FontSize="14"
+                                         LineHeight="22"
+                                         TextWrapping="Wrap"/>
+
+                    <!-- The two choices -->
+                    <StackPanel Spacing="8">
+                        <Button Command="{Binding ReplaceCommand}"
+                                Theme="{DynamicResource MaterialOutlineButton}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Padding="14,10">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding ReplaceText}" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="The file in your folder is overwritten with this download."
+                                           FontSize="12" TextWrapping="Wrap" FontWeight="Normal"
+                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding KeepBothCommand}"
+                                Theme="{DynamicResource MaterialOutlineButton}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Padding="14,10">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding KeepBothText}" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="Saved next to it with the next number, e.g. &quot;Video (2).mp4&quot;. Nothing is overwritten."
+                                           FontSize="12" TextWrapping="Wrap" FontWeight="Normal"
+                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding RenameCommand}"
+                                Theme="{DynamicResource MaterialOutlineButton}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Padding="14,10">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding RenameText}" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="Opens a Save window in this folder so you can type a new name."
+                                           FontSize="12" TextWrapping="Wrap" FontWeight="Normal"
+                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <CheckBox IsChecked="{Binding RememberChoice}"
+                              Content="Remember my choice (don't ask again)"/>
+
+                    <!-- How to change it later -->
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="You can change what happens with duplicate downloads at any time in Settings › Advanced › Duplicate Downloads."
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                        <Button Content="Open Duplicate Downloads setting ›"
+                                Command="{Binding OpenSettingsCommand}"
+                                Theme="{DynamicResource MaterialFlatButton}"
+                                Foreground="{DynamicResource AppAccentTextBrush}"
+                                FontSize="12"
+                                HorizontalAlignment="Left"
+                                Padding="0"
+                                Cursor="Hand"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Footer -->
+            <Border Grid.Row="2"
+                    Background="{DynamicResource MaterialDesignCardBackground}"
+                    BorderBrush="{DynamicResource MaterialDesignDivider}"
+                    BorderThickness="0,1,0,0"
+                    Padding="24,12">
+                <Button Content="Cancel download"
+                        Command="{Binding CancelCommand}"
+                        IsCancel="True"
+                        Theme="{DynamicResource MaterialOutlineButton}"
+                        HorizontalAlignment="Right"
+                        MinWidth="100"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

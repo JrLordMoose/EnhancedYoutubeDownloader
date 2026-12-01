@@ -22,6 +22,7 @@ public partial class ViewManager
             TutorialViewModel => new TutorialDialog(),
             UpdateProgressViewModel => new UpdateProgressDialog(),
             ErrorDialogViewModel => new ErrorDialog(),
+            DuplicateDownloadViewModel => new DuplicateDownloadDialog(),
             _ => null,
         };
 

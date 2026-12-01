@@ -407,7 +407,36 @@ public partial class DashboardViewModel : ViewModelBase
                 setupDialog.FilePath,
                 "." + formatProfile.Container
             );
-            var uniqueFilePath = GetUniqueBatchFilePath(requestedPath, GetActiveDownloadPaths());
+
+            // Same file already in the folder: Replace / Keep both / ask (Settings › Advanced)
+            var duplicateAction = DuplicateDownloadAction.KeepBoth;
+            if (File.Exists(requestedPath))
+            {
+                var chosen = await ChooseDuplicateActionAsync(new[] { requestedPath });
+                if (chosen == null)
+                {
+                    _snackbarManager.NotifyInfo("Download cancelled");
+                    return;
+                }
+                duplicateAction = chosen.Value;
+            }
+
+            var activePaths = GetActiveDownloadPaths();
+            string uniqueFilePath;
+            if (duplicateAction == DuplicateDownloadAction.Rename && File.Exists(requestedPath))
+            {
+                var renamed = await PromptRenameAsync(requestedPath, activePaths);
+                if (renamed == null)
+                {
+                    _snackbarManager.NotifyInfo("Download cancelled");
+                    return;
+                }
+                uniqueFilePath = renamed;
+            }
+            else
+            {
+                uniqueFilePath = ResolveDownloadPath(requestedPath, duplicateAction, activePaths);
+            }
             if (uniqueFilePath != setupDialog.FilePath)
             {
                 TraceLog.Write($"[DEBUG] Using unique path: {uniqueFilePath}");
@@ -494,15 +523,62 @@ public partial class DashboardViewModel : ViewModelBase
                 );
                 var reservedPaths = GetActiveDownloadPaths();
 
-                // User confirmed, create downloads for selected videos
-                foreach (var video in dialog.SelectedVideos)
+                var requested = dialog
+                    .SelectedVideos.Select(video =>
+                        (
+                            Video: video,
+                            Path: Path.Combine(
+                                dialog.DownloadDirectory,
+                                $"{SanitizeFileName(video.Title)}.{formatProfile.Container}"
+                            )
+                        )
+                    )
+                    .ToList();
+
+                // One question for the whole batch when some files already exist
+                var duplicateAction = DuplicateDownloadAction.KeepBoth;
+                var existing = requested
+                    .Where(r => File.Exists(r.Path))
+                    .Select(r => r.Path)
+                    .ToList();
+                if (existing.Count > 0)
                 {
-                    var extension = formatProfile.Container;
-                    var requestedPath = Path.Combine(
-                        dialog.DownloadDirectory,
-                        $"{SanitizeFileName(video.Title)}.{extension}"
-                    );
-                    var downloadPath = GetUniqueBatchFilePath(requestedPath, reservedPaths);
+                    var chosen = await ChooseDuplicateActionAsync(existing);
+                    if (chosen == null)
+                    {
+                        _snackbarManager.NotifyInfo("Download cancelled");
+                        return;
+                    }
+                    duplicateAction = chosen.Value;
+                }
+
+                // User confirmed, create downloads for selected videos
+                var skipped = 0;
+                foreach (var (video, requestedPath) in requested)
+                {
+                    string downloadPath;
+                    if (
+                        duplicateAction == DuplicateDownloadAction.Rename
+                        && File.Exists(requestedPath)
+                    )
+                    {
+                        // One Save window per existing file; closing it skips that video
+                        var renamed = await PromptRenameAsync(requestedPath, reservedPaths);
+                        if (renamed == null)
+                        {
+                            skipped++;
+                            continue;
+                        }
+                        downloadPath = renamed;
+                    }
+                    else
+                    {
+                        downloadPath = ResolveDownloadPath(
+                            requestedPath,
+                            duplicateAction,
+                            reservedPaths
+                        );
+                    }
 
                     var downloadItem = await _downloadService.CreateDownloadAsync(
                         video,
@@ -517,7 +593,11 @@ public partial class DashboardViewModel : ViewModelBase
                     }
                 }
 
-                _snackbarManager.Notify($"Added {dialog.SelectedVideos.Count} videos to queue");
+                _snackbarManager.Notify(
+                    skipped == 0
+                        ? $"Added {dialog.SelectedVideos.Count} videos to queue"
+                        : $"Added {dialog.SelectedVideos.Count - skipped} videos to queue ({skipped} skipped)"
+                );
             }
         }
         catch (Exception ex)
@@ -544,26 +624,146 @@ public partial class DashboardViewModel : ViewModelBase
             StringComparer.OrdinalIgnoreCase
         );
 
-    private static string GetUniqueBatchFilePath(
+    /// <summary>
+    /// The path a new download is saved to. A file already on disk is replaced or kept (saved
+    /// as "Name (N).ext", N = highest existing + 1). A path already used by a download still
+    /// in the queue always gets a new copy name, so two downloads never share a file.
+    /// </summary>
+    private static string ResolveDownloadPath(
+        string requestedPath,
+        DuplicateDownloadAction duplicateAction,
+        HashSet<string> reservedPaths
+    )
+    {
+        // Reserved by name WITHOUT extension (yt-dlp temp files collide across extensions)
+        bool IsReserved(string path) => reservedPaths.Contains(Path.ChangeExtension(path, null));
+
+        var existsOnDisk = File.Exists(requestedPath);
+        var useRequested =
+            !IsReserved(requestedPath)
+            && (!existsOnDisk || duplicateAction == DuplicateDownloadAction.Replace);
+
+        string path;
+        if (useRequested)
+        {
+            path = requestedPath;
+        }
+        else
+        {
+            // Count queued downloads with this name too, so numbering continues past them
+            var extension = Path.GetExtension(requestedPath);
+            var directory = Path.GetDirectoryName(requestedPath) ?? string.Empty;
+            var queuedNames = reservedPaths
+                .Where(r =>
+                    string.Equals(
+                        Path.GetDirectoryName(r),
+                        directory,
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                )
+                .Select(r => Path.GetFileName(r) + extension);
+            var onDisk = Directory.Exists(directory)
+                ? Directory.EnumerateFiles(directory).Select(Path.GetFileName).OfType<string>()
+                : Enumerable.Empty<string>();
+
+            path = DuplicateFileNaming.GetNextCopyPath(
+                requestedPath,
+                onDisk.Concat(queuedNames),
+                candidate => File.Exists(candidate) || IsReserved(candidate)
+            );
+        }
+
+        reservedPaths.Add(Path.ChangeExtension(path, null));
+        return path;
+    }
+
+    /// <summary>
+    /// "Rename and save": a Save window in the file's folder with the next copy name filled in.
+    /// Picking an existing file there means replace it (Windows asks to confirm). Returns null
+    /// when the window is closed.
+    /// </summary>
+    private async Task<string?> PromptRenameAsync(
         string requestedPath,
         HashSet<string> reservedPaths
     )
     {
-        var candidate = DownloadSingleSetupViewModel.GetUniqueFilePath(requestedPath);
-        var directory = Path.GetDirectoryName(candidate) ?? string.Empty;
-        var fileName = Path.GetFileNameWithoutExtension(candidate);
-        var extension = Path.GetExtension(candidate);
-        var suffix = 1;
+        var extension = Path.GetExtension(requestedPath);
+        var suggested = DuplicateFileNaming.GetNextCopyPath(
+            requestedPath,
+            candidate => reservedPaths.Contains(Path.ChangeExtension(candidate, null))
+        );
+        var chosen = await _dialogManager.PromptSaveFilePathAsync(
+            Path.GetFileName(suggested),
+            new Dictionary<string, string[]>
+            {
+                { $"{extension.TrimStart('.').ToUpperInvariant()} file", new[] { extension } },
+            },
+            Path.GetDirectoryName(requestedPath),
+            $"Rename and save: {Path.GetFileName(requestedPath)}"
+        );
+        if (string.IsNullOrWhiteSpace(chosen))
+            return null;
 
-        while (
-            !reservedPaths.Add(Path.ChangeExtension(candidate, null))
-            || (candidate != requestedPath && File.Exists(candidate))
+        // Keep the download's real format even if a different extension was typed
+        if (
+            !string.Equals(Path.GetExtension(chosen), extension, StringComparison.OrdinalIgnoreCase)
         )
-        {
-            candidate = Path.Combine(directory, $"{fileName} ({suffix++}){extension}");
-        }
+            chosen += extension;
 
-        return candidate;
+        // Another queued download already writes there: fall back to a numbered copy
+        if (reservedPaths.Contains(Path.ChangeExtension(chosen, null)))
+            return ResolveDownloadPath(chosen, DuplicateDownloadAction.KeepBoth, reservedPaths);
+
+        reservedPaths.Add(Path.ChangeExtension(chosen, null));
+        return chosen;
+    }
+
+    /// <summary>
+    /// Replace or keep both when files already exist: follows Settings › Advanced › Duplicate
+    /// Downloads, or asks. Returns null when the user cancels.
+    /// </summary>
+    private async Task<DuplicateDownloadAction?> ChooseDuplicateActionAsync(
+        IReadOnlyList<string> existingPaths
+    )
+    {
+        while (true)
+        {
+            var setting = _settingsService.DuplicateDownloadAction;
+            if (setting != DuplicateDownloadAction.Ask)
+                return setting;
+
+            var dialog = new DuplicateDownloadViewModel
+            {
+                ExistingFileNames = existingPaths.Select(p => Path.GetFileName(p)).ToList(),
+                Folder = Path.GetDirectoryName(existingPaths[0]) ?? string.Empty,
+            };
+            await _dialogManager.ShowDialogAsync(dialog);
+
+            if (dialog.OpenSettingsRequested)
+            {
+                // Open Settings on Advanced › Duplicate Downloads, then follow whatever the
+                // user picked there (ask again only if it's still "Always ask").
+                var settings = _viewModelManager.CreateSettingsViewModel();
+                settings.SelectedTabIndex = 2;
+                settings.FocusSection = SettingsViewModel.DuplicateDownloadsSection;
+                await _dialogManager.ShowDialogAsync(settings);
+                continue;
+            }
+
+            if (dialog.Choice is not { } choice)
+                return null;
+
+            if (dialog.RememberChoice)
+            {
+                _settingsService.DuplicateDownloadAction = choice;
+                _settingsService.Save();
+                _snackbarManager.NotifyInfo(
+                    "Saved. Change it any time in Settings › Advanced › Duplicate Downloads."
+                );
+            }
+
+            return choice;
+        }
     }
 
     [RelayCommand]

@@ -10,6 +10,7 @@ using CommunityToolkit.Mvvm.Input;
 using EnhancedYoutubeDownloader.Framework;
 using EnhancedYoutubeDownloader.Services;
 using EnhancedYoutubeDownloader.Shared.Interfaces;
+using EnhancedYoutubeDownloader.Shared.Models;
 
 namespace EnhancedYoutubeDownloader.ViewModels.Dialogs;
 
@@ -160,6 +161,47 @@ public partial class SettingsViewModel : DialogViewModelBase
 
     [ObservableProperty]
     private int _selectedTabIndex = 0;
+
+    /// <summary>Name of a section to scroll to when the dialog opens (e.g. from a link).</summary>
+    public string? FocusSection { get; set; }
+
+    public const string DuplicateDownloadsSection = "DuplicateDownloadsSection";
+
+    // Duplicate Downloads radio buttons (one bool per option; only one can be true)
+    public bool DuplicateAsk
+    {
+        get => Settings.DuplicateDownloadAction == DuplicateDownloadAction.Ask;
+        set => SetDuplicateAction(DuplicateDownloadAction.Ask, value);
+    }
+
+    public bool DuplicateReplace
+    {
+        get => Settings.DuplicateDownloadAction == DuplicateDownloadAction.Replace;
+        set => SetDuplicateAction(DuplicateDownloadAction.Replace, value);
+    }
+
+    public bool DuplicateKeepBoth
+    {
+        get => Settings.DuplicateDownloadAction == DuplicateDownloadAction.KeepBoth;
+        set => SetDuplicateAction(DuplicateDownloadAction.KeepBoth, value);
+    }
+
+    public bool DuplicateRename
+    {
+        get => Settings.DuplicateDownloadAction == DuplicateDownloadAction.Rename;
+        set => SetDuplicateAction(DuplicateDownloadAction.Rename, value);
+    }
+
+    private void SetDuplicateAction(DuplicateDownloadAction action, bool selected)
+    {
+        if (!selected || Settings.DuplicateDownloadAction == action)
+            return;
+        Settings.DuplicateDownloadAction = action;
+        OnPropertyChanged(nameof(DuplicateAsk));
+        OnPropertyChanged(nameof(DuplicateReplace));
+        OnPropertyChanged(nameof(DuplicateKeepBoth));
+        OnPropertyChanged(nameof(DuplicateRename));
+    }
 
     public string CurrentVersion =>
         Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "Unknown";
@@ -499,6 +541,10 @@ public partial class SettingsViewModel : DialogViewModelBase
         OnPropertyChanged(nameof(SubtitleLanguageIndex));
         OnPropertyChanged(nameof(ActualDownloadPath));
         OnPropertyChanged(nameof(ActualCachePath));
+        OnPropertyChanged(nameof(DuplicateAsk));
+        OnPropertyChanged(nameof(DuplicateReplace));
+        OnPropertyChanged(nameof(DuplicateKeepBoth));
+        OnPropertyChanged(nameof(DuplicateRename));
     }
 
     [RelayCommand]
