@@ -3,7 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:EnhancedYoutubeDownloader.ViewModels.Dialogs"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="650"
+             mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="640"
              x:Class="EnhancedYoutubeDownloader.Views.Dialogs.TutorialDialog"
              x:DataType="vm:TutorialViewModel">
 
@@ -11,226 +11,330 @@
         <vm:TutorialViewModel />
     </Design.DataContext>
 
-    <!-- Modern Dialog Card with Shadow Effect -->
+    <UserControl.Styles>
+        <!-- Card container -->
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{DynamicResource MaterialCardBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource MaterialDividerBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+        <!-- Section heading (accent) -->
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppAccentTextBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <!-- Card heading -->
+        <Style Selector="TextBlock.heading">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <!-- Body copy -->
+        <Style Selector="TextBlock.body">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="LineHeight" Value="19"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{DynamicResource MaterialBodyBrush}"/>
+        </Style>
+        <!-- Left label in a label/description row -->
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+        <!-- Numbered step badge -->
+        <Style Selector="Border.badge">
+            <Setter Property="Background" Value="{DynamicResource AppAccentBrush}"/>
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+        </Style>
+        <Style Selector="Border.badge > TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppOnAccentBrush}"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Fixed width so wrapped text never pushes the dialog past the window edge
+         (the main window can be as narrow as 800 px). -->
     <Border Background="{DynamicResource MaterialPaperBrush}"
             CornerRadius="12"
-            MaxWidth="850"
-            MaxHeight="600">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
+            Width="680"
+            MaxHeight="620"
+            ClipToBounds="True">
+        <Grid RowDefinitions="Auto,*,Auto">
 
-            <!-- Elegant Header with Gradient Feel -->
+            <!-- Header -->
             <Border Grid.Row="0"
                     Background="{DynamicResource AppAccentBrush}"
                     CornerRadius="12,12,0,0"
-                    Padding="32,20">
+                    Padding="28,18">
                 <StackPanel Spacing="4">
                     <TextBlock Text="{Binding Title}"
-                              FontSize="22"
-                              FontWeight="SemiBold"
-                              Foreground="{DynamicResource AppOnAccentBrush}"/>
+                               FontSize="21"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource AppOnAccentBrush}"/>
                     <TextBlock Text="Everything you need to know to get started"
-                              FontSize="13"
-                              Opacity="0.9"
-                              Foreground="{DynamicResource AppOnAccentBrush}"/>
+                               FontSize="13"
+                               Opacity="0.85"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource AppOnAccentBrush}"/>
                 </StackPanel>
             </Border>
 
-            <!-- Scrollable Content Area with Cards -->
+            <!-- Scrollable content -->
             <ScrollViewer Grid.Row="1"
-                         Padding="24,16,24,8"
-                         VerticalScrollBarVisibility="Auto"
-                         HorizontalScrollBarVisibility="Disabled"
-                         AllowAutoHide="False">
-                <StackPanel Spacing="20" MaxWidth="760">
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          AllowAutoHide="False">
+                <StackPanel Spacing="22" Margin="24,18,24,20">
 
-                    <!-- Quick Start Steps -->
-                    <StackPanel Spacing="12">
-                        <TextBlock Text="Quick Start" FontSize="18" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource AppAccentTextBrush}"/>
+                    <!-- ===== Quick Start ===== -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="section" Text="🚀  Quick Start"/>
 
-                        <!-- Step 1 -->
-                        <Border Background="{DynamicResource MaterialCardBackgroundBrush}" BorderBrush="{DynamicResource MaterialDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <Border Background="{DynamicResource AppAccentBrush}" Width="32" Height="32" CornerRadius="16">
-                                        <TextBlock Text="1" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AppOnAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Paste a link (or search)" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
-                                <TextBlock Text="Paste a video, Short, playlist or channel link from any supported site (see below), or type words to search YouTube. Press Enter or click Download. The app fetches the real title and thumbnail first."
-                                           TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}" Margin="44,0,0,0"/>
-                            </StackPanel>
+                        <Border Classes="card">
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                                <Border Grid.RowSpan="2" Classes="badge" Margin="0,0,12,0"><TextBlock Text="1"/></Border>
+                                <TextBlock Grid.Column="1" Classes="heading" Text="Paste a link (or search)"/>
+                                <TextBlock Grid.Column="1" Grid.Row="1" Classes="body" Margin="0,4,0,0"
+                                           Text="Paste a video, Short, playlist or channel link from any supported site, or type words to search YouTube. Press Enter or click Download. The app fetches the real title and thumbnail first."/>
+                            </Grid>
                         </Border>
 
-                        <!-- Step 2 -->
-                        <Border Background="{DynamicResource MaterialCardBackgroundBrush}" BorderBrush="{DynamicResource MaterialDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <Border Background="{DynamicResource AppAccentBrush}" Width="32" Height="32" CornerRadius="16">
-                                        <TextBlock Text="2" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AppOnAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Pick quality, format and where to save" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
-                                <TextBlock Text="MP4 = video that plays everywhere. WebM = smaller video. MP3 = audio only. Choose a quality (Best, 1080p, 720p, 480p, 360p or Audio Only), subtitles and tags, and the save location. Your defaults come from Settings › Downloads. For playlists, tick the videos you want."
-                                           TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}" Margin="44,0,0,0"/>
-                            </StackPanel>
+                        <Border Classes="card">
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                                <Border Grid.RowSpan="2" Classes="badge" Margin="0,0,12,0"><TextBlock Text="2"/></Border>
+                                <TextBlock Grid.Column="1" Classes="heading" Text="Pick quality, format and where to save"/>
+                                <TextBlock Grid.Column="1" Grid.Row="1" Classes="body" Margin="0,4,0,0"
+                                           Text="MP4 = video that plays everywhere. WebM = smaller video. MP3 = audio only. Choose a quality (Best, 1080p, 720p, 480p, 360p or Audio Only) and the save location; single videos also let you toggle subtitles and tags. Your defaults come from Settings › Downloads. For playlists and channels, tick the videos you want."/>
+                            </Grid>
                         </Border>
 
-                        <!-- Step 3 -->
-                        <Border Background="{DynamicResource MaterialCardBackgroundBrush}" BorderBrush="{DynamicResource MaterialDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <Border Background="{DynamicResource AppAccentBrush}" Width="32" Height="32" CornerRadius="16">
-                                        <TextBlock Text="3" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AppOnAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Manage your downloads" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
-                                <TextBlock Text="Each download shows progress, speed and time left. Pause, Resume (restarts that download), Cancel, Restart, Delete, or Open the finished file in its folder. Select any title or error and right-click › Copy."
-                                           TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}" Margin="44,0,0,0"/>
-                            </StackPanel>
+                        <Border Classes="card">
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                                <Border Grid.RowSpan="2" Classes="badge" Margin="0,0,12,0"><TextBlock Text="3"/></Border>
+                                <TextBlock Grid.Column="1" Classes="heading" Text="Manage your downloads"/>
+                                <TextBlock Grid.Column="1" Grid.Row="1" Classes="body" Margin="0,4,0,0"
+                                           Text="Each download shows progress, speed and time left. Pause stops it; Resume starts that download again from the beginning. Cancel stops it, Restart downloads it again, Open shows the finished file in its folder, and Delete removes it from the list (your saved file stays)."/>
+                            </Grid>
                         </Border>
 
-                        <!-- Step 4 -->
-                        <Border Background="{DynamicResource MaterialCardBackgroundBrush}" BorderBrush="{DynamicResource MaterialDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <Border Background="{DynamicResource AppAccentBrush}" Width="32" Height="32" CornerRadius="16">
-                                        <TextBlock Text="4" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AppOnAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="If a site asks you to sign in" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
-                                <TextBlock Text="Some videos need a signed-in session (YouTube's &quot;confirm you're not a bot&quot;, private or age-restricted videos, Instagram, Reddit). The app asks automatically. Choose a cookies.txt exported from a browser where you're signed in (for example with the &quot;Get cookies.txt LOCALLY&quot; extension, ideally from a private window). Your cookies stay on this computer."
-                                           TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}" Margin="44,0,0,0"/>
-                            </StackPanel>
+                        <Border Classes="card">
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                                <Border Grid.RowSpan="2" Classes="badge" Margin="0,0,12,0"><TextBlock Text="4"/></Border>
+                                <TextBlock Grid.Column="1" Classes="heading" Text="If a site asks you to sign in"/>
+                                <TextBlock Grid.Column="1" Grid.Row="1" Classes="body" Margin="0,4,0,0"
+                                           Text="Some videos need a signed-in session (YouTube's &quot;confirm you're not a bot&quot;, private or age-restricted videos, Instagram, Reddit). The app asks automatically. Choose a cookies.txt exported from a browser where you're signed in, for example with the &quot;Get cookies.txt LOCALLY&quot; extension (ideally from a private window). Your cookies never leave this computer."/>
+                            </Grid>
                         </Border>
                     </StackPanel>
 
-                    <!-- Supported platforms -->
-                    <StackPanel Spacing="12">
-                        <TextBlock Text="Supported Platforms" FontSize="18" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource AppAccentTextBrush}"/>
-                        <Border Background="{DynamicResource MaterialCardBackgroundBrush}" BorderBrush="{DynamicResource MaterialDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                    <!-- ===== Supported platforms ===== -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="section" Text="🌐  Supported Platforms"/>
+                        <Border Classes="card">
                             <StackPanel Spacing="10">
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}">
-                                    <Run Text="Works out of the box: " FontWeight="SemiBold"/>
-                                    <Run Text="YouTube (videos, Shorts, playlists, channels, youtu.be and m.youtube.com links), TikTok, X / Twitter, Facebook, Dailymotion, Twitch clips, SoundCloud (audio) and direct video file links (.mp4)."/>
-                                </TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}">
-                                    <Run Text="Needs sign-in (cookies.txt): " FontWeight="SemiBold"/>
-                                    <Run Text="Instagram, Reddit and Vimeo, plus YouTube videos that are private, age-restricted or blocked by the bot check."/>
-                                </TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}">
-                                    <Run Text="Also: " FontWeight="SemiBold"/>
-                                    <Run Text="1,800+ other sites supported by yt-dlp. Paste the link and try it. DRM-protected videos (e.g. paid streaming) can't be downloaded."/>
-                                </TextBlock>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Works right away"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="YouTube (videos, Shorts, playlists, channels, youtu.be and m.youtube.com links), TikTok, X / Twitter, Facebook, Dailymotion, Twitch clips, SoundCloud (audio) and direct video links (.mp4)."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Needs sign-in"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="Instagram, Reddit and Vimeo, plus YouTube videos that are private, age-restricted or blocked by the bot check (use a cookies.txt file)."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Also"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="1,800+ other sites supported by yt-dlp: paste the link and try it. DRM-protected videos (paid streaming services) can't be downloaded."/>
+                                </Grid>
                             </StackPanel>
                         </Border>
                     </StackPanel>
 
-                    <!-- Settings explained -->
-                    <StackPanel Spacing="12">
-                        <TextBlock Text="Settings Explained" FontSize="18" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource AppAccentTextBrush}"/>
-
-                        <Border Background="{DynamicResource MaterialCardBackgroundBrush}" BorderBrush="{DynamicResource MaterialDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
-                            <StackPanel Spacing="6">
-                                <TextBlock Text="General" FontSize="16" FontWeight="SemiBold"/>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Theme: " FontWeight="SemiBold"/><Run Text="Light, Dark, or Auto (follows Windows)."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Automatic Updates: " FontWeight="SemiBold"/><Run Text="checks for a new version at startup and asks before installing. &quot;Check for updates now&quot; checks any time."/></TextBlock>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Background="{DynamicResource MaterialCardBackgroundBrush}" BorderBrush="{DynamicResource MaterialDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
-                            <StackPanel Spacing="6">
-                                <TextBlock Text="Downloads" FontSize="16" FontWeight="SemiBold"/>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Parallel Downloads: " FontWeight="SemiBold"/><Run Text="how many download at the same time (the rest wait in line)."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Default Quality / Format / MP3 Quality: " FontWeight="SemiBold"/><Run Text="what the download window starts with; MP3 Quality sets the audio bitrate."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Subtitles: " FontWeight="SemiBold"/><Run Text="download subtitles in your language. Style: Embedded (toggle in your player), Burned-In (always visible), or a separate .srt file. AI Subtitles create them with Whisper when a video has none (slower; downloads a ~74 MB model once)."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Tags: " FontWeight="SemiBold"/><Run Text="adds title, artist and cover art to the file."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Auto-start / Open Folder / Notify When Done: " FontWeight="SemiBold"/><Run Text="start downloads right away, open the folder when one finishes, and show a notification."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Storage: " FontWeight="SemiBold"/><Run Text="default download folder, and where the app keeps its cache (restart after changing)."/></TextBlock>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Background="{DynamicResource MaterialCardBackgroundBrush}" BorderBrush="{DynamicResource MaterialDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
-                            <StackPanel Spacing="6">
-                                <TextBlock Text="Advanced" FontSize="16" FontWeight="SemiBold"/>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Authentication: " FontWeight="SemiBold"/><Run Text="the cookies.txt file used for sites that need you signed in (recommended), or browser cookies (only Firefox works on Windows)."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Cache Management: " FontWeight="SemiBold"/><Run Text="shows the size of saved video info and clears it."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Installation: " FontWeight="SemiBold"/><Run Text="where the app is installed (updates go here). Open it in Explorer or run the uninstaller."/></TextBlock>
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Reset / About: " FontWeight="SemiBold"/><Run Text="restore every setting to its default, see your version, and check for updates."/></TextBlock>
+                    <!-- ===== Tips ===== -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="section" Text="💡  Handy Tips"/>
+                        <Border Classes="card">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Keyboard"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="Enter starts a download from the link box. In every window, Enter confirms and Esc cancels."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Copy text"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="Select any title or error message, then right-click › Copy (or Ctrl+C) to share it in a bug report."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Updates"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="When a new version is out, the app asks at startup. Update Now shows a progress window, then the app closes, installs and reopens by itself. Later installs it the next time you close the app. To check any time: Settings › Advanced › Check for Updates."/>
+                                </Grid>
                             </StackPanel>
                         </Border>
                     </StackPanel>
 
-                    <!-- Divider -->
-                    <Border Height="1" Background="{DynamicResource MaterialDividerBrush}" Margin="0,8"/>
+                    <!-- ===== Settings explained ===== -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="section" Text="⚙️  Settings Explained"/>
 
-                    <!-- Help Section -->
-                    <StackPanel Spacing="16" Margin="0,0,0,60">
-                        <TextBlock Text="Need More Help?"
-                                  FontSize="18"
-                                  FontWeight="SemiBold"
-                                  Foreground="{DynamicResource AppAccentTextBrush}"/>
+                        <Border Classes="card">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="heading" Text="General"/>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Theme"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Light, Dark, or Auto (follows Windows)."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Automatic Updates"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Checks for a new version at startup and asks before installing."/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
 
-                        <Grid ColumnDefinitions="*,16,*">
-                            <!-- GitHub Button -->
+                        <Border Classes="card">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="heading" Text="Downloads"/>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Parallel Downloads"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="How many download at the same time; the rest wait in line."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Quality / Format"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="What the download window starts with. MP3 Quality sets the audio bitrate."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Subtitles"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Download subtitles in your language as Embedded (toggle in your player), Burned-In (always visible) or a separate .srt file. AI Subtitles create them with Whisper when a video has none (slower; downloads a ~74 MB model once)."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Tags"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Adds title, artist and cover art to the file."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Behavior"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Auto-start downloads, open the folder when one finishes, and show a notification when done."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Storage"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Default download folder, and where the app keeps its cache (restart after changing)."/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="card">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="heading" Text="Advanced"/>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Authentication"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="The cookies.txt file used for sites that need you signed in (recommended), or browser cookies (only Firefox works on Windows)."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Cache"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Shows the size of saved video info and clears it."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Installation"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Where the app is installed (updates go here). Open it in Explorer or run the uninstaller."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Reset / About"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Restore every setting to its default, see your version, and check for updates."/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ===== Help ===== -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="section" Text="🙋  Need More Help?"/>
+                        <Grid ColumnDefinitions="*,12,*">
                             <Button Grid.Column="0"
                                     Classes="Outline"
-                                    Height="48"
+                                    Height="44"
                                     HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
                                     Command="{Binding OpenGitHubCommand}"
-                                    ToolTip.Tip="View documentation and source code">
-                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                                    <TextBlock Text="📚" FontSize="18" VerticalAlignment="Center"/>
-                                    <TextBlock Text="GitHub Docs" FontSize="14" VerticalAlignment="Center"/>
-                                </StackPanel>
+                                    ToolTip.Tip="Documentation, release notes and source code">
+                                <TextBlock Text="📚  GitHub Docs" FontSize="14"/>
                             </Button>
-
-                            <!-- Bug Report Button -->
                             <Button Grid.Column="2"
                                     Classes="Outline"
-                                    Height="48"
+                                    Height="44"
                                     HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
                                     Command="{Binding OpenBugReportCommand}"
-                                    ToolTip.Tip="Report bugs or request features">
-                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                                    <TextBlock Text="🐛" FontSize="18" VerticalAlignment="Center"/>
-                                    <TextBlock Text="Report Bug" FontSize="14" VerticalAlignment="Center"/>
-                                </StackPanel>
+                                    ToolTip.Tip="Report a bug or suggest a feature">
+                                <TextBlock Text="🐞  Report a Bug / Suggest" FontSize="14"/>
                             </Button>
                         </Grid>
                     </StackPanel>
 
+                    <!-- ===== About / credit ===== -->
+                    <Border Classes="card" BorderBrush="{DynamicResource AppAccentBrush}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="heading" Text="About"/>
+                            <!-- Runs kept on one line: line breaks between Runs render as extra spaces -->
+                            <TextBlock Classes="body"><Run Text="Enhanced YouTube Downloader is created by "/><Run Text="Mustapha C.A Jr" FontWeight="SemiBold"/><Run Text=" and designed in partnership with "/><Run Text="Thiink Media Graphics" FontWeight="SemiBold"/><Run Text=". Free and open source under the MIT license, built on yt-dlp, FFmpeg and Avalonia UI."/></TextBlock>
+                            <Button Content="Visit thiinkmediagraphics.com ›"
+                                    Command="{Binding OpenCreatorSiteCommand}"
+                                    Theme="{DynamicResource MaterialFlatButton}"
+                                    Foreground="{DynamicResource AppAccentTextBrush}"
+                                    HorizontalAlignment="Left"
+                                    Padding="0"
+                                    Cursor="Hand"
+                                    ToolTip.Tip="https://www.thiinkmediagraphics.com/"/>
+                        </StackPanel>
+                    </Border>
+
                 </StackPanel>
             </ScrollViewer>
 
-            <!-- Clean Footer -->
+            <!-- Footer: credit on the left, Got It on the right (separate columns so they never overlap) -->
             <Border Grid.Row="2"
                     Background="{DynamicResource MaterialCardBackgroundBrush}"
                     BorderBrush="{DynamicResource MaterialDividerBrush}"
                     BorderThickness="0,1,0,0"
                     CornerRadius="0,0,12,12"
-                    Padding="32,16">
-                <Grid>
-                    <TextBlock Text="🎬 Happy downloading!"
-                              VerticalAlignment="Center"
-                              FontSize="14"
-                              Foreground="{DynamicResource MaterialBodyBrush}"
-                              HorizontalAlignment="Left"/>
+                    Padding="24,12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource MaterialBodyBrush}"><Run Text="Created by "/><Run Text="Mustapha C.A Jr" FontWeight="SemiBold"/></TextBlock>
+                        <Button Content="Thiink Media Graphics"
+                                Command="{Binding OpenCreatorSiteCommand}"
+                                Theme="{DynamicResource MaterialFlatButton}"
+                                Foreground="{DynamicResource AppAccentTextBrush}"
+                                FontSize="13"
+                                HorizontalAlignment="Left"
+                                Padding="0"
+                                MinHeight="0"
+                                Cursor="Hand"
+                                ToolTip.Tip="https://www.thiinkmediagraphics.com/"/>
+                    </StackPanel>
 
-                    <Button Content="Got It!"
+                    <Button Grid.Column="1"
+                            Content="Got It!"
                             Classes="Flat"
                             Height="40"
                             MinWidth="120"
                             FontSize="14"
                             FontWeight="SemiBold"
-                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
                             IsDefault="True"
                             IsCancel="True"
                             Command="{Binding CloseDialogCommand}"/>

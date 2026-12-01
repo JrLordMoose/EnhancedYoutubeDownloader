@@ -278,20 +278,22 @@ public partial class SettingsViewModel : DialogViewModelBase
     public bool CanUninstall => OperatingSystem.IsWindows() && File.Exists(UninstallerPath);
 
     [RelayCommand]
-    private void OpenCookiesGuide()
+    private void OpenCookiesGuide() => OpenUrl(BrowserCookieHelper.GuideUrl);
+
+    [RelayCommand]
+    private void OpenCreatorSite() => OpenUrl(TutorialViewModel.CreatorSiteUrl);
+
+    private static void OpenUrl(string url)
     {
         try
         {
             System.Diagnostics.Process.Start(
-                new System.Diagnostics.ProcessStartInfo(BrowserCookieHelper.GuideUrl)
-                {
-                    UseShellExecute = true,
-                }
+                new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }
             );
         }
         catch (Exception ex)
         {
-            TraceLog.Write($"[SETTINGS] Could not open cookies guide: {ex.Message}");
+            TraceLog.Write($"[SETTINGS] Could not open {url}: {ex.Message}");
         }
     }
 

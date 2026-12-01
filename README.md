@@ -6,27 +6,26 @@
 >
 > 🐞 **Found a bug or have an idea?** Tell us on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform). Your reports shape the next release.
 
-An enhanced, production-ready version of YouTube Downloader that surpasses the original in functionality, user experience, and code quality.
+A free, open-source Windows app for downloading videos and audio from YouTube, TikTok, X / Twitter, Facebook and 1,800+ other sites, with a clean queue, subtitles, MP3 export and automatic updates.
+
+**Created by Mustapha C.A Jr** · designed in partnership with **[Thiink Media Graphics](https://www.thiinkmediagraphics.com/)**
 
 ## 🌐 [View Landing Page](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/)
 
 <br>
-<img width="1332" height="836" alt="app-preview-main-hero-image2" src="https://github.com/user-attachments/assets/95d56841-c67c-4926-afe3-a795ba48d032" />
+<img width="1186" alt="Enhanced YouTube Downloader main window with two finished downloads" src="docs/images/app-main-window.png" />
 </br>
 <p>&nbsp;</p>
 
-Experience our professional landing page featuring:
-- Multi-platform support (YouTube, TikTok, Instagram, Twitter, 1,800+ sites)
-- Modern glassmorphism design with animated gradients
-- Netflix-style burned-in subtitles
-- Queue management with pause and restart
+The landing page has the download button, screenshots, an install walkthrough and an FAQ.
 
 ---
 
 ## Features
 
 <br>
-<img width="1193" height="665" alt="ytdownloader-app-branded-preview-image" src="https://github.com/user-attachments/assets/e5adfbf5-1044-4468-bb14-43ce6ada46e9" />
+<img width="49%" alt="Download setup dialog with quality, format and save location" src="docs/images/app-download-dialog.png" />
+<img width="49%" alt="Main window in light theme" src="docs/images/app-main-window-light.png" />
 <br>
 
 ### Core Features
@@ -42,18 +41,23 @@ Experience our professional landing page featuring:
 - 🚀 **Unified Queue Management** - Single pane for all download states
 - 🚀 **Pause and Restart** - Pause a download and continue it later (it restarts from the beginning)
 - 🚀 **Enhanced Error Handling** - User-friendly messages with actions, plus an automatic sign-in prompt
-- 🚀 **Multi-Platform Downloads** - YouTube, TikTok, Instagram, X/Twitter, Facebook, Vimeo, Dailymotion, SoundCloud and 1,800+ sites via yt-dlp, with real titles and thumbnails
-- 🚀 **Automatic Updates** - Prompted on startup, or check any time from Settings (Windows)
+- 🚀 **Multi-Platform Downloads** - YouTube, TikTok, X/Twitter, Facebook, Dailymotion, SoundCloud and 1,800+ sites via yt-dlp, with real titles and thumbnails (Instagram, Reddit and Vimeo need a cookies.txt)
+- 🚀 **Automatic Updates** - Prompted on startup with a progress window, or check any time from Settings › Advanced (Windows)
 - 🚀 **Light and Dark Themes** - Follows Windows automatically or pick one
-- 🚀 **Better Feedback** - Notifications when downloads finish, selectable/copyable text
+- 🚀 **Better Feedback** - Notifications when downloads finish, selectable/copyable text, a built-in How-to-Use guide
 - 🚀 **Performance Optimization** - Parallel downloads and retry logic
 
 ## 📘 How to Use
 
 1. **Paste a link (or search).** Paste a video, Short, playlist or channel link from any supported site, or type words to search YouTube, then press Enter or **Download**. The app fetches the real title and thumbnail first.
-2. **Pick quality, format and where to save.** MP4 is video that plays everywhere, WebM is smaller video, and MP3 is audio only. Choose a quality (Best, 1080p, 720p, 480p, 360p or Audio Only), subtitles and tags. For playlists, tick the videos you want.
-3. **Manage downloads.** Each one shows progress, speed and time left. You can Pause, Resume (restarts that download), Cancel, Restart, Delete, or **Open** the finished file. Select any title or error and right-click › **Copy**.
+2. **Pick quality, format and where to save.** MP4 is video that plays everywhere, WebM is smaller video, and MP3 is audio only. Choose a quality (Best, 1080p, 720p, 480p, 360p or Audio Only) and where to save; single videos also let you toggle subtitles and tags. For playlists, tick the videos you want.
+3. **Manage downloads.** Each one shows progress, speed and time left. You can Pause, Resume (starts that download again from the beginning), Cancel, Restart, **Open** (shows the file in its folder) or Delete (removes it from the list; the file stays). Select any title or error and right-click › **Copy**.
 4. **If a site asks you to sign in,** the app asks automatically. Choose a `cookies.txt` file. See the **[🍪 Cookies Guide](COOKIES_GUIDE.md)**.
+
+Click **Tutorial** in the app any time for the full guide.
+
+<img width="49%" alt="How-to-Use tutorial (dark)" src="docs/images/app-tutorial.png" />
+<img width="49%" alt="How-to-Use tutorial (light)" src="docs/images/app-tutorial-light.png" />
 
 ### Supported Platforms
 
@@ -68,7 +72,7 @@ Experience our professional landing page featuring:
 | Tab | Setting | What it does |
 |---|---|---|
 | **General** | Theme | Light, Dark, or Auto (follows Windows) |
-| | Automatic Updates | Checks for a new version at startup and asks before installing. **Check for updates now** checks any time. |
+| | Automatic Updates | Checks for a new version at startup and asks before installing. To check any time, use **Settings › Advanced › Check for Updates**. |
 | **Downloads** | Parallel Downloads | How many download at once (the rest wait in line) |
 | | Default Quality / Format / MP3 Quality | What the download window starts with; MP3 Quality sets the audio bitrate (Best VBR, 320, 192, 128 kbps) |
 | | Subtitles / Subtitle Language / Style | Download subtitles in your language: **Embedded** (toggle in your player), **Burned-In** (always visible) or a separate **.srt** file |
@@ -80,6 +84,9 @@ Experience our professional landing page featuring:
 | | Cache Management | Shows the size of saved video info and clears it |
 | | Installation | Where the app is installed (updates go here), with **Open in Explorer** and **Uninstall** |
 | | Reset / About | Restore every setting to default, see your version, check for updates |
+
+<img width="49%" alt="Settings, Downloads tab" src="docs/images/app-settings-downloads.png" />
+<img width="49%" alt="Settings, Advanced tab with cookies sign-in" src="docs/images/app-settings-advanced.png" />
 
 ### Updating
 
@@ -93,11 +100,13 @@ The app checks for updates at startup and asks **Update Now / Later**. Update No
 
 - **Framework**: .NET 9.0
 - **UI**: Avalonia UI 11.x with Material Design
-- **YouTube API**: YoutubeExplode 6.5.4+
-- **Media Processing**: FFmpeg 7.x
+- **Download engine**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) (bundled) with a bundled QuickJS runtime for YouTube's player
+- **Media processing**: FFmpeg 7.x (bundled) for merging, MP3 conversion and burned-in subtitles
+- **Video info**: YoutubeExplode 6.6 for titles, thumbnails, playlists and search
+- **AI subtitles**: Whisper (optional, downloaded on first use)
+- **Updates**: Onova (ZIP packages from GitHub Releases)
 - **Database**: SQLite for caching
 - **Testing**: xUnit
-- **CI/CD**: GitHub Actions
 
 ## Getting Started
 
@@ -137,7 +146,7 @@ You may see a red warning screen saying "Windows protected your PC".
 - Add/Remove Programs integration
 - Custom uninstaller (uninstall.exe) in install folder
 - Smart uninstaller with optional data cleanup
-- FFmpeg + yt-dlp bundled for video download and conversion (80 MB total)
+- FFmpeg + yt-dlp bundled for video download and conversion (no extra installs)
 - Dependency validation on startup with download links
 
 > ⚠️ **Note:** Only Windows is currently supported and tested. The download pipeline expects Windows builds of yt-dlp/FFmpeg, so the macOS and Linux steps below are experimental and may not work.
@@ -195,7 +204,7 @@ To run on Linux:
    dotnet run --project src/Desktop/EnhancedYoutubeDownloader.csproj
    ```
 
-**Note:** FFmpeg will be automatically downloaded on first run.
+**Note:** Experimental. You'll likely need to install `yt-dlp` and `ffmpeg` yourself (for example `sudo apt install ffmpeg` and `pipx install yt-dlp`).
 
 ### Building from Source
 
@@ -232,6 +241,7 @@ dotnet run --project src/Desktop/EnhancedYoutubeDownloader.csproj
 #### Standard Distribution
 ```bash
 dotnet publish -c Release -r win-x64 --self-contained
+# Experimental:
 dotnet publish -c Release -r linux-x64 --self-contained
 dotnet publish -c Release -r osx-x64 --self-contained
 ```
@@ -279,13 +289,15 @@ src/
 ### Key Components
 
 <br>
-<img width="1421" height="738" alt="realtimedownloads-image" src="https://github.com/user-attachments/assets/68295c6f-f0c5-4e47-80ec-b4f2d774c765" />
+<img width="1186" alt="Download queue while a download is starting" src="docs/images/app-download-progress.png" />
 <br>
 <p>&nbsp;</p>
 
-- **DownloadService**: Manages download operations with pause/resume
+- **YtDlpDownloadService**: Runs yt-dlp/FFmpeg per download, with pause, cancel, restart and parallel limits
+- **QueryResolver**: Turns links and search words into videos, playlists or channels
 - **CacheService**: Handles metadata caching with SQLite
-- **NotificationService**: Provides user feedback
+- **YtDlpErrorClassifier / BrowserCookieHelper**: Detects sign-in walls and supplies cookies (cookies.txt or Firefox)
+- **UpdateService / UpdateCoordinator**: Checks GitHub Releases, shows progress and installs updates
 - **DashboardViewModel**: Main UI logic and queue management
 
 ## Contributing
@@ -296,11 +308,10 @@ src/
 4. Add tests for new functionality
 5. Submit a pull request
 
-## Contributors
+## Credits
 
-Special thanks to the following contributors who have helped make this project better:
-
-- **[ThiinkMG](https://github.com/ThiinkMG)** - Graphics and design contributions
+- **Mustapha C.A Jr** - Creator and developer
+- **[Thiink Media Graphics](https://www.thiinkmediagraphics.com/)** ([ThiinkMG](https://github.com/ThiinkMG) on GitHub) - Design, graphics and landing page
 
 ## License
 
@@ -310,13 +321,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 - Original [YoutubeDownloader](https://github.com/Tyrrrz/YoutubeDownloader) by Tyrrrz
 - [Thiink Media Graphics](https://www.thiinkmediagraphics.com/) for design and landing page
-- [YoutubeExplode](https://github.com/Tyrrrz/YoutubeExplode) for YouTube API access
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org/) for downloading and conversion
+- [YoutubeExplode](https://github.com/Tyrrrz/YoutubeExplode) for video info
 - [Avalonia UI](https://avaloniaui.net/) for cross-platform UI
 - [Material Design](https://material.io/) for design system
-
-
-
-
-
-
-

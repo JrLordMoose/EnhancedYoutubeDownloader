@@ -689,6 +689,18 @@
                                             <TextBlock Text="Built with .NET 9.0 and Avalonia UI"
                                                       FontSize="12"
                                                       Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                                            <TextBlock FontSize="12"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource AppSecondaryTextBrush}"><Run Text="Created by "/><Run Text="Mustapha C.A Jr" FontWeight="SemiBold"/><Run Text=" · in partnership with Thiink Media Graphics"/></TextBlock>
+                                            <Button Content="thiinkmediagraphics.com ›"
+                                                    Command="{Binding OpenCreatorSiteCommand}"
+                                                    Theme="{DynamicResource MaterialFlatButton}"
+                                                    Foreground="{DynamicResource AppAccentTextBrush}"
+                                                    FontSize="12"
+                                                    HorizontalAlignment="Left"
+                                                    Padding="0"
+                                                    Cursor="Hand"
+                                                    ToolTip.Tip="https://www.thiinkmediagraphics.com/"/>
                                         </StackPanel>
 
                                         <Separator Background="{DynamicResource MaterialDesignDivider}"/>
