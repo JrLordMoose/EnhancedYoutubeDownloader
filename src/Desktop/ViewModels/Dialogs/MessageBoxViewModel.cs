@@ -26,6 +26,17 @@ public partial class MessageBoxViewModel : DialogViewModelBase
     [ObservableProperty]
     private string _helpLinkText = "Learn more";
 
+    /// <summary>Shows a warning triangle instead of the info icon.</summary>
+    [ObservableProperty]
+    private bool _isWarning;
+
+    /// <summary>
+    /// For irreversible actions: the primary button turns red and Enter no longer triggers it
+    /// (only an explicit click does). Esc still cancels.
+    /// </summary>
+    [ObservableProperty]
+    private bool _isDestructive;
+
     public MessageBoxViewModel() { }
 
     [RelayCommand]

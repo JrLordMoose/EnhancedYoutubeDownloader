@@ -183,7 +183,7 @@
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Updates"/>
                                     <TextBlock Grid.Column="1" Classes="body"
-                                               Text="When a new version is out, the app asks at startup. Update Now shows a progress window, then the app closes, installs and reopens by itself. Later installs it the next time you close the app. To check any time: Settings › Advanced › Check for Updates."/>
+                                               Text="When a new version is out, the app asks at startup. Update Now shows a progress window, then the app closes, installs and reopens by itself. Later installs it the next time you close the app. To check any time: Settings › General › Check for updates now."/>
                                 </Grid>
                             </StackPanel>
                         </Border>

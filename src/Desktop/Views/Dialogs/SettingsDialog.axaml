@@ -85,13 +85,20 @@
                                                  VerticalAlignment="Center"/>
                                 </Grid>
 
-                                <!-- Link to Check for Updates -->
-                                <Button Content="Check for updates now"
-                                        Command="{Binding GoToUpdateCheckCommand}"
-                                        Theme="{DynamicResource MaterialFlatButton}"
-                                        HorizontalAlignment="Left"
-                                        Padding="8,4"
-                                        FontSize="12"/>
+                                <!-- Runs the same check as Advanced > About (it used to only switch tabs) -->
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Button Content="{Binding IsCheckingForUpdates, Converter={x:Static converters:BoolToStringConverter.Instance}, ConverterParameter='Checking...;Check for updates now'}"
+                                            Command="{Binding CheckForUpdatesCommand}"
+                                            Theme="{DynamicResource MaterialOutlineButton}"
+                                            HorizontalAlignment="Left"
+                                            Padding="12,4"
+                                            FontSize="12"/>
+                                    <TextBlock Text="{Binding UpdateStatus}"
+                                               FontSize="12"
+                                               VerticalAlignment="Center"
+                                               TextWrapping="Wrap"
+                                               Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                                </StackPanel>
                             </StackPanel>
 
                         </StackPanel>

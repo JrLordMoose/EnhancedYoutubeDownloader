@@ -393,11 +393,19 @@ public partial class SettingsViewModel : DialogViewModelBase
     {
         var messageBox = new MessageBoxViewModel
         {
-            Title = "Reset All Settings",
+            Title = "Reset all settings?",
             Message =
-                "Are you sure you want to reset all settings to their default values? This action cannot be undone.",
-            PrimaryButtonText = "Yes",
-            SecondaryButtonText = "No",
+                "Every setting goes back to how it was when you first installed the app:\n\n"
+                + "•  Theme and automatic updates\n"
+                + "•  Default quality, format, MP3 quality, subtitles and tags\n"
+                + "•  Download and cache folders\n"
+                + "•  Your cookies.txt file and browser sign-in choice\n\n"
+                + "Your downloaded videos and the download list are not touched. "
+                + "This can't be undone.",
+            PrimaryButtonText = "Reset Settings",
+            SecondaryButtonText = "Cancel",
+            IsWarning = true,
+            IsDestructive = true,
         };
 
         // DialogManager shows one dialog at a time: asking for confirmation while Settings is
@@ -520,6 +528,8 @@ public partial class SettingsViewModel : DialogViewModelBase
         }
 
         TraceLog.Write("[SETTINGS] Checking for updates...");
+        // Reopen Settings on the tab the check was started from (General or Advanced).
+        var returnTab = SelectedTabIndex;
         IsCheckingForUpdates = true;
         UpdateStatus = "Checking for updates...";
 
@@ -543,7 +553,7 @@ public partial class SettingsViewModel : DialogViewModelBase
                     PrimaryButtonText = "OK",
                 };
                 await _dialogManager.ShowDialogAsync(infoDialog);
-                await ReopenSettingsAsync();
+                await ReopenSettingsAsync(returnTab);
             }
             else
             {
@@ -566,7 +576,7 @@ public partial class SettingsViewModel : DialogViewModelBase
                     UpdateStatus =
                         $"Update v{newVersion.ToString(3)} will install when you close the app";
                     _ = _updateCoordinator.ScheduleInstallOnExitAsync(newVersion);
-                    await ReopenSettingsAsync();
+                    await ReopenSettingsAsync(returnTab);
                 }
             }
         }
@@ -585,7 +595,7 @@ public partial class SettingsViewModel : DialogViewModelBase
                 PrimaryButtonText = "OK",
             };
             await _dialogManager.ShowDialogAsync(errorDialog);
-            await ReopenSettingsAsync();
+            await ReopenSettingsAsync(returnTab);
         }
         finally
         {
@@ -601,11 +611,4 @@ public partial class SettingsViewModel : DialogViewModelBase
     }
 
     private bool CanCheckForUpdates() => !IsCheckingForUpdates && _updateCoordinator.IsSupported;
-
-    [RelayCommand]
-    private void GoToUpdateCheck()
-    {
-        TraceLog.Write("[SETTINGS] Navigating to Advanced tab (Update Check section)");
-        SelectedTabIndex = 2; // Advanced tab is index 2
-    }
 }

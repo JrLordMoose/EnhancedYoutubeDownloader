@@ -12,12 +12,24 @@
         <vm:MessageBoxViewModel />
     </Design.DataContext>
 
+    <UserControl.Styles>
+        <!-- Red primary button for irreversible actions (IsDestructive) -->
+        <Style Selector="Button.danger">
+            <Setter Property="Background" Value="#C62828"/>
+            <Setter Property="BorderBrush" Value="#C62828"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </UserControl.Styles>
+
     <Border Background="{DynamicResource MaterialDesignPaper}"
             CornerRadius="8"
             Padding="0"
             BoxShadow="0 8 16 0 #40000000">
 
-        <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Middle row is Auto (not *): this dialog sizes to its content, and a star row could
+             collapse to zero height, hiding the message (seen on "No Updates Available"). -->
+        <Grid RowDefinitions="Auto,Auto,Auto">
 
             <!-- Header with Icon -->
             <Border Grid.Row="0"
@@ -34,7 +46,12 @@
                         <Canvas Width="24" Height="24">
                             <!-- Info Icon SVG Path -->
                             <Path Fill="{DynamicResource MaterialDesignBody}"
+                                  IsVisible="{Binding !IsWarning}"
                                   Data="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,17C11.45,17 11,16.55 11,16L11,12C11,11.45 11.45,11 12,11C12.55,11 13,11.45 13,12L13,16C13,16.55 12.55,17 12,17M13,9L11,9L11,7L13,7"/>
+                            <!-- Warning Icon (triangle) -->
+                            <Path Fill="{DynamicResource AppAccentBrush}"
+                                  IsVisible="{Binding IsWarning}"
+                                  Data="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/>
                         </Canvas>
                     </Viewbox>
 
@@ -47,16 +64,15 @@
             </Border>
 
             <!-- Message Content -->
-            <!-- Width is fixed on the control and horizontal scrolling disabled so the text is
-                 measured at the width it's drawn at (it was clipped mid-sentence before). -->
-            <ScrollViewer Grid.Row="1"
-                         MaxHeight="400"
-                         HorizontalScrollBarVisibility="Disabled"
-                         VerticalScrollBarVisibility="Auto"
-                         Padding="24,20">
+            <!-- Plain padded Border (no ScrollViewer): inside the DialogHost the ScrollViewer
+                 collapsed to one line, so messages showed cut off or blank (v0.4.11). -->
+            <Border Grid.Row="1" Padding="24,20">
                 <StackPanel Spacing="12">
                     <SelectableTextBlock Text="{Binding Message}"
                               FontSize="14"
+                              LineHeight="22"
+                              MaxWidth="512"
+                              HorizontalAlignment="Left"
                               TextWrapping="Wrap"/>
                     <!-- Optional "learn more" link, e.g. the cookies guide -->
                     <Button Content="{Binding HelpLinkText}"
@@ -67,7 +83,7 @@
                             HorizontalAlignment="Left"
                             Padding="0"/>
                 </StackPanel>
-            </ScrollViewer>
+            </Border>
 
             <!-- Action Buttons -->
             <Border Grid.Row="2"
@@ -91,7 +107,8 @@
                     <Button x:Name="PrimaryButton"
                            Content="{Binding PrimaryButtonText}"
                            Command="{Binding ClickPrimaryCommand}"
-                           IsDefault="True"
+                           IsDefault="{Binding !IsDestructive}"
+                           Classes.danger="{Binding IsDestructive}"
                            Theme="{DynamicResource MaterialOutlineButton}"
                            MinWidth="100"/>
                 </StackPanel>

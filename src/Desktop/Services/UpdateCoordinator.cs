@@ -137,7 +137,7 @@ public class UpdateCoordinator
                     Title = "Update Failed",
                     Message =
                         $"The update couldn't be installed:\n{ex.Message}\n\n"
-                        + "You can try again from Settings › Advanced › Check for updates now, or "
+                        + "You can try again from Settings › General › Check for updates now, or "
                         + "download the installer from github.com/JrLordMoose/EnhancedYoutubeDownloader/releases.",
                     PrimaryButtonText = "OK",
                 }

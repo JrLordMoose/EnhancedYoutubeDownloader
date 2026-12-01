@@ -42,7 +42,7 @@ The landing page has the download button, screenshots, an install walkthrough an
 - 🚀 **Pause and Restart** - Pause a download and continue it later (it restarts from the beginning)
 - 🚀 **Enhanced Error Handling** - User-friendly messages with actions, plus an automatic sign-in prompt
 - 🚀 **Multi-Platform Downloads** - YouTube, TikTok, X/Twitter, Facebook, Dailymotion, SoundCloud and 1,800+ sites via yt-dlp, with real titles and thumbnails (Instagram, Reddit and Vimeo need a cookies.txt)
-- 🚀 **Automatic Updates** - Prompted on startup with a progress window, or check any time from Settings › Advanced (Windows)
+- 🚀 **Automatic Updates** - Prompted on startup with a progress window, or check any time from Settings › General › Check for updates now (Windows)
 - 🚀 **Light and Dark Themes** - Follows Windows automatically or pick one
 - 🚀 **Better Feedback** - Notifications when downloads finish, selectable/copyable text, a built-in How-to-Use guide
 - 🚀 **Performance Optimization** - Parallel downloads and retry logic
@@ -72,7 +72,7 @@ Click **Tutorial** in the app any time for the full guide.
 | Tab | Setting | What it does |
 |---|---|---|
 | **General** | Theme | Light, Dark, or Auto (follows Windows) |
-| | Automatic Updates | Checks for a new version at startup and asks before installing. To check any time, use **Settings › Advanced › Check for Updates**. |
+| | Automatic Updates | Checks for a new version at startup and asks before installing. To check any time, click **Check for updates now** right below it. |
 | **Downloads** | Parallel Downloads | How many download at once (the rest wait in line) |
 | | Default Quality / Format / MP3 Quality | What the download window starts with; MP3 Quality sets the audio bitrate (Best VBR, 320, 192, 128 kbps) |
 | | Subtitles / Subtitle Language / Style | Download subtitles in your language: **Embedded** (toggle in your player), **Burned-In** (always visible) or a separate **.srt** file |
@@ -114,7 +114,7 @@ The app checks for updates at startup and asks **Update Now / Later**. Update No
 
 #### Windows
 Download and run the installer:
-1. **[Download EnhancedYoutubeDownloader-Setup-v0.4.11.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.4.11/EnhancedYoutubeDownloader-Setup-v0.4.11.exe)** (~84 MB)
+1. **[Download EnhancedYoutubeDownloader-Setup-v0.4.12.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.4.12/EnhancedYoutubeDownloader-Setup-v0.4.12.exe)** (~84 MB)
 2. Run the installer and follow the setup wizard
 
 **⚠️ Windows SmartScreen Warning**
@@ -262,7 +262,7 @@ dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r win-x6
 # 2. Build installer with Inno Setup
 "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
 
-# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.4.11.exe
+# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.4.12.exe
 ```
 
 **Installer Features:**
