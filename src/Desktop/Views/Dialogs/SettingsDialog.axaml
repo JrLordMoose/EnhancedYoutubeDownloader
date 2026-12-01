@@ -379,7 +379,7 @@
                                     <StackPanel Grid.Column="0" Spacing="4">
                                         <TextBlock Text="Notify When Done"
                                                   FontSize="14"/>
-                                        <TextBlock Text="Windows notification when a download finishes while you're in another app"
+                                        <TextBlock Text="Windows notification each time a download finishes (also kept in the notification center)"
                                                   FontSize="12"
                                                   TextWrapping="Wrap"
                                                   Foreground="{DynamicResource AppSecondaryTextBrush}"/>
@@ -403,6 +403,11 @@
                                             Cursor="Hand"
                                             ToolTip.Tip="Sounds, banners and Do not disturb are controlled by Windows"/>
                                 </StackPanel>
+                                <TextBlock Text="{Binding WindowsNotificationStatus}"
+                                           IsVisible="{Binding WindowsNotificationStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource AppSecondaryTextBrush}"/>
                                 <TextBlock Text="{Binding NotificationTestStatus}"
                                            IsVisible="{Binding NotificationTestStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                            FontSize="12"

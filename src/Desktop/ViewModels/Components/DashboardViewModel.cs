@@ -97,21 +97,20 @@ public partial class DashboardViewModel : ViewModelBase
 
             if (_settingsService.NotifyOnComplete)
             {
-                // Windows notification only when the user is in another app; in-app message
-                // when the app is in front (a toast for the window you're looking at is noise).
-                if (SystemNotificationService.IsAppInForeground())
-                {
-                    if (aiSubtitleProblem == null)
-                        _snackbarManager.NotifySuccess($"Downloaded: {downloadItem.Title}");
-                }
-                else
-                {
-                    var body =
-                        aiSubtitleProblem == null
-                            ? downloadItem.Title
-                            : $"{downloadItem.Title}\n{aiSubtitleProblem}";
-                    _ = _systemNotifications.ShowDownloadCompleteAsync(body, downloadItem.FilePath);
-                }
+                // Always a native Windows notification (banner + kept in the notification
+                // center), like other desktop apps. Falls back to the in-app message if Windows
+                // notifications aren't available.
+                var body =
+                    aiSubtitleProblem == null
+                        ? downloadItem.Title
+                        : $"{downloadItem.Title}\n{aiSubtitleProblem}";
+                var title = downloadItem.Title;
+                _ = ShowCompletionNotificationAsync(
+                    body,
+                    title,
+                    downloadItem.FilePath,
+                    aiSubtitleProblem != null
+                );
             }
 
             if (_settingsService.OpenFolderAfterDownload)
@@ -269,6 +268,18 @@ public partial class DashboardViewModel : ViewModelBase
         }
     }
 
+    private async Task ShowCompletionNotificationAsync(
+        string body,
+        string title,
+        string? filePath,
+        bool warningAlreadyShown
+    )
+    {
+        var sent = await _systemNotifications.ShowDownloadCompleteAsync(body, filePath);
+        if (!sent && !warningAlreadyShown)
+            Dispatcher.UIThread.Post(() => _snackbarManager.NotifySuccess($"Downloaded: {title}"));
+    }
+
     /// <summary>
     /// Asks "Turn on download notifications?" the first time the user starts a download in
     /// each new version of the app (never at startup). Not now turns notifications off.
@@ -289,8 +300,11 @@ public partial class DashboardViewModel : ViewModelBase
             Title = "Get notified when downloads finish?",
             Message =
                 "Turn on Windows notifications to know the moment a download is done, even "
-                + "while you're in another app. Each notification has Open file and Show in "
+                + "while you're in another app. They're kept in the Windows notification center, and each has Open file and Show in "
                 + "folder buttons.\n\n"
+                + "Tip: if Windows Do not disturb is on, you won't see the pop-up (it's still saved "
+                + "in the notification center). To let these through, make Enhanced YouTube "
+                + "Downloader a priority app in Windows Settings › System › Notifications.\n\n"
                 + "You can change this any time in Settings › Downloads › Notify When Done.",
             PrimaryButtonText = "Turn On",
             SecondaryButtonText = "Not now",

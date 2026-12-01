@@ -183,7 +183,7 @@
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Notifications"/>
                                     <TextBlock Grid.Column="1" Classes="body"
-                                               Text="Turn on Notify When Done to get a Windows notification, with Open file and Show in folder buttons, when a download finishes while you're in another app. Settings › Downloads has a test button."/>
+                                               Text="Turn on Notify When Done to get a Windows notification, with Open file and Show in folder buttons, each time a download finishes. Settings › Downloads has a test button."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Updates"/>
@@ -233,7 +233,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Behavior"/>
-                                    <TextBlock Grid.Column="1" Classes="body" Text="Auto-start downloads, open the folder when one finishes, and Notify When Done (a Windows notification while you're in another app)."/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Auto-start downloads, open the folder when one finishes, and Notify When Done (a Windows notification each time one finishes)."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Storage"/>

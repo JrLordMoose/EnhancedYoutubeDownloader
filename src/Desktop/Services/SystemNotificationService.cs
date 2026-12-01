@@ -21,6 +21,16 @@ namespace EnhancedYoutubeDownloader.Services;
 public class SystemNotificationService : IDisposable
 {
     private const string AppUserModelId = "ThiinkMG.EnhancedYoutubeDownloader";
+    private const string DisplayName = "Enhanced YouTube Downloader";
+
+    // Dev builds run from src\...\bin\ and use their own ID so they never touch the real one
+    private static readonly bool IsDevBuild = (Environment.ProcessPath ?? string.Empty).Contains(
+        $"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}",
+        StringComparison.OrdinalIgnoreCase
+    );
+
+    private static string ActiveAppUserModelId =>
+        IsDevBuild ? AppUserModelId + ".Dev" : AppUserModelId;
 
     // Matches setup.iss: {group}\{#MyAppName}. Re-saving the installer's own shortcut (same
     // target, now with our AUMID) avoids a duplicate Start-menu entry.
@@ -65,6 +75,8 @@ public class SystemNotificationService : IDisposable
             _manager = CreateManager();
             _manager.Initialize().GetAwaiter().GetResult();
             _manager.NotificationActivated += OnNotificationActivated;
+            if (OperatingSystem.IsWindows())
+                BrandRegistration();
             TraceLog.Write("[NOTIFY] Windows notification manager initialized");
             return true;
         }
@@ -80,15 +92,8 @@ public class SystemNotificationService : IDisposable
     [System.Runtime.Versioning.SupportedOSPlatform("windows10.0.17763")]
     private static INotificationManager CreateManager()
     {
-        var exePath = Environment.ProcessPath ?? string.Empty;
-        // Dev builds run from src\...\bin\. Never let them overwrite the real shortcut.
-        var isDevBuild = exePath.Contains(
-            $"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}",
-            StringComparison.OrdinalIgnoreCase
-        );
-
         WindowsApplicationContext context;
-        if (isDevBuild)
+        if (IsDevBuild)
         {
             context = WindowsApplicationContext.FromCurrentProcess(
                 DevShortcutName,
@@ -120,8 +125,86 @@ public class SystemNotificationService : IDisposable
         return new WindowsNotificationManager(context);
     }
 
+    /// <summary>
+    /// The notification library registers the app under its exe name with a generic icon.
+    /// Overwrite that with the proper display name and the app's own icon, so Windows shows
+    /// "Enhanced YouTube Downloader" in banners, the notification center and Settings.
+    /// </summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static void BrandRegistration()
+    {
+        try
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(
+                $@"Software\Classes\AppUserModelId\{ActiveAppUserModelId}"
+            );
+            key.SetValue("DisplayName", IsDevBuild ? DisplayName + " (Dev)" : DisplayName);
+
+            var exePath = Environment.ProcessPath;
+            if (!string.IsNullOrEmpty(exePath))
+            {
+                var iconPath = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                    "EnhancedYoutubeDownloader",
+                    "notification-icon.png"
+                );
+                Directory.CreateDirectory(Path.GetDirectoryName(iconPath)!);
+                using (var icon = System.Drawing.Icon.ExtractAssociatedIcon(exePath))
+                using (var bitmap = icon?.ToBitmap())
+                    bitmap?.Save(iconPath, System.Drawing.Imaging.ImageFormat.Png);
+                if (File.Exists(iconPath))
+                    key.SetValue("IconUri", iconPath);
+            }
+            key.SetValue("IconBackgroundColor", "00000000");
+        }
+        catch (Exception ex)
+        {
+            TraceLog.Write($"[NOTIFY] Could not set display name/icon: {ex.Message}");
+        }
+    }
+
+    /// <summary>What Windows currently allows for this app's notifications.</summary>
+    public enum WindowsNotificationState
+    {
+        Unknown,
+        Enabled,
+        OffForThisApp,
+        OffForAllApps,
+        BlockedByAdministrator,
+    }
+
+    public WindowsNotificationState GetWindowsState()
+    {
+        if (!IsSupported || !OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763))
+            return WindowsNotificationState.Unknown;
+        try
+        {
+            var setting = Windows
+                .UI.Notifications.ToastNotificationManager.CreateToastNotifier(ActiveAppUserModelId)
+                .Setting;
+            return setting switch
+            {
+                Windows.UI.Notifications.NotificationSetting.Enabled =>
+                    WindowsNotificationState.Enabled,
+                Windows.UI.Notifications.NotificationSetting.DisabledForApplication =>
+                    WindowsNotificationState.OffForThisApp,
+                Windows.UI.Notifications.NotificationSetting.DisabledForUser =>
+                    WindowsNotificationState.OffForAllApps,
+                Windows.UI.Notifications.NotificationSetting.DisabledByGroupPolicy =>
+                    WindowsNotificationState.BlockedByAdministrator,
+                _ => WindowsNotificationState.Unknown,
+            };
+        }
+        catch (Exception ex)
+        {
+            // Throws before the app has registered (notifications never turned on)
+            TraceLog.Write($"[NOTIFY] Could not read Windows notification setting: {ex.Message}");
+            return WindowsNotificationState.Unknown;
+        }
+    }
+
     /// <summary>"Download complete" notification with Open file / Show in folder buttons.</summary>
-    public Task ShowDownloadCompleteAsync(string title, string? filePath)
+    public Task<bool> ShowDownloadCompleteAsync(string title, string? filePath)
     {
         var notification = new Notification
         {
@@ -146,7 +229,8 @@ public class SystemNotificationService : IDisposable
             new Notification
             {
                 Title = "Notifications are working",
-                Body = "You'll see this when a download finishes while you're in another app.",
+                Body =
+                    "You'll see one of these each time a download finishes. They're also kept in the Windows notification center.",
             }
         );
 

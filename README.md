@@ -46,7 +46,7 @@ The landing page has the download button, screenshots, an install walkthrough an
 - 🚀 **Multi-Platform Downloads** - YouTube, TikTok, X/Twitter, Facebook, Dailymotion, SoundCloud and 1,800+ sites via yt-dlp, with real titles and thumbnails (Instagram, Reddit and Vimeo need a cookies.txt)
 - 🚀 **Automatic Updates** - Prompted on startup with a progress window, or check any time from Settings › General › Check for updates now (Windows)
 - 🚀 **Light and Dark Themes** - Follows Windows automatically or pick one
-- 🚀 **Windows Notifications** - Get notified when a download finishes while you're in another app, with **Open file** and **Show in folder** buttons (opt-in)
+- 🚀 **Windows Notifications** - A native Windows notification each time a download finishes (kept in the notification center), with **Open file** and **Show in folder** buttons (opt-in)
 - 🚀 **Better Feedback** - Selectable/copyable text, a built-in How-to-Use guide and a [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 - 🚀 **Performance Optimization** - Parallel downloads and retry logic
 
@@ -81,7 +81,7 @@ Click **Tutorial** in the app any time for the full guide.
 | | Subtitles / Subtitle Language / Style | Download subtitles in your language: **Embedded** (toggle in your player), **Burned-In** (always visible) or a separate **.srt** file |
 | | AI Subtitles | Creates subtitles on your PC with OpenAI Whisper ("base" model) when a video has none. Slower than downloading; downloads a ~141 MB model once, then works offline. Shows real progress and tells you if it fails |
 | | Tags | Adds title, artist and cover art to the file |
-| | Auto-start / Open Folder / Notify When Done | Start downloads right away, open the folder when one finishes, and get a Windows notification while you're in another app. **Send test notification** and **Windows notification settings** sit right below it |
+| | Auto-start / Open Folder / Notify When Done | Start downloads right away, open the folder when one finishes, and get a Windows notification each time one finishes. **Send test notification** and **Windows notification settings** sit right below it |
 | | Storage | Default download folder, and where the app keeps its cache (restart after changing) |
 | **Advanced** | Authentication | A **cookies.txt** file for sites that need sign-in (recommended), or browser cookies (only Firefox works on Windows). See the [Cookies Guide](COOKIES_GUIDE.md). |
 | | Cache Management | Shows the size of saved video info and clears it |

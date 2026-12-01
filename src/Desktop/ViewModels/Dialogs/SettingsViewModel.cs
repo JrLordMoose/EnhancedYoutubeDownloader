@@ -191,6 +191,8 @@ public partial class SettingsViewModel : DialogViewModelBase
     {
         _systemNotifications = systemNotifications;
         _settings = settingsService;
+        if (Settings.NotifyOnComplete && _systemNotifications.EnsureInitialized())
+            RefreshWindowsNotificationStatus();
         _dialogManager = dialogManager;
         _viewModelManager = viewModelManager;
         _cacheService = cacheService;
@@ -299,10 +301,30 @@ public partial class SettingsViewModel : DialogViewModelBase
     [RelayCommand]
     private async Task SendTestNotificationAsync()
     {
-        NotificationTestStatus = await _systemNotifications.SendTestAsync()
-            ? "Sent. If you don't see it, check Windows notification settings and Do not disturb."
+        var sent = await _systemNotifications.SendTestAsync();
+        RefreshWindowsNotificationStatus();
+        NotificationTestStatus = sent
+            ? "Sent. No banner? Do not disturb may be on: it still appears in the notification center."
             : "Windows notifications aren't available on this PC.";
     }
+
+    /// <summary>What Windows currently allows for this app (shown under Notify When Done).</summary>
+    [ObservableProperty]
+    private string? _windowsNotificationStatus;
+
+    private void RefreshWindowsNotificationStatus() =>
+        WindowsNotificationStatus = _systemNotifications.GetWindowsState() switch
+        {
+            SystemNotificationService.WindowsNotificationState.Enabled =>
+                "Windows: notifications are on for this app.",
+            SystemNotificationService.WindowsNotificationState.OffForThisApp =>
+                "Windows: notifications are turned off for this app. Turn them on in Windows notification settings.",
+            SystemNotificationService.WindowsNotificationState.OffForAllApps =>
+                "Windows: all notifications are turned off on this PC. Turn them on in Windows notification settings.",
+            SystemNotificationService.WindowsNotificationState.BlockedByAdministrator =>
+                "Windows: notifications are blocked by your administrator.",
+            _ => null,
+        };
 
     [RelayCommand]
     private void OpenWindowsNotificationSettings() =>
