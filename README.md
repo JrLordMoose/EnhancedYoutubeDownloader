@@ -44,10 +44,13 @@ The landing page has the download button, screenshots, an install walkthrough an
 - 🚀 **Pause and Restart** - Pause a download and continue it later (it restarts from the beginning)
 - 🚀 **Enhanced Error Handling** - User-friendly messages with actions, plus an automatic sign-in prompt
 - 🚀 **Multi-Platform Downloads** - YouTube, TikTok, X/Twitter, Facebook, Dailymotion, SoundCloud and 1,800+ sites via yt-dlp, with real titles and thumbnails (Instagram, Reddit and Vimeo need a cookies.txt)
-- 🚀 **Automatic Updates** - Prompted on startup with a progress window, or check any time from Settings › General › Check for updates now (Windows)
+- 🚀 **Automatic Updates** - Checked every time the app starts; new versions are required, show what's new and install with a progress window (Windows)
 - 🚀 **Light and Dark Themes** - Follows Windows automatically or pick one
 - 🚀 **Copy or Open the Original Link** - Every download has a **Link** button: copy the video's link or open the original video on its site
 - 🚀 **Duplicate Downloads** - Already have that video? Choose **Replace existing video**, **Keep both** (saved as "Video (N).mp4", the next number up) or **Rename and save**. Remember your choice, or set it in Settings › Advanced
+- 🚀 **Bulk Downloads** - Paste several links at once (separated by commas, spaces or new lines, from one or more sites). A Bulk Download window shows one card per video with its own quality, format, subtitles and save location, an optional "apply this change to all" prompt, a "save all to one folder" option (with **New folder…**), and duplicate handling per video before you click **Download All**
+- 🚀 **Terms You Accept Once** - Accept the Terms of Use and Privacy Policy before using the app (in the installer, or once in the app). Updates only ask again if the terms change, and you can save them as a text file
+- 🚀 **Clean Install and Uninstall** - Optional "Uninstall" shortcut wherever you want it, Windows Installed apps shows the right version, publisher and size, and uninstalling removes every shortcut and never deletes your videos
 - 🚀 **Choose Your Download Folder** - The app asks where to save downloads the first time you open each new version (and after a settings reset)
 - 🚀 **Windows Notifications** - A native Windows notification each time a download finishes (kept in the notification center), with **Open file** and **Show in folder** buttons (opt-in)
 - 🚀 **Better Feedback** - Selectable/copyable text, a built-in How-to-Use guide and a [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
@@ -89,7 +92,7 @@ Click **Tutorial** in the app any time for the full guide.
 | Tab | Setting | What it does |
 |---|---|---|
 | **General** | Theme | Light, Dark, or Auto (follows Windows) |
-| | Automatic Updates | Checks for a new version at startup and asks before installing. To check any time, click **Check for updates now** right below it. |
+| | Automatic Updates | Always on: checks for a new version every time the app starts. New versions are required (**Update Now**, or **Decline and close** and be asked again next launch). To check any time, click **Check for updates now**. |
 | **Downloads** | Parallel Downloads | How many download at once (the rest wait in line) |
 | | Default Quality / Format / MP3 Quality | What the download window starts with; MP3 Quality sets the audio bitrate (Best VBR, 320, 192, 128 kbps) |
 | | Subtitles / Subtitle Language / Style | Download subtitles in your language: **Embedded** (toggle in your player), **Burned-In** (always visible) or a separate **.srt** file |
@@ -109,7 +112,17 @@ Click **Tutorial** in the app any time for the full guide.
 
 ### Updating
 
-The app checks for updates at startup and asks **Update Now / Later**. Update Now shows the download progress and the install folder, then the app closes, installs and reopens by itself (about 10–20 seconds). Later installs it the next time you close the app.
+The app checks for a new version **every time it starts** (and from Settings › General › **Check for updates now**). **Updates are required:** the **Update available** window shows **What's new** in that version and two buttons:
+
+- **Update Now** shows the download progress and the install folder, then the app closes, installs and reopens by itself (about 10–20 seconds).
+- **Decline and close** (after a "Go back / Close app" check) closes the app. It asks again every time you open it, until you update.
+- **Terms:** if the Terms of Use or Privacy Policy changed in that version, the window shows the new terms and **Update Now** stays disabled until you tick **I accept**. If they didn't change and you accepted them before, it just says *Terms unchanged (v1.0, last updated …)* with a link and a **Download terms (.txt)** button.
+- If you're offline or the update can't download, the app keeps working and tries again next time.
+
+Updates replace the app's files in place: your settings, download folder, shortcuts and videos stay as they are.
+
+<img width="49%" alt="Update available window with What's new, Terms unchanged, Decline and close and Update Now" src="docs/images/app-update-dialog.png" />
+<img width="49%" alt="One-time Terms of Use and Privacy Policy window with a required checkbox" src="docs/images/app-terms-dialog.png" />
 
 > **On v0.4.8 or older?** Those versions can't finish an automatic update. Download and run the latest installer from [Releases](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest). It updates in place and keeps your downloads. On **v0.4.9**, choose **Update Now** (not Later) when prompted.
 
@@ -133,7 +146,7 @@ The app checks for updates at startup and asks **Update Now / Later**. Update No
 
 #### Windows
 Download and run the installer:
-1. **[Download EnhancedYoutubeDownloader-Setup-v0.4.15.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.4.15/EnhancedYoutubeDownloader-Setup-v0.4.15.exe)** (~93 MB)
+1. **[Download EnhancedYoutubeDownloader-Setup-v0.4.16.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.4.16/EnhancedYoutubeDownloader-Setup-v0.4.16.exe)** (~93 MB)
 2. Run the installer and follow the setup wizard
 
 **⚠️ Windows SmartScreen Warning**
@@ -154,17 +167,31 @@ You may see a red warning screen saying "Windows protected your PC".
 2. Click **"Run anyway"** button that appears
 3. The installer is safe - all code is open-source and can be reviewed on GitHub
 
-3. Choose installation options:
+3. **Terms of Use and Privacy Policy:** read them, choose **I accept**, then **Next** (you can't continue without accepting; with **I do not accept** a note explains that **Cancel** exits and nothing is installed). **Save as text file** keeps a copy. You accept once: the app won't ask again unless the terms change.
+
+   <img width="420" alt="Installer Terms of Use and Privacy Policy page" src="docs/images/installer-terms-page.png" />
+4. Choose installation options:
    - ✅ Create desktop shortcut (default: checked)
    - ✅ Launch after installation (default: checked)
-4. Click Install and you're ready to download!
+5. **Uninstall shortcut (optional, first install only):** *No uninstall shortcut* is selected by default. You can instead put an "Uninstall Enhanced YouTube Downloader" shortcut **on the Desktop**, **in the Start menu folder**, or **in a folder you choose**.
+6. Click Install and you're ready to download!
 
 **Features:**
-- Professional Windows installer with desktop shortcut
-- Start Menu integration with uninstall shortcut
-- Add/Remove Programs integration
-- Custom uninstaller (uninstall.exe) in install folder
-- Smart uninstaller with optional data cleanup
+- Per-user install (no admin needed) to `%LocalAppData%\Programs\Enhanced YouTube Downloader`
+- Terms of Use and Privacy Policy page (version 1.0, accept once, save as .txt)
+- Desktop and Start menu shortcuts, plus an optional uninstall shortcut where you choose
+- Listed in Windows **Settings › Apps › Installed apps** with the current version, publisher (Thiink Media Graphics), size and a working Uninstall button
+- Automatic updates keep shortcuts, settings and videos as they are
+- FFmpeg + yt-dlp bundled for video download and conversion (no extra installs)
+- Dependency validation on startup with download links
+
+#### Uninstalling (Windows)
+
+Use any of these: **Settings › Apps › Installed apps › Enhanced YouTube Downloader › Uninstall**, the app's **Settings › Advanced › Uninstall**, or your uninstall shortcut if you created one.
+
+- You're asked whether to also remove your **settings and saved app data** (settings, video-info cache and unfinished download progress in `%AppData%\EnhancedYoutubeDownloader`). Choose **No** to keep them for a reinstall.
+- **Your downloaded videos are never deleted.**
+- Every shortcut the installer made is removed (Desktop, Start menu, your uninstall shortcut wherever you put it), plus shortcuts pinned to the taskbar or Start. Windows doesn't let apps unpin themselves, so a pinned taskbar button can stay visible until Explorer refreshes or you sign out; it no longer opens anything and you can right-click › Unpin it.
 - FFmpeg + yt-dlp bundled for video download and conversion (no extra installs)
 - Dependency validation on startup with download links
 
@@ -281,15 +308,18 @@ dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r win-x6
 # 2. Build installer with Inno Setup
 "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
 
-# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.4.15.exe
+# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.4.16.exe
 ```
 
 **Installer Features:**
+- Terms of Use + Privacy Policy page from `Installer Docs/` (current version in `Installer Docs/terms.json`)
 - Desktop shortcut creation (default: enabled)
 - Launch application after installation (default: enabled)
-- Start Menu shortcuts (app + uninstaller)
-- Add/Remove Programs integration
-- Smart data cleanup on uninstall with user confirmation
+- Start Menu shortcut, plus an optional uninstall shortcut (Desktop, Start menu or any folder)
+- Add/Remove Programs integration (kept current by the app after automatic updates)
+- Uninstall removes every shortcut and, if the user agrees, the app data; never videos
+
+**Releases:** see `.claude/agents/release-version-manager-agent.md` and `scripts/prepare-release.py` (version bump, CHANGELOG, What's new, terms marker), and [CHANGELOG.md](CHANGELOG.md).
 
 See [CLAUDE.md](CLAUDE.md) for detailed build instructions.
 
@@ -335,6 +365,8 @@ src/
 ## Terms of Use & Privacy
 
 **In short:** the app is free and open source, has no accounts, ads, analytics or telemetry, and keeps your downloads, settings and cookies on your computer. Use it only for content you have the right to download and follow each site's rules.
+
+You accept the terms once (when installing, or the first time you open the app). The current version is **1.0, last updated December 1, 2026**; every version is kept in [Installer Docs](Installer%20Docs). Updates only ask again when the version changes.
 
 - 📜 [Terms of Use](https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5)
 - 🔒 [Privacy Policy](https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9)

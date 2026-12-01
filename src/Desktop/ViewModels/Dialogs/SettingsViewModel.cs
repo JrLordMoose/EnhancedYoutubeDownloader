@@ -657,18 +657,21 @@ public partial class SettingsViewModel : DialogViewModelBase
 
                 // Same flow as the startup check. v0.4.7 launched the updater here but never
                 // exited, so the updater timed out after ~15s and nothing was installed.
-                if (await _updateCoordinator.PromptAsync(newVersion))
+                var choice = await _updateCoordinator.PromptAsync(newVersion);
+                if (choice == TermsChoice.UpdateNow)
                 {
                     TraceLog.Write($"[SETTINGS] User accepted update v{newVersion}");
                     await _updateCoordinator.InstallNowAsync(newVersion);
                 }
                 else
                 {
-                    TraceLog.Write("[SETTINGS] User chose Later.");
-                    UpdateStatus =
-                        $"Update v{newVersion.ToString(3)} will install when you close the app";
-                    _ = _updateCoordinator.ScheduleInstallOnExitAsync(newVersion);
-                    await ReopenSettingsAsync(returnTab);
+                    // Required updates: declining closes the app (asked again next launch)
+                    TraceLog.Write("[SETTINGS] Required update declined; closing the app");
+                    if (
+                        Avalonia.Application.Current?.ApplicationLifetime
+                        is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop
+                    )
+                        desktop.Shutdown(0);
                 }
             }
         }

@@ -206,6 +206,16 @@ public partial class DashboardViewModel : ViewModelBase
         if (string.IsNullOrWhiteSpace(Query))
             return;
 
+        // Two or more links (commas, spaces or line breaks): Bulk Download. One link or search
+        // text keeps the normal flow below unchanged.
+        var bulk = BulkUrlParser.Parse(Query);
+        if (bulk.IsBulk)
+        {
+            await AskAboutNotificationsOnceAsync();
+            await ProcessBulkAsync(bulk);
+            return;
+        }
+
         // Validate query before processing
         if (!IsValidQuery(Query))
         {
@@ -677,6 +687,337 @@ public partial class DashboardViewModel : ViewModelBase
         return path;
     }
 
+    /// <summary>Text under the loading spinner ("Fetching video 3 of 7…").</summary>
+    [ObservableProperty]
+    private string _busyMessage = "Resolving query...";
+
+    /// <summary>
+    /// Bulk Download: resolve every link (a few at a time), show one card per video, then queue
+    /// each card as its own download. Bad links are flagged in the dialog; the batch never fails
+    /// as a whole. Playlists and channels are expanded into one card per video.
+    /// </summary>
+    private async Task ProcessBulkAsync(BulkParseResult parse)
+    {
+        IsBusy = true;
+        QueryError = null;
+        var defaultFolder = !string.IsNullOrWhiteSpace(_settingsService.DefaultDownloadPath)
+            ? _settingsService.DefaultDownloadPath
+            : Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
+
+        var flagged = new List<FlaggedEntry>(parse.Flagged);
+        var perLink = new List<BulkVideoItemViewModel>?[parse.Urls.Count];
+
+        try
+        {
+            var done = 0;
+            BusyMessage = $"Fetching video 0 of {parse.Urls.Count}…";
+            using var gate = new SemaphoreSlim(4);
+            var tasks = parse.Urls.Select(
+                async (url, index) =>
+                {
+                    await gate.WaitAsync();
+                    try
+                    {
+                        perLink[index] = await ResolveBulkLinkAsync(url);
+                    }
+                    finally
+                    {
+                        gate.Release();
+                        var n = Interlocked.Increment(ref done);
+                        Dispatcher.UIThread.Post(() =>
+                            BusyMessage = $"Fetching video {n} of {parse.Urls.Count}…"
+                        );
+                    }
+                }
+            );
+            await Task.WhenAll(tasks);
+        }
+        finally
+        {
+            IsBusy = false;
+            BusyMessage = "Resolving query...";
+        }
+
+        var cards = perLink.Where(list => list != null).SelectMany(list => list!).ToList();
+
+        // A playlist can contain a video that was also pasted on its own: keep the first one
+        var seenIds = new HashSet<string>(StringComparer.Ordinal);
+        var extraDuplicates = 0;
+        cards = cards
+            .Where(c =>
+            {
+                if (c.Video == null || string.IsNullOrWhiteSpace(c.Video.Id.Value))
+                    return true;
+                if (seenIds.Add(c.Platform + ":" + c.Video.Id.Value))
+                    return true;
+                extraDuplicates++;
+                return false;
+            })
+            .ToList();
+
+        var quality = GetDefaultQualityOption(_settingsService.DefaultQuality);
+        var format = GetDefaultFormatOption(_settingsService.DefaultFormat);
+        foreach (var card in cards.Where(c => c.IsLoaded))
+        {
+            card.Initialize(
+                quality,
+                format,
+                _settingsService.ShouldInjectSubtitles,
+                _settingsService.ShouldInjectTags,
+                Path.Combine(defaultFolder, $"{SanitizeFileName(card.Title)}.mp4")
+            );
+        }
+
+        if (cards.Count == 0)
+        {
+            _snackbarManager.NotifyError(
+                flagged.Count > 0
+                    ? $"None of the links could be used ({flagged.Count} flagged: {flagged[0].Reason})"
+                    : "None of the links could be loaded"
+            );
+            return;
+        }
+
+        var dialog = new BulkDownloadViewModel(
+            _dialogManager,
+            cards,
+            flagged,
+            parse.DuplicatesRemoved + extraDuplicates,
+            defaultFolder
+        );
+        if (await _dialogManager.ShowDialogAsync(dialog) != true)
+        {
+            _snackbarManager.NotifyInfo("Bulk download cancelled");
+            return;
+        }
+
+        Query = null;
+        await QueueBulkAsync(dialog.ItemsToDownload);
+    }
+
+    /// <summary>One pasted link → one or more cards (a playlist/channel gives one per video).</summary>
+    private async Task<List<BulkVideoItemViewModel>> ResolveBulkLinkAsync(string url)
+    {
+        try
+        {
+            var result = await _queryResolver.ResolveAsync(url);
+            switch (result.Kind)
+            {
+                case QueryResultKind.Video when result.Video != null:
+                {
+                    var video = result.Video;
+                    if (video is GenericVideo)
+                        video = await _downloadService.TryFetchVideoInfoAsync(video.Url) ?? video;
+                    return new()
+                    {
+                        new BulkVideoItemViewModel(_dialogManager, video, url, result.Platform),
+                    };
+                }
+
+                case QueryResultKind.Playlist
+                or QueryResultKind.Channel when result.Videos?.Count > 0:
+                {
+                    var from = result.Kind == QueryResultKind.Playlist ? "playlist" : "channel";
+                    var note = $"From {from}: {result.Title}";
+                    return result
+                        .Videos.Select(v => new BulkVideoItemViewModel(
+                            _dialogManager,
+                            v,
+                            v.Url,
+                            result.Platform,
+                            sourceNote: note
+                        ))
+                        .ToList();
+                }
+
+                default:
+                    return new()
+                    {
+                        new BulkVideoItemViewModel(
+                            _dialogManager,
+                            null,
+                            url,
+                            result.Platform,
+                            "no video was found at this link"
+                        ),
+                    };
+            }
+        }
+        catch (Exception ex)
+        {
+            TraceLog.Write($"[BULK] Couldn't resolve {url}: {ex.Message}");
+            return new()
+            {
+                new BulkVideoItemViewModel(
+                    _dialogManager,
+                    null,
+                    url,
+                    PlatformType.Unknown,
+                    ex.Message.Length > 140 ? ex.Message[..137] + "…" : ex.Message
+                ),
+            };
+        }
+    }
+
+    /// <summary>
+    /// Queues every bulk card as its own download. Duplicates use the choice made on the card;
+    /// any left unresolved are asked one at a time ("1 of 3"), following Settings › Advanced ›
+    /// Duplicate Downloads when it isn't "Always ask".
+    /// </summary>
+    private async Task QueueBulkAsync(IReadOnlyList<BulkVideoItemViewModel> cards)
+    {
+        var reservedPaths = GetActiveDownloadPaths();
+        var planned = cards
+            .Select(card =>
+            {
+                var profile = CreateFormatProfile(
+                    card.SelectedQuality,
+                    card.SelectedFormat,
+                    card.DownloadSubtitles && card.CanSubtitles,
+                    card.InjectTags && card.CanTags
+                );
+                var path = Path.ChangeExtension(card.FilePath, "." + profile.Container);
+                return (Card: card, Profile: profile, Path: path);
+            })
+            .ToList();
+
+        // Unresolved duplicates (no choice on the card, or the file appeared since)
+        var unresolved = planned
+            .Where(p =>
+                File.Exists(p.Path)
+                && (
+                    p.Card.DuplicateChoice == BulkDuplicateChoice.None
+                    || !string.Equals(p.Path, p.Card.FilePath, StringComparison.OrdinalIgnoreCase)
+                )
+            )
+            .Select(p => p.Path)
+            .ToList();
+        var askedChoices = new Dictionary<string, DuplicateDownloadAction?>(
+            StringComparer.OrdinalIgnoreCase
+        );
+        for (var i = 0; i < unresolved.Count; i++)
+        {
+            askedChoices[unresolved[i]] = await ChooseDuplicateActionAsync(
+                new[] { unresolved[i] },
+                unresolved.Count > 1 ? $"{i + 1} of {unresolved.Count}" : null
+            );
+        }
+
+        var added = 0;
+        var skipped = 0;
+        foreach (var (card, profile, requestedPath) in planned)
+        {
+            string? path;
+            if (askedChoices.TryGetValue(requestedPath, out var asked))
+            {
+                path = asked switch
+                {
+                    null => null,
+                    DuplicateDownloadAction.Rename => await PromptRenameAsync(
+                        requestedPath,
+                        reservedPaths
+                    ),
+                    { } action => ResolveDownloadPath(requestedPath, action, reservedPaths),
+                };
+            }
+            else
+            {
+                switch (card.DuplicateChoice)
+                {
+                    case BulkDuplicateChoice.Rename when card.RenamedPath != null:
+                        path = File.Exists(card.RenamedPath)
+                            ? ResolveDownloadPath(
+                                card.RenamedPath,
+                                DuplicateDownloadAction.KeepBoth,
+                                reservedPaths
+                            )
+                            : ResolveDownloadPath(
+                                card.RenamedPath,
+                                DuplicateDownloadAction.Replace,
+                                reservedPaths
+                            );
+                        break;
+                    case BulkDuplicateChoice.DeleteExisting:
+                        if (!TryRecycle(requestedPath))
+                        {
+                            _snackbarManager.NotifyWarning(
+                                $"Couldn't move \"{Path.GetFileName(requestedPath)}\" to the Recycle Bin; saving as a new copy instead"
+                            );
+                        }
+                        path = ResolveDownloadPath(
+                            requestedPath,
+                            DuplicateDownloadAction.KeepBoth,
+                            reservedPaths
+                        );
+                        break;
+                    case BulkDuplicateChoice.Replace:
+                        path = ResolveDownloadPath(
+                            requestedPath,
+                            DuplicateDownloadAction.Replace,
+                            reservedPaths
+                        );
+                        break;
+                    default:
+                        // Not on disk (or Keep both chosen): a new name only if needed
+                        path = ResolveDownloadPath(
+                            requestedPath,
+                            DuplicateDownloadAction.KeepBoth,
+                            reservedPaths
+                        );
+                        break;
+                }
+            }
+
+            if (path == null)
+            {
+                skipped++;
+                continue;
+            }
+
+            var item = await _downloadService.CreateDownloadAsync(
+                card.Video!,
+                path,
+                profile,
+                card.Platform
+            );
+            Downloads.Add(item);
+            added++;
+            if (_settingsService.AutoStartDownload)
+                await _downloadService.StartDownloadAsync(item);
+        }
+
+        _snackbarManager.Notify(
+            skipped == 0
+                ? $"Added {added} video{(added == 1 ? "" : "s")} to the queue"
+                : $"Added {added} video{(added == 1 ? "" : "s")} to the queue ({skipped} skipped)"
+        );
+    }
+
+    /// <summary>Moves a file to the Recycle Bin (recoverable). False if Windows refused.</summary>
+    private static bool TryRecycle(string path)
+    {
+        try
+        {
+            if (!File.Exists(path))
+                return true;
+            if (OperatingSystem.IsWindows())
+            {
+                Microsoft.VisualBasic.FileIO.FileSystem.DeleteFile(
+                    path,
+                    Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs,
+                    Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin
+                );
+                return !File.Exists(path);
+            }
+            return false;
+        }
+        catch (Exception ex)
+        {
+            TraceLog.Write($"[BULK] Recycle failed for {path}: {ex.Message}");
+            return false;
+        }
+    }
+
     /// <summary>
     /// "Rename and save": a Save window in the file's folder with the next copy name filled in.
     /// Picking an existing file there means replace it (Windows asks to confirm). Returns null
@@ -723,7 +1064,8 @@ public partial class DashboardViewModel : ViewModelBase
     /// Downloads, or asks. Returns null when the user cancels.
     /// </summary>
     private async Task<DuplicateDownloadAction?> ChooseDuplicateActionAsync(
-        IReadOnlyList<string> existingPaths
+        IReadOnlyList<string> existingPaths,
+        string? counter = null
     )
     {
         while (true)
@@ -736,6 +1078,7 @@ public partial class DashboardViewModel : ViewModelBase
             {
                 ExistingFileNames = existingPaths.Select(p => Path.GetFileName(p)).ToList(),
                 Folder = Path.GetDirectoryName(existingPaths[0]) ?? string.Empty,
+                Counter = counter,
             };
             await _dialogManager.ShowDialogAsync(dialog);
 

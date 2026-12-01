@@ -177,6 +177,18 @@ public partial class SettingsService : SettingsBase, INotifyPropertyChanged
     [DefaultValue("")]
     public string DownloadFolderPromptVersion { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Terms of Use + Privacy Policy version the user accepted (Update B: asked again only when
+    /// the terms version changes). Empty until accepted; the installer's acceptance is also read
+    /// from the registry by TermsService.
+    /// </summary>
+    [DefaultValue("")]
+    public string AcceptedTermsVersion { get; set; } = string.Empty;
+
+    /// <summary>When the terms were accepted (yyyy-MM-dd HH:mm, local time).</summary>
+    [DefaultValue("")]
+    public string AcceptedTermsAt { get; set; } = string.Empty;
+
     private bool _askDownloadFolderOnStartup;
 
     /// <summary>Ask where to save downloads every time the app opens (Settings › Advanced).</summary>

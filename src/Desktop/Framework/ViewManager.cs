@@ -23,6 +23,8 @@ public partial class ViewManager
             UpdateProgressViewModel => new UpdateProgressDialog(),
             ErrorDialogViewModel => new ErrorDialog(),
             DuplicateDownloadViewModel => new DuplicateDownloadDialog(),
+            BulkDownloadViewModel => new BulkDownloadDialog(),
+            TermsViewModel => new TermsDialog(),
             _ => null,
         };
 

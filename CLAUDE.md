@@ -135,6 +135,36 @@ EnhancedYoutubeDownloader-X.X.X.zip
 
 ---
 
+## 📜 Terms (Update B) and the release helper (since v0.4.16)
+
+- **Terms live in `Installer Docs/`**: one folder per version, `v[version] [yyyy-mm-dd]/`, with
+  `v[version] Terms of Use.md`, `v[version] Privacy Policy.md` (copied verbatim from the Notion
+  pages, never invented) and the generated `v[version] Terms and Privacy.txt`. Folders are
+  append-only. `Installer Docs/terms.json` names the CURRENT version.
+- `python scripts/build-terms.py` regenerates the .txt (build-installer.ps1 runs it and passes
+  the version to Inno Setup). The csproj embeds the same .txt into the app (`TermsService`).
+- **Installer**: license page = the terms (Save as text file button); acceptance is written to
+  `HKCU\Software\ThiinkMG\EnhancedYoutubeDownloader\TermsAcceptedVersion`.
+- **App**: first launch asks once if the accepted version (settings.json `AcceptedTermsVersion`
+  or the installer's registry value) is older than the bundled one (`TermsDialog`).
+- **Updates**: `UpdateCoordinator.PromptAsync` shows What's new (from the GitHub release's
+  `## What's New` bullets) and, only if the release marker
+  `<!-- terms-version: X | terms-updated: YYYY-MM-DD -->` is newer than the accepted version,
+  the new terms with a required checkbox.
+- **Releases**: `python scripts/prepare-release.py bump X.Y.Z --notes <bullets.md>` updates every
+  version location + `CHANGELOG.md`; after `build-installer.ps1`, `prepare-release.py notes X.Y.Z`
+  writes `release/release-notes-vX.Y.Z.md` (What's New + terms marker + links). Full flow and
+  the approval stop: `.claude/agents/release-version-manager-agent.md`.
+- **Uninstaller** (setup.iss): optional uninstall shortcut page (first install only, location in
+  `HKCU\Software\ThiinkMG\EnhancedYoutubeDownloader\UninstallShortcut`); final step removes
+  every .lnk that targets the install folder (Desktop, Start menu, pinned) and the app's registry
+  keys. Never use `{userprofile}` (not an Inno constant). Never delete videos.
+- `InstallRegistration` (app startup) keeps Installed apps' version, publisher, size and
+  UninstallString current after automatic updates and repairs uninstall shortcuts that point
+  to unins000.exe.
+
+---
+
 ## ✅ Pending Deploy / Approvals (scheduled tasks)
 
 **No release ships without the owner's approval.** The scheduled tasks `eyd-monthly-health-check` and `eyd-feedback-and-updates` prepare fixes on a LOCAL branch `fix/YYYY-MM-DD` and record them in

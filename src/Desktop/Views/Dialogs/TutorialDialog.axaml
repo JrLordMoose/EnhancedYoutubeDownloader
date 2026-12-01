@@ -188,7 +188,22 @@
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Updates"/>
                                     <TextBlock Grid.Column="1" Classes="body"
-                                               Text="When a new version is out, the app asks at startup. Update Now shows a progress window, then the app closes, installs and reopens by itself. Later installs it the next time you close the app. To check any time: Settings › General › Check for updates now."/>
+                                               Text="When a new version is out, the app shows what's new and the update is required. Update Now shows a progress window, then the app closes, installs and reopens by itself. Decline and close closes the app and asks again next time. If the terms changed, tick I accept first. Your settings, shortcuts and videos are kept."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Bulk downloads"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="Paste several links at once, separated by commas, spaces or new lines. Each video gets its own card with quality, format and save location; change one and the app offers to apply it to all. Save all videos to one folder (or a New folder…), then click Download All."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Terms"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="You accept the Terms of Use and Privacy Policy once (in the installer or the first time you open the app). Updates only ask again if the terms change. Both windows can save the terms as a text file."/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock Classes="label" Text="Uninstall"/>
+                                    <TextBlock Grid.Column="1" Classes="body"
+                                               Text="Windows Settings › Apps › Installed apps, Settings › Advanced › Uninstall, or your optional uninstall shortcut. You choose whether to keep your settings. Your videos are never deleted, and every shortcut is removed."/>
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -207,7 +222,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Automatic Updates"/>
-                                    <TextBlock Grid.Column="1" Classes="body" Text="Checks for a new version at startup and asks before installing."/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Always on: checks for a new version every time the app starts. Updates are required: Update Now, or Decline and close (asked again next launch)."/>
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -255,7 +270,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Installation"/>
-                                    <TextBlock Grid.Column="1" Classes="body" Text="Where the app is installed (updates go here). Open it in Explorer or run the uninstaller."/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Where the app is installed (updates go here). Open it in Explorer or run the uninstaller (your videos are never deleted)."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Duplicate Downloads"/>

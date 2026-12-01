@@ -18,9 +18,16 @@ public partial class DuplicateDownloadViewModel : DialogViewModelBase
 
     public string Folder { get; init; } = string.Empty;
 
+    /// <summary>"2 of 3" when a bulk batch asks about several files one at a time.</summary>
+    public string? Counter { get; init; }
+
     public string Title =>
         ExistingFileNames.Count == 1
-            ? "This video is already in your folder"
+            ? (
+                Counter == null
+                    ? "This video is already in your folder"
+                    : $"Already in your folder ({Counter})"
+            )
             : $"{ExistingFileNames.Count} of these videos are already in your folder";
 
     public string Message =>

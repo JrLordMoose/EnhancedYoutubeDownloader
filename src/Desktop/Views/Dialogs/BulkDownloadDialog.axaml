@@ -1,0 +1,312 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:EnhancedYoutubeDownloader.ViewModels.Dialogs"
+             xmlns:utils="using:EnhancedYoutubeDownloader.Core.Utils"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="700"
+             x:Class="EnhancedYoutubeDownloader.Views.Dialogs.BulkDownloadDialog"
+             x:DataType="vm:BulkDownloadViewModel"
+             Width="820">
+
+    <Design.DataContext>
+        <vm:BulkDownloadViewModel />
+    </Design.DataContext>
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Opacity" Value="0.85"/>
+        </Style>
+        <Style Selector="TextBlock.note">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppSecondaryTextBrush}"/>
+        </Style>
+        <Style Selector="Button.small">
+            <Setter Property="Padding" Value="10,3"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinHeight" Value="0"/>
+        </Style>
+        <Style Selector="Button.link">
+            <Setter Property="Foreground" Value="{DynamicResource AppAccentTextBrush}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Same look as the Download Video dialog. Auto rows only; the card list scrolls inside a
+         fixed max height (a star row would collapse inside DialogHost, see learning 40). -->
+    <Border Background="{DynamicResource MaterialDesignPaper}"
+            CornerRadius="8"
+            BoxShadow="0 8 16 0 #40000000">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+
+            <!-- Header -->
+            <Border Grid.Row="0"
+                    Background="{DynamicResource MaterialDesignCardBackground}"
+                    BorderBrush="{DynamicResource MaterialDesignDivider}"
+                    BorderThickness="0,0,0,1"
+                    Padding="20,14">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding HeaderText}" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="Each video has its own settings. Remove any you don't want."
+                               FontSize="12" Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Batch options, notices and the inline "apply to all" prompt -->
+            <StackPanel Grid.Row="1" Spacing="10" Margin="20,12,20,8">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="Ask to apply changes to all" FontSize="13"/>
+                        <TextBlock Classes="note" Text="When you change a setting on one video, ask whether to copy it to the others."/>
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsApplyPromptEnabled}" VerticalAlignment="Center"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="Save all videos to one folder" FontSize="13"/>
+                        <TextBlock Classes="note" Text="Puts every video in the same folder (each keeps its own file name)."/>
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1" IsChecked="{Binding UseBatchFolder}" VerticalAlignment="Center"/>
+                </Grid>
+
+                <StackPanel Spacing="6" IsVisible="{Binding UseBatchFolder}">
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <TextBox Grid.Column="0" Text="{Binding BatchFolder, Mode=TwoWay}"
+                                 Theme="{DynamicResource FilledTextBox}" Margin="0,0,8,0"/>
+                        <Button Grid.Column="1" Content="Browse…" Command="{Binding BrowseBatchFolderCommand}"
+                                Theme="{DynamicResource MaterialOutlineButton}" Margin="0,0,8,0" VerticalAlignment="Stretch"/>
+                        <Button Grid.Column="2" Content="New folder…" Command="{Binding ShowNewFolderCommand}"
+                                Theme="{DynamicResource MaterialOutlineButton}" VerticalAlignment="Stretch"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" IsVisible="{Binding IsCreatingFolder}">
+                        <TextBlock Grid.Column="0" Text="New folder name:" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBox Grid.Column="1" Text="{Binding NewFolderName, Mode=TwoWay}"
+                                 Theme="{DynamicResource FilledTextBox}" Margin="0,0,8,0"/>
+                        <Button Grid.Column="2" Classes="small" Theme="{DynamicResource MaterialOutlineButton}" Content="Create" Command="{Binding CreateFolderCommand}" Margin="0,0,6,0"/>
+                        <Button Grid.Column="3" Classes="small" Theme="{DynamicResource MaterialOutlineButton}" Content="Cancel" Command="{Binding CancelNewFolderCommand}"/>
+                    </Grid>
+                    <TextBlock Classes="note" Text="{Binding FolderError}" Foreground="#E57373"
+                               IsVisible="{Binding FolderError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                </StackPanel>
+
+                <!-- Removed / flagged links -->
+                <StackPanel Spacing="4" IsVisible="{Binding HasNotice}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="{Binding NoticeText}" FontSize="12"
+                                   Foreground="{DynamicResource AppSecondaryTextBrush}" VerticalAlignment="Center"/>
+                        <ToggleButton Grid.Column="1" Content="Show flagged links" IsChecked="{Binding ShowFlagged}"
+                                      IsVisible="{Binding HasFlagged}" Theme="{DynamicResource MaterialFlatButton}"
+                                      Foreground="{DynamicResource AppAccentTextBrush}" Padding="4,0" FontSize="12"/>
+                    </Grid>
+                    <ScrollViewer MaxHeight="70" IsVisible="{Binding ShowFlagged}"
+                                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Flagged}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="utils:FlaggedEntry">
+                                <TextBlock FontSize="12" TextWrapping="Wrap">
+                                    <Run Text="⚠ "/><Run Text="{Binding Text}" FontWeight="SemiBold"/><Run Text="  ·  "/><Run Text="{Binding Reason}"/>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+
+                <TextBlock Text="{Binding DuplicatesText}" IsVisible="{Binding HasUnresolvedDuplicates}"
+                           FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource AppAccentTextBrush}"/>
+
+                <!-- Inline "Apply this change to all videos in this batch?" -->
+                <Border IsVisible="{Binding IsPromptVisible}"
+                        Background="{DynamicResource MaterialDesignCardBackground}"
+                        BorderBrush="{DynamicResource AppAccentBrush}"
+                        BorderThickness="2"
+                        CornerRadius="6"
+                        Padding="14,10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="Apply this change to all videos in this batch?" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding PromptChangeText}" FontSize="12" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource AppSecondaryTextBrush}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Button Content="Skip" Command="{Binding SkipCommand}"
+                                    Theme="{DynamicResource MaterialOutlineButton}" MinWidth="80"/>
+                            <Button Content="Apply to all" Command="{Binding ApplyToAllCommand}"
+                                    Theme="{DynamicResource MaterialOutlineButton}" MinWidth="110" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <!-- Video cards -->
+            <ScrollViewer Grid.Row="2"
+                          MaxHeight="{Binding ListMaxHeight}"
+                          Margin="12,0,8,8"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          IsEnabled="{Binding !IsPromptVisible}">
+                <ItemsControl ItemsSource="{Binding Items}" Margin="8,0,12,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BulkVideoItemViewModel">
+                            <Border Background="{DynamicResource MaterialDesignCardBackground}"
+                                    BorderBrush="{DynamicResource MaterialDesignDivider}"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="14,12"
+                                    Margin="0,0,0,10">
+                                <StackPanel Spacing="10">
+
+                                    <!-- Video info -->
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                        <Border Grid.Column="0" Width="96" Height="54" CornerRadius="4" ClipToBounds="True"
+                                                Background="{DynamicResource MaterialDesignDivider}" Margin="0,0,12,0">
+                                            <Image asyncImageLoader:ImageLoader.Source="{Binding ThumbnailUrl}" Stretch="UniformToFill"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
+                                                       TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding ChannelAndDuration}" FontSize="12" Opacity="0.85"/>
+                                            <TextBlock Classes="note" Text="{Binding SourceNote}" IsVisible="{Binding HasSourceNote}"/>
+                                            <TextBlock Classes="note" Text="Needs sign-in (cookies.txt) for this site"
+                                                       IsVisible="{Binding NeedsSignIn}"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="2" Background="{DynamicResource AppAccentBrush}" CornerRadius="4"
+                                                Padding="6,2" VerticalAlignment="Top" Margin="8,0,8,0">
+                                            <TextBlock Text="{Binding PlatformDisplayName}" FontSize="10" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource AppOnAccentBrush}"/>
+                                        </Border>
+                                        <Button Grid.Column="3" Content="✕ Remove" Classes="small" Theme="{DynamicResource MaterialOutlineButton}" VerticalAlignment="Top"
+                                                ToolTip.Tip="Remove this video from the batch"
+                                                Command="{Binding $parent[ItemsControl].((vm:BulkDownloadViewModel)DataContext).RemoveCommand}"
+                                                CommandParameter="{Binding}"/>
+                                    </Grid>
+
+                                    <!-- Couldn't load -->
+                                    <TextBlock IsVisible="{Binding HasLoadError}" FontSize="12" TextWrapping="Wrap" Foreground="#E57373">
+                                        <Run Text="⚠ Couldn't load this link: "/><Run Text="{Binding LoadError}"/>
+                                    </TextBlock>
+
+                                    <!-- Settings -->
+                                    <Grid ColumnDefinitions="*,12,*" IsVisible="{Binding IsLoaded}">
+                                        <StackPanel Grid.Column="0" Spacing="4">
+                                            <TextBlock Classes="label" Text="Quality"/>
+                                            <ComboBox ItemsSource="{Binding QualityOptions}" SelectedItem="{Binding SelectedQuality}"
+                                                      IsEnabled="{Binding CanChangeQualityAndFormat}"
+                                                      HorizontalAlignment="Stretch" Theme="{DynamicResource MaterialFilledComboBox}"/>
+                                            <TextBlock Classes="note" Text="{Binding QualityNote}" IsVisible="{Binding HasQualityNote}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Spacing="4">
+                                            <TextBlock Classes="label" Text="Format"/>
+                                            <ComboBox ItemsSource="{Binding FormatOptions}" SelectedItem="{Binding SelectedFormat}"
+                                                      IsEnabled="{Binding CanChangeQualityAndFormat}"
+                                                      HorizontalAlignment="Stretch" Theme="{DynamicResource MaterialFilledComboBox}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,12,*" IsVisible="{Binding IsLoaded}">
+                                        <StackPanel Grid.Column="0" Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Text="Download Subtitles" FontSize="13" VerticalAlignment="Center"/>
+                                                <ToggleSwitch Grid.Column="1" IsChecked="{Binding DownloadSubtitles}"
+                                                              IsEnabled="{Binding CanSubtitles}"/>
+                                            </Grid>
+                                            <TextBlock Classes="note" Text="{Binding SubtitlesNote}" IsVisible="{Binding HasSubtitlesNote}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Text="Inject Metadata Tags" FontSize="13" VerticalAlignment="Center"/>
+                                                <ToggleSwitch Grid.Column="1" IsChecked="{Binding InjectTags}"
+                                                              IsEnabled="{Binding CanTags}"/>
+                                            </Grid>
+                                            <TextBlock Classes="note" Text="{Binding TagsNote}" IsVisible="{Binding HasTagsNote}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <StackPanel Spacing="4" IsVisible="{Binding IsLoaded}">
+                                        <TextBlock Classes="label" Text="Save Location"/>
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBox Grid.Column="0" Text="{Binding FilePath, Mode=TwoWay}"
+                                                     IsEnabled="{Binding CanEditLocation}"
+                                                     Theme="{DynamicResource FilledTextBox}" Margin="0,0,8,0"/>
+                                            <Button Grid.Column="1" Content="Browse" Command="{Binding BrowseCommand}"
+                                                    IsEnabled="{Binding CanEditLocation}"
+                                                    Theme="{DynamicResource MaterialOutlineButton}" VerticalAlignment="Stretch"/>
+                                        </Grid>
+                                        <TextBlock Classes="note" Text="Saved to the batch folder (turn off &quot;Save all videos to one folder&quot; to change it here)"
+                                                   IsVisible="{Binding UsesBatchFolder}"/>
+                                    </StackPanel>
+
+                                    <!-- Already in this folder -->
+                                    <Border IsVisible="{Binding NeedsDuplicateChoice}" BorderBrush="{DynamicResource AppAccentBrush}"
+                                            BorderThickness="1" CornerRadius="4" Padding="10,8">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock FontSize="12" TextWrapping="Wrap">
+                                                <Run Text="⚠ Already in this folder: "/><Run Text="{Binding FileName}" FontWeight="SemiBold"/>
+                                            </TextBlock>
+                                            <WrapPanel>
+                                                <Button Classes="small" Theme="{DynamicResource MaterialOutlineButton}" Content="Replace" Command="{Binding ChooseReplaceCommand}" Margin="0,0,6,4"
+                                                        ToolTip.Tip="Overwrite the file that's already there"/>
+                                                <Button Classes="small" Theme="{DynamicResource MaterialOutlineButton}" Command="{Binding ChooseKeepBothCommand}" Margin="0,0,6,4"
+                                                        ToolTip.Tip="Save next to it with the next number">
+                                                    <TextBlock><Run Text="Keep both → "/><Run Text="{Binding KeepBothName}"/></TextBlock>
+                                                </Button>
+                                                <Button Classes="small" Theme="{DynamicResource MaterialOutlineButton}" Content="Rename…" Command="{Binding StartRenameCommand}" Margin="0,0,6,4"/>
+                                                <Button Classes="small" Theme="{DynamicResource MaterialOutlineButton}" Content="Delete existing file" Command="{Binding ChooseDeleteExistingCommand}" Margin="0,0,6,4"
+                                                        ToolTip.Tip="Moves the old file to the Recycle Bin, then saves with this name"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <StackPanel Spacing="4" IsVisible="{Binding IsRenaming}">
+                                        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                            <TextBlock Grid.Column="0" Text="New name:" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBox Grid.Column="1" Text="{Binding RenameText, Mode=TwoWay}"
+                                                     Theme="{DynamicResource FilledTextBox}" Margin="0,0,8,0"/>
+                                            <Button Grid.Column="2" Classes="small" Theme="{DynamicResource MaterialOutlineButton}" Content="Save name" Command="{Binding ConfirmRenameCommand}" Margin="0,0,6,0"/>
+                                            <Button Grid.Column="3" Classes="small" Theme="{DynamicResource MaterialOutlineButton}" Content="Cancel" Command="{Binding CancelRenameCommand}"/>
+                                        </Grid>
+                                        <TextBlock Classes="note" Text="{Binding RenameError}" Foreground="#E57373"
+                                                   IsVisible="{Binding RenameError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                                    </StackPanel>
+
+                                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasDuplicateResolved}">
+                                        <TextBlock Grid.Column="0" Text="{Binding DuplicateResolvedText}" FontSize="12" TextWrapping="Wrap"
+                                                   VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="link" Theme="{DynamicResource MaterialFlatButton}" Content="Change" Command="{Binding ChangeDuplicateChoiceCommand}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="3"
+                    Background="{DynamicResource MaterialDesignCardBackground}"
+                    BorderBrush="{DynamicResource MaterialDesignDivider}"
+                    BorderThickness="0,1,0,0"
+                    Padding="20,14">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+                    <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True"
+                            Theme="{DynamicResource MaterialOutlineButton}" MinWidth="100"/>
+                    <Button Content="{Binding DownloadAllText}" Command="{Binding DownloadAllCommand}"
+                            Theme="{DynamicResource MaterialOutlineButton}" MinWidth="140" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

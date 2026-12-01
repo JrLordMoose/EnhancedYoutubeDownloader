@@ -76,13 +76,11 @@
                                     <StackPanel Grid.Column="0" Spacing="4">
                                         <TextBlock Text="Automatic Updates"
                                                   FontSize="14"/>
-                                        <TextBlock Text="Check for updates on startup"
+                                        <TextBlock Text="Always on: the app checks for a new version every time it starts. New versions are required and show what's new; you're only asked to accept the terms again if they changed."
                                                   FontSize="12"
+                                                  TextWrapping="Wrap"
                                                   Foreground="{DynamicResource AppSecondaryTextBrush}"/>
                                     </StackPanel>
-                                    <ToggleSwitch Grid.Column="1"
-                                                 IsChecked="{Binding Settings.IsAutoUpdateEnabled, Mode=TwoWay}"
-                                                 VerticalAlignment="Center"/>
                                 </Grid>
 
                                 <!-- Runs the same check as Advanced > About (it used to only switch tabs) -->

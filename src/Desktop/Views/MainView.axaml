@@ -103,7 +103,7 @@
                         <TextBox Grid.Column="0"
                                  x:Name="QueryTextBox"
                                  Text="{Binding Dashboard.Query}"
-                                 Watermark="Enter video URL (YouTube, TikTok, Instagram, Twitter) or search query..."
+                                 Watermark="Paste a video link, or several links separated by commas from one or more sites (YouTube, TikTok, Instagram, X...), or search"
                                  Classes="Outline"
                                  Margin="0,0,8,0"
                                  KeyDown="OnQueryTextBoxKeyDown"/>
@@ -308,7 +308,7 @@
 
                 <!-- Loading Indicator Overlay -->
                 <controls:LoadingIndicator IsLoading="{Binding Dashboard.IsBusy}"
-                                          LoadingMessage="Resolving query..."
+                                          LoadingMessage="{Binding Dashboard.BusyMessage}"
                                           LoadingSubtext="Please wait while we fetch video information"/>
             </Grid>
         </Grid>

@@ -3,7 +3,7 @@
 
 param(
     [string]$Configuration = "Release",
-    [string]$Version = "0.4.15"
+    [string]$Version = "0.4.16"
 )
 
 $ErrorActionPreference = "Stop"
@@ -163,11 +163,22 @@ if ($Version -ne "1.0.0") {
     Write-Host "  Updating version to: $Version" -ForegroundColor Gray
     $SetupContent = Get-Content $InnoSetupScript -Raw
     $SetupContent = $SetupContent -replace '#define MyAppVersion ".*"', "#define MyAppVersion `"$Version`""
-    Set-Content $InnoSetupScript -Value $SetupContent
+    Set-Content $InnoSetupScript -Value $SetupContent -NoNewline -Encoding UTF8
+}
+
+# Terms of Use + Privacy Policy: current version comes from "Installer Docs\terms.json".
+# Regenerate the plain-text copy the license page shows, then pass the version to Inno Setup.
+$TermsJson = Join-Path $ProjectRoot "Installer Docs\terms.json"
+$Terms = Get-Content $TermsJson -Raw | ConvertFrom-Json
+Write-Host "  Terms version: $($Terms.version) (last updated $($Terms.lastUpdated))" -ForegroundColor Gray
+& python (Join-Path $ProjectRoot "scripts\build-terms.py")
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "ERROR: Failed to build the terms text file" -ForegroundColor Red
+    exit 1
 }
 
 # Run Inno Setup compiler
-& $InnoSetupPath $InnoSetupScript
+& $InnoSetupPath "/DTermsVersion=$($Terms.version)" "/DTermsDate=$($Terms.lastUpdated)" $InnoSetupScript
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: Failed to build installer" -ForegroundColor Red

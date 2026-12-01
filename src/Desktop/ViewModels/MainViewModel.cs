@@ -7,6 +7,7 @@ using EnhancedYoutubeDownloader.Services;
 using EnhancedYoutubeDownloader.Utils;
 using EnhancedYoutubeDownloader.Utils.Extensions;
 using EnhancedYoutubeDownloader.ViewModels.Components;
+using EnhancedYoutubeDownloader.ViewModels.Dialogs;
 
 namespace EnhancedYoutubeDownloader.ViewModels;
 
@@ -16,6 +17,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly DialogManager _dialogManager;
     private readonly SettingsService _settingsService;
     private readonly UpdateCoordinator _updateCoordinator;
+    private readonly TermsService _termsService;
 
     public string Title { get; } = $"Enhanced YouTube Downloader v{Program.VersionString}";
 
@@ -28,9 +30,11 @@ public partial class MainViewModel : ViewModelBase
         SnackbarManager snackbarManager,
         SettingsService settingsService,
         DialogManager dialogManager,
-        UpdateCoordinator updateCoordinator
+        UpdateCoordinator updateCoordinator,
+        TermsService termsService
     )
     {
+        _termsService = termsService;
         _dialogManager = dialogManager;
         _viewModelManager = viewModelManager;
         SnackbarManager = snackbarManager;
@@ -61,49 +65,90 @@ public partial class MainViewModel : ViewModelBase
         return Task.CompletedTask;
     }
 
-    private async Task CheckForUpdatesAsync()
+    /// <summary>
+    /// Required updates: checked at EVERY startup (no opt-out). When a newer version exists the
+    /// update window offers only "Update Now" (needs the terms checkbox when the terms changed)
+    /// or "Decline and close". Declining closes the app; it asks again next launch.
+    /// Returns false when the app is closing. If the check or the download fails (offline,
+    /// GitHub down) the app stays usable, so nobody is locked out.
+    /// </summary>
+    private async Task<bool> CheckForUpdatesAsync()
     {
         if (!_updateCoordinator.IsSupported)
-            return;
-
-        // Respect Settings > General > "Automatic updates"; manual checks still work
-        if (!_settingsService.IsAutoUpdateEnabled)
-            return;
+            return true;
 
         try
         {
             var updateVersion = await _updateCoordinator.CheckForUpdatesAsync();
             if (updateVersion is null)
-                return;
+                return true;
 
-            if (await _updateCoordinator.PromptAsync(updateVersion))
+            var choice = await _updateCoordinator.PromptAsync(updateVersion);
+            if (choice == TermsChoice.UpdateNow)
             {
-                // Progress dialog -> install -> restart (the app exits inside this call)
+                // Progress dialog -> install -> restart (the app exits inside this call).
+                // If the install fails, it shows why and the current version keeps working.
                 await _updateCoordinator.InstallNowAsync(updateVersion);
-                return;
+                return true;
             }
 
-            SnackbarManager.Notify(
-                $"Update v{updateVersion.ToString(3)} will install when you close the app"
-            );
-            await _updateCoordinator.ScheduleInstallOnExitAsync(updateVersion);
+            TraceLog.Write("[UPDATE] Required update declined; closing the app");
+            CloseApp();
+            return false;
         }
         catch
         {
-            // Failure to update shouldn't crash the application
+            // Failure to update shouldn't crash or block the application
             SnackbarManager.Notify("Couldn't check for updates");
+            return true;
         }
+    }
+
+    private static void CloseApp()
+    {
+        if (
+            Avalonia.Application.Current?.ApplicationLifetime
+            is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop
+        )
+            desktop.Shutdown(0);
     }
 
     [RelayCommand]
     private async Task InitializeAsync()
     {
+        // Terms first (Update B): existing users accept once, and again only when the terms
+        // version changes. Declining closes the app; settings, history and videos are kept.
+        if (!await EnsureTermsAcceptedAsync())
+            return;
+
         await ShowDevelopmentBuildMessageAsync();
         await ShowFFmpegMessageAsync();
-        // Check for updates on startup (an accepted update restarts into the new version,
-        // which then asks the folder question below)
-        await CheckForUpdatesAsync();
+        // Required update check on every startup (an accepted update restarts into the new
+        // version, which then asks the folder question below)
+        if (!await CheckForUpdatesAsync())
+            return;
         await AskDownloadFolderAsync();
+    }
+
+    private async Task<bool> EnsureTermsAcceptedAsync()
+    {
+        if (_termsService.IsAccepted())
+            return true;
+
+        var dialog = TermsViewModel.ForFirstLaunch(
+            _dialogManager,
+            _termsService,
+            hadAcceptedOlder: !string.IsNullOrEmpty(_settingsService.AcceptedTermsVersion)
+        );
+        if (await _dialogManager.ShowDialogAsync(dialog) == TermsChoice.Accept)
+        {
+            _termsService.Accept();
+            return true;
+        }
+
+        TraceLog.Write("[TERMS] Terms declined; closing the app");
+        CloseApp();
+        return false;
     }
 
     /// <summary>

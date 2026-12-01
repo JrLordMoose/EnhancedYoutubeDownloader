@@ -29,13 +29,19 @@ public class UpdateCoordinator
     private static readonly string[] HelperProcesses = ["yt-dlp", "ffmpeg", "ffprobe", "qjs"];
 
     private readonly DialogManager _dialogManager;
+    private readonly TermsService _termsService;
     private readonly UpdateService? _updateService;
     private Version? _installOnExitVersion;
     private bool _exitHandlerRegistered;
 
-    public UpdateCoordinator(DialogManager dialogManager, UpdateService? updateService = null)
+    public UpdateCoordinator(
+        DialogManager dialogManager,
+        TermsService termsService,
+        UpdateService? updateService = null
+    )
     {
         _dialogManager = dialogManager;
+        _termsService = termsService;
         _updateService = updateService;
     }
 
@@ -45,8 +51,13 @@ public class UpdateCoordinator
     public Task<Version?> CheckForUpdatesAsync() =>
         IsSupported ? _updateService!.CheckForUpdatesAsync() : Task.FromResult<Version?>(null);
 
-    /// <summary>Asks "Update now?". Returns true when the user chose to update now.</summary>
-    public async Task<bool> PromptAsync(Version version)
+    /// <summary>
+    /// The update dialog: "What's new" every time, and the new Terms of Use + Privacy Policy with
+    /// a required checkbox only when the release's terms version differs from the accepted one
+    /// (Update B). Accepting there is recorded, so the updated app doesn't ask again.
+    /// Updates are required: returns UpdateNow, or Decline ("Decline and close").
+    /// </summary>
+    public async Task<TermsChoice> PromptAsync(Version version)
     {
         // Unattended update testing (monthly health check): auto-click "Update Now", but ONLY
         // when a local test package folder is configured, so real GitHub updates always ask.
@@ -55,22 +66,37 @@ public class UpdateCoordinator
             && !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("EYD_UPDATE_SOURCE"))
         )
         {
-            return true;
+            return TermsChoice.UpdateNow;
         }
 
-        var prompt = new MessageBoxViewModel
+        var release = await ReleaseNotesService.GetAsync(version);
+        string? newTerms = null;
+        if (_termsService.HasChanged(release.TermsVersion))
         {
-            Title = "Update Available",
-            Message =
-                $"Version {version.ToString(3)} is available (you have {Program.VersionString}).\n\n"
-                + "Update now? You'll see the download progress, then the app closes, installs "
-                + "the update and reopens by itself (about 10–20 seconds). Active downloads will stop.\n\n"
-                + "Choose Later to install it automatically the next time you close the app.",
-            PrimaryButtonText = "Update Now",
-            SecondaryButtonText = "Later",
-        };
+            newTerms = await ReleaseNotesService.GetTermsTextAsync(
+                version,
+                release.TermsVersion!,
+                release.TermsLastUpdated
+            );
+            // If the new text can't be loaded, the dialog shows "unchanged" and the updated
+            // app's first-launch check asks for acceptance instead.
+        }
 
-        return await _dialogManager.ShowDialogAsync(prompt) == true;
+        var dialog = TermsViewModel.ForUpdate(
+            _dialogManager,
+            _termsService,
+            version,
+            release,
+            newTerms
+        );
+        var choice = await _dialogManager.ShowDialogAsync(dialog);
+        var result = choice == TermsChoice.UpdateNow ? TermsChoice.UpdateNow : TermsChoice.Decline;
+
+        if (dialog.RequiresAcceptance && dialog.IsAccepted && result == TermsChoice.UpdateNow)
+            _termsService.AcceptUpdateTerms(dialog.AcceptedTermsVersion);
+
+        TraceLog.Write($"[UPDATE] v{version.ToString(3)}: user chose {result}");
+        return result;
     }
 
     /// <summary>Downloads with a visible progress dialog, then installs and restarts.</summary>

@@ -50,6 +50,10 @@ public class App : Application, IDisposable
         // limit, theme). Previously Load() ran later, so those services saw defaults.
         _settingsService.Load();
 
+        // Automatic updates don't touch the Windows "Installed apps" entry: keep its version
+        // and uninstaller path correct (installed copy only)
+        InstallRegistration.Repair();
+
         // One-time repair: older builds persisted AutoStartDownload=false by mistake, which
         // left every new download sitting in "Queued". Users can still turn it off afterwards.
         if (!_settingsService.AutoStartMigrationDone)
@@ -144,8 +148,10 @@ public class App : Application, IDisposable
         }
 
         // The single user-facing update flow (startup check + Settings button)
+        services.AddSingleton<TermsService>();
         services.AddSingleton(sp => new UpdateCoordinator(
             sp.GetRequiredService<DialogManager>(),
+            sp.GetRequiredService<TermsService>(),
             OperatingSystem.IsWindows() ? sp.GetService<UpdateService>() : null
         ));
 

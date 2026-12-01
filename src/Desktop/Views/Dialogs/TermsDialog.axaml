@@ -1,0 +1,169 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:EnhancedYoutubeDownloader.ViewModels.Dialogs"
+             mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="600"
+             x:Class="EnhancedYoutubeDownloader.Views.Dialogs.TermsDialog"
+             x:DataType="vm:TermsViewModel"
+             Width="640">
+
+    <Design.DataContext>
+        <vm:TermsViewModel />
+    </Design.DataContext>
+
+    <!-- Fixed width, Auto rows, scrolling areas with a MaxHeight (learning 40: a ScrollViewer
+         inside DialogHost collapses without one). -->
+    <Border Background="{DynamicResource MaterialDesignPaper}"
+            CornerRadius="8"
+            BoxShadow="0 8 16 0 #40000000">
+        <Grid RowDefinitions="Auto,Auto,Auto">
+
+            <!-- Header -->
+            <Border Grid.Row="0" x:Name="HeaderPart"
+                    Background="{DynamicResource MaterialDesignCardBackground}"
+                    BorderBrush="{DynamicResource MaterialDesignDivider}"
+                    BorderThickness="0,0,0,1"
+                    Padding="24,18">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="{Binding Title}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Intro}" FontSize="13" Opacity="0.8" TextWrapping="Wrap" LineHeight="20"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Body -->
+            <!-- Body scrolls when the window is short, so the buttons below always stay visible
+                 (MaxHeight is set from the window height in code-behind). -->
+            <ScrollViewer Grid.Row="1" x:Name="BodyScroll" IsVisible="{Binding !IsConfirmingDecline}">
+            <StackPanel Margin="24,16" Spacing="12">
+
+                <!-- What's new (update dialog) -->
+                <StackPanel Spacing="6" IsVisible="{Binding IsUpdate}">
+                    <TextBlock Text="What's new" FontSize="15" FontWeight="SemiBold"/>
+                    <ScrollViewer MaxHeight="120" IsVisible="{Binding HasWhatsNew}">
+                        <ItemsControl ItemsSource="{Binding WhatsNew}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Grid ColumnDefinitions="16,*" Margin="0,2">
+                                        <TextBlock Text="•" Foreground="{DynamicResource AppAccentTextBrush}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding}" TextWrapping="Wrap" FontSize="13" LineHeight="19"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock Text="Bug fixes and improvements." FontSize="13" IsVisible="{Binding NoWhatsNew}"/>
+                    <Button Content="Full release notes"
+                            Command="{Binding OpenReleaseCommand}"
+                            Theme="{DynamicResource MaterialFlatButton}"
+                            Foreground="{DynamicResource AppAccentTextBrush}"
+                            HorizontalAlignment="Left"
+                            Padding="0"/>
+                </StackPanel>
+
+                <!-- Terms text with required acceptance -->
+                <StackPanel Spacing="8" IsVisible="{Binding RequiresAcceptance}">
+                    <TextBlock Text="{Binding TermsHeader}" FontSize="13" FontWeight="SemiBold" Opacity="0.85"/>
+                    <Border BorderBrush="{DynamicResource MaterialDesignDivider}"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Background="{DynamicResource MaterialDesignCardBackground}">
+                        <ScrollViewer MaxHeight="230" Padding="12,8">
+                            <SelectableTextBlock Text="{Binding TermsText}"
+                                                 FontSize="12"
+                                                 LineHeight="18"
+                                                 TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                    </Border>
+                    <CheckBox IsChecked="{Binding IsAccepted}">
+                        <TextBlock Text="{Binding AcceptText}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                    </CheckBox>
+                </StackPanel>
+
+                <!-- Terms unchanged (update dialog) -->
+                <TextBlock Text="{Binding TermsUnchangedText}"
+                           FontSize="13"
+                           Opacity="0.8"
+                           IsVisible="{Binding ShowTermsUnchanged}"/>
+
+                <!-- Download + online links -->
+                <WrapPanel Orientation="Horizontal">
+                    <Button Content="Download terms (.txt)"
+                            Command="{Binding DownloadTermsCommand}"
+                            Theme="{DynamicResource MaterialOutlineButton}"
+                            Margin="0,0,12,0"/>
+                    <Button Content="Terms of Use"
+                            Command="{Binding OpenTermsCommand}"
+                            Theme="{DynamicResource MaterialFlatButton}"
+                            Foreground="{DynamicResource AppAccentTextBrush}"/>
+                    <Button Content="Privacy Policy"
+                            Command="{Binding OpenPrivacyCommand}"
+                            Theme="{DynamicResource MaterialFlatButton}"
+                            Foreground="{DynamicResource AppAccentTextBrush}"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding SaveStatus}"
+                           FontSize="12"
+                           Opacity="0.75"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding SaveStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+            </StackPanel>
+            </ScrollViewer>
+
+            <!-- Buttons -->
+            <Border Grid.Row="2" x:Name="FooterPart"
+                    Background="{DynamicResource MaterialDesignCardBackground}"
+                    BorderBrush="{DynamicResource MaterialDesignDivider}"
+                    BorderThickness="0,1,0,0"
+                    Padding="24,14">
+                <Panel>
+                    <!-- First launch: "are you sure?" after Decline -->
+                    <StackPanel Spacing="12" IsVisible="{Binding IsConfirmingDecline}">
+                        <TextBlock Text="{Binding DeclineMessage}"
+                                   TextWrapping="Wrap"
+                                   FontSize="13"
+                                   LineHeight="19"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+                            <Button Content="Close app"
+                                    Command="{Binding ConfirmDeclineCommand}"
+                                    Theme="{DynamicResource MaterialOutlineButton}"
+                                    MinWidth="110"/>
+                            <Button Content="Go back"
+                                    Command="{Binding GoBackCommand}"
+                                    IsDefault="True"
+                                    Theme="{DynamicResource MaterialOutlineButton}"
+                                    MinWidth="110"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- First launch -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12"
+                                IsVisible="{Binding ShowFirstLaunchButtons}">
+                        <Button Content="Decline and close"
+                                Command="{Binding DeclineCommand}"
+                                Theme="{DynamicResource MaterialOutlineButton}"
+                                MinWidth="110"/>
+                        <Button Content="Accept and continue"
+                                Command="{Binding AcceptCommand}"
+                                IsDefault="True"
+                                Theme="{DynamicResource MaterialOutlineButton}"
+                                MinWidth="110"/>
+                    </StackPanel>
+
+                    <!-- Update (required): Decline and close, or Update Now -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12"
+                                IsVisible="{Binding ShowUpdateButtons}">
+                        <Button Content="Decline and close"
+                                Command="{Binding DeclineCommand}"
+                                Theme="{DynamicResource MaterialOutlineButton}"
+                                MinWidth="110"/>
+                        <Button Content="Update Now"
+                                Command="{Binding UpdateNowCommand}"
+                                IsDefault="True"
+                                Theme="{DynamicResource MaterialOutlineButton}"
+                                MinWidth="110"/>
+                    </StackPanel>
+                </Panel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

@@ -22,6 +22,19 @@
   <ItemGroup>
     <AvaloniaResource Include="..\..\favicon.ico" Link="favicon.ico" />
   </ItemGroup>
+  <!-- Terms of Use + Privacy Policy shown in the app (same text as the installer's license page).
+       The current version and date come from "Installer Docs\terms.json". -->
+  <PropertyGroup>
+    <TermsJson>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\Installer Docs\terms.json'))</TermsJson>
+    <TermsVersion>$([System.Text.RegularExpressions.Regex]::Match($(TermsJson), '"version"\s*:\s*"([^"]+)"').Groups[1].Value)</TermsVersion>
+    <TermsDate>$([System.Text.RegularExpressions.Regex]::Match($(TermsJson), '"lastUpdated"\s*:\s*"([^"]+)"').Groups[1].Value)</TermsDate>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource
+      Include="..\..\Installer Docs\v$(TermsVersion) $(TermsDate)\v$(TermsVersion) Terms and Privacy.txt"
+      LogicalName="EnhancedYoutubeDownloader.Terms.txt"
+    />
+  </ItemGroup>
   <ItemGroup>
     <None
       Include="ffmpeg.exe"
