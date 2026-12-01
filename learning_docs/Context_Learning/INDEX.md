@@ -1,6 +1,6 @@
 # Context Learning Index
 
-**Last Updated**: 2026-11-25 21:25 · **Total**: 6 · **Critical**: 4
+**Last Updated**: 2026-12-01 · **Total**: 8 · **Critical**: 5
 
 ---
 
@@ -8,6 +8,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-01 | [Native Windows Notifications Change the Build Target](December%202026/2026-12-01_Context_Session_40b.md) | build | Desktop TFM is `net9.0-windows10.0.17763.0`; publish path lives in build-installer.ps1 + setup.iss. Use DesktopNotificationsNet8 (Avalonia 11). Dev builds use a "(Dev)" shortcut and share the real settings file. |
 | 2026-11-25 | [Latent Runtime Crashes + Test-Update Safety](November%202026/2026-11-25_Context_Session_39c.md) | ui/process | Fixing UI that never rendered exposed a MultiBinding+IValueConverter crash. Render every variant before release. Pseudo updates: local only, version 99.0.0, clean Onova cache, never a GitHub release. |
 | 2026-11-25 | [Auto-Update Must Prompt, Show Progress and Exit in 15s](November%202026/2026-11-25_Context_Session_39b.md) | build/ui | Onova LaunchUpdater waits ~15s for the app to exit, then installs nothing. Use UpdateCoordinator; test vN→vN+1 locally with EYD_UPDATE_SOURCE before every release. |
 | 2026-11-25 | [Sign-in Walls, Settings Load Order, One Dialog at a Time](November%202026/2026-11-25_Context_Session_39.md) | auth/config/ui | YouTube bot check needs cookies.txt (Chromium cookies unreadable on Windows). Load settings before services read them. Never nest DialogManager dialogs. Marshal DownloadStatusChanged to the UI thread. |
@@ -20,6 +21,8 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-01 | [Dialogs That Look Fine in Code but Render Wrong](December%202026/2026-12-01_Context_Session_40.md) | ui | Fixed dialog widths; no ScrollViewer in DialogHost content; Runs on one line; screenshot every changed dialog at 800 px, dark + light. |
+| 2026-12-01 | [Native Windows Notifications Change the Build Target](December%202026/2026-12-01_Context_Session_40b.md) | build | See Critical. Also: Git Bash sed -i strips CRLF; write edit scripts to files. |
 | 2026-08-22 | [yt-dlp Requires a Bundled JavaScript Runtime](August%202026/2026-08-22_Context_Session_37.md) | build | Also: update-yt-dlp and add-JS-runtime must be tested as **separate variables**; updating alone produces a convincing false fix. |
 | 2026-08-22 | [Download Latency — Measure Phases, Not Wall-Clock](August%202026/2026-08-22_Context_Session_37b.md) | process | First download ~12–16s, then ~6–8s. QuickJS is **~5.6s slower than Deno** at the solve, but it's cached per player version — keeping QuickJS. **Never compare implementations by wall-clock when network I/O dominates.** |
 
@@ -29,6 +32,8 @@
 
 ### Build
 
+- [2026-12-01 — Native Windows Notifications Change the Build Target](December%202026/2026-12-01_Context_Session_40b.md)
+  - Publish path: `bin\Release\net9.0-windows10.0.17763.0\win-x64\publish` (update build-installer.ps1 + setup.iss together)
 - [2026-08-22 — yt-dlp Requires a Bundled JavaScript Runtime](August%202026/2026-08-22_Context_Session_37.md)
   - Bundle QuickJS (~2 MB), not Deno (~97 MB)
   - CSharpier formats `.csproj` too — keep `<None>` entries on one line
@@ -49,6 +54,8 @@
 
 ### UI
 
+- [2026-12-01 — Dialogs That Look Fine in Code but Render Wrong](December%202026/2026-12-01_Context_Session_40.md)
+  - Fixed widths, no ScrollViewer in dialog content, Runs on one line, IsDestructive for resets
 - [2026-09-02 - A Visible Dialog Can Still Have a Broken Data Handoff](September%202026/2026-09-02_Context_Session_38.md)
   - Verify resolved data reaches the dialog view model.
   - Exercise every command and confirm only selected items reach downstream work.
@@ -74,6 +81,8 @@ _(none yet)_
 | `src/Core/Services/YtDlpDownloadService.cs` | External runtime dependency (JS engine). Downloads fail app-wide with a misleading 403 if `qjs.exe` is missing from the output directory. |
 | `src/Desktop/yt-dlp.exe` | Goes stale and breaks against YouTube within months. Startup self-update now mitigates this — do not remove it. |
 | `.github/workflows/` | Pushes rejected - token lacks `workflow` scope. |
+| `src/Desktop/Views/Dialogs/MessageBoxDialog.axaml` | Content row must stay Auto + Border; a ScrollViewer collapses inside DialogHost. |
+| `build-installer.ps1`, `setup.iss` | Hard-coded publish path tied to the Desktop TFM. |
 | `src/Desktop/ViewModels/Dialogs/DownloadMultipleSetupViewModel.cs` | Batch UI was historically scaffold-only; test full state handoff when changing playlist, channel, or search workflows. |
 
 ---

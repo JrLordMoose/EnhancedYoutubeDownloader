@@ -401,7 +401,8 @@ dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj \
   --configuration Release \
   --runtime win-x64 \
   --self-contained true \
-  --output src/Desktop/bin/Release/net9.0/win-x64/publish
+  --output src/Desktop/bin/Release/net9.0-windows10.0.17763.0/win-x64/publish
+# (Desktop targets net9.0-windows10.0.17763.0 since v0.4.13 for Windows notifications)
 
 # 2. Compile Inno Setup script
 "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
