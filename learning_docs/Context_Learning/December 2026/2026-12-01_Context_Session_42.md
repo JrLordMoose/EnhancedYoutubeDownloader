@@ -30,3 +30,8 @@ The branded release email looked broken in Gmail: white text on white, no button
 ## 🔗 Related Learnings
 - [Installer and Update Testing Gotchas](2026-12-01_Context_Session_41.md)
 - [Native Windows Notifications Change the Build Target](2026-12-01_Context_Session_40b.md): write edit scripts to files. That held again here, because inline Python heredocs in Git Bash mangle backslashes.
+
+## ➕ Update (2026-12-02)
+- **Hosted images are stripped too:** an Imgur `<img src="https://i.imgur.com/…">` was removed by the connector exactly like other URLs.
+- **Never send a connector-made draft from Gmail's compose window.** It sends without the inline attachment, so recipients see a broken image. Send with `send_message(draftId)` (owner: "send the release email now").
+- **Before any send, search Gmail Sent for that version's subject.** A copy sent from compose leaves the newer draft behind, which would cause a duplicate.
