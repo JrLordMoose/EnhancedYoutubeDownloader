@@ -2,7 +2,7 @@
 
 > **🎉 Automatic updates are fixed (v0.4.10 and newer).** Versions **v0.4.8 and older** can't update themselves because of bugs. Please download the [latest installer](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once; after that the app updates itself.
 >
-> 📬 **Get notified of new releases:** [Sign up for update emails](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform). We'll email you directly from **Thiink Media Graphics** whenever a new version is out.
+> 📬 **Get notified of new releases:** [Sign up for update emails](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform). We'll email you directly from **Thiink Media Graphics** whenever a new version is out. Changed your mind? [Unsubscribe any time](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7).
 >
 > 🐞 **Found a bug or have an idea?** Tell us on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform). Your reports shape the next release.
 >
@@ -127,6 +127,14 @@ Updates replace the app's files in place: your settings, download folder, shortc
 > **On v0.4.8 or older?** Those versions can't finish an automatic update. Download and run the latest installer from [Releases](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest). It updates in place and keeps your downloads. On **v0.4.9**, choose **Update Now** (not Later) when prompted.
 
 ---
+
+## 📬 Release emails: sign up or unsubscribe
+
+- **Sign up:** [update emails form](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform). One email per new version, nothing else.
+- **Unsubscribe:** click **Unsubscribe** at the bottom of any release email, or use the [Unsubscribe form](https://docs.google.com/forms/d/e/1FAIpQLSciYk9-ac73dBPDb1qkbIW0o9gFH8h9raRcITR7YLvJdl0zYA/viewform) with the address you signed up with. You'll get one confirmation email within about 12 hours.
+- **Changed your mind?** Sign up again any time; your newest choice wins. The app itself keeps working and updating either way.
+
+👉 Full how-to (email option, "still getting emails?" and privacy): **[Help Center › Get Help & Contact](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7)**
 
 ## 🛠️ Troubleshooting
 
