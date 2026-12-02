@@ -1,6 +1,6 @@
 # Context Learning Index
 
-**Last Updated**: 2026-12-01 · **Total**: 9 · **Critical**: 5
+**Last Updated**: 2026-12-01 · **Total**: 10 · **Critical**: 5
 
 ---
 
@@ -21,6 +21,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-01 | [Gmail Connector Rewrites Email HTML; Redact Public Screenshots](December%202026/2026-12-01_Context_Session_42.md) | api/process | Use background-color + bgcolor (never `background:`); images only as inline cid attachments from the repo; verify the draft + send a [Preview]. Redact usernames/faces/bookmarks in screenshots. |
 | 2026-12-01 | [Installer and Update Testing Gotchas](December%202026/2026-12-01_Context_Session_41.md) | build | Position Inno controls in CurPageChanged; chain Inno radio OnClick handlers; uninstall.exe relaunches from %TEMP%; test env vars leak into child processes (Explorer). |
 | 2026-12-01 | [How Windows Connects a Desktop App to Notifications](December%202026/2026-12-01_Context_Session_40c.md) | ui | No Windows permission prompt; an app shows in Windows notification settings only after its first toast. Diagnose via registry + a PowerShell test toast. Always send the toast; set DisplayName/icon ourselves. |
 | 2026-12-01 | [Dialogs That Look Fine in Code but Render Wrong](December%202026/2026-12-01_Context_Session_40.md) | ui | Fixed dialog widths; no ScrollViewer in DialogHost content; Runs on one line; screenshot every changed dialog at 800 px, dark + light. |
