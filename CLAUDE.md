@@ -179,6 +179,18 @@ When the owner says **"deploy"** or **"approve"** in Claude (or replies `deploy`
    - verify, then switch gh back to ThiinkMG.
 3. Clear `pendingDeploy` in the state file, and add a line to the session log and `Scheduled Logs/INDEX.md`.
 
+**Release emails** (`eyd-feedback-and-updates`, daily check-ins at 10:00 and 22:00):
+- Drafts use the branded template next to its SKILL.md (hero = newest `ytd-main-app-screenshot(N)`, Useful links footer).
+- A draft auto-sends 24 hours after it's created unless the owner sent it manually (detected in Gmail Sent) or deleted it.
+- A draft or sent email that names an older version than the latest release is re-drafted for the latest one.
+
+When the owner says **"replace main image"** or **"skip main image"** in Claude:
+1. Read `pendingImageUpdate` in the same state file. If it's empty, say there's nothing pending.
+2. **Check first.** If the newest screenshot is already shown on GitHub (README), the landing page (`docs/index.html` and the live site) and Notion (only where a main screenshot appears), report that and change nothing.
+3. **replace:** update every place listed in `docs/images/README.md`, commit, push as JrLordMoose (switch back after), log the session and report.
+4. **skip:** change nothing.
+5. Either way, clear `pendingImageUpdate`.
+
 Test updates ("pseudo updates") are local-only with version **99.0.0** and are never published (see learning 39c).
 
 ---
