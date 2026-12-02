@@ -1,12 +1,22 @@
 # Enhanced YouTube Downloader
 
-> **🎉 Automatic updates are fixed (v0.4.10 and newer).** Versions **v0.4.8 and older** can't update themselves because of bugs. Please download the [latest installer](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once; after that the app updates itself.
->
-> 📬 **Get notified of new releases:** [Sign up for update emails](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform). We'll email you directly from **Thiink Media Graphics** whenever a new version is out. Changed your mind? [Unsubscribe any time](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7).
->
-> 🐞 **Found a bug or have an idea?** Tell us on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform). Your reports shape the next release.
->
-> 📖 **New to the app?** The [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2) has tutorials, every setting explained, a glossary and an FAQ.
+<p>
+  <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JrLordMoose/EnhancedYoutubeDownloader?label=latest&color=F9A825"></a>
+  <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/JrLordMoose/EnhancedYoutubeDownloader/total?color=2b2e2e"></a>
+  <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white">
+  <img alt=".NET 9" src="https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet&logoColor=white">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/JrLordMoose/EnhancedYoutubeDownloader"></a>
+  <a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2"><img alt="Help Center" src="https://img.shields.io/badge/Help%20Center-Notion-000000?logo=notion&logoColor=white"></a>
+</p>
+
+| | Topic | What to know |
+|---|---|---|
+| 🎉 | **Automatic updates** | Fixed in v0.4.10 and newer. On **v0.4.8 or older**? Download the [latest installer](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once; after that the app updates itself. |
+| 🛠️ | **Installer blocked?** | Windows 11 *Smart App Control*, Edge or SmartScreen warnings: see [Troubleshooting](#troubleshooting) (steps, screenshots, each browser). |
+| 📬 | **Release emails** | [Sign up](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) for an email when a new version is out, from **Thiink Media Graphics**. [Unsubscribe any time](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7). |
+| 🐞 | **Bug or idea?** | Tell us on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform). Your reports shape the next release. |
+| 📖 | **New to the app?** | The [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2) has tutorials, every setting explained, a glossary and an FAQ. |
 
 A free, open-source Windows app for downloading videos and audio from YouTube, TikTok, X / Twitter, Facebook and 1,800+ other sites, with a clean queue, subtitles, MP3 export and automatic updates.
 
@@ -136,16 +146,78 @@ Updates replace the app's files in place: your settings, download folder, shortc
 
 👉 Full how-to (email option, "still getting emails?" and privacy): **[Help Center › Get Help & Contact](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7)**
 
+<a id="troubleshooting"></a>
+
 ## 🛠️ Troubleshooting
 
-Installer blocked, download failing or update not installing? See **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** (with screenshots) or the [Help Center › Troubleshooting & FAQ](https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703).
+Installer blocked, download failing or update not installing? Quick fixes are below. The full guide is **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**, and the same help lives in the [Help Center › Troubleshooting & FAQ](https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703).
 
-- **Smart App Control blocked the installer:** Windows search › *Smart App Control settings* › **Off**, then run the installer again ([steps](TROUBLESHOOTING.md#smart-app-control-blocked-an-app-that-may-be-unsafe))
-- **Edge "isn't commonly downloaded":** Downloads (Ctrl + J) › **⋯ › Keep**
-- **"Windows protected your PC":** **More info** › **Run anyway**
-- **"Sign in to confirm you're not a bot":** add a cookies.txt ([Cookies Guide](COOKIES_GUIDE.md))
+| Problem | Quick fix | Details |
+|---|---|---|
+| Windows 11: **"Smart App Control blocked an app that may be unsafe"** | Windows search › *Smart App Control settings* › **Off**, then run the installer again | [Steps + screenshots](#smart-app-control-windows-11) |
+| **"Windows protected your PC"** (blue SmartScreen screen) | **More info** › **Run anyway** | [Steps](#smartscreen-windows-protected-your-pc) |
+| Browser says the file **"isn't commonly downloaded"** or blocks it | Choose **Keep** / **Keep anyway** in your browser's downloads | [Each browser](#browser-download-warnings) |
+| Antivirus blocks or deletes the installer | Restore it from quarantine, or re-download | [TROUBLESHOOTING.md](TROUBLESHOOTING.md#antivirus-blocks-or-deletes-the-installer) |
+| **"Sign in to confirm you're not a bot"** | Add a cookies.txt in Settings › Advanced | [Cookies Guide](COOKIES_GUIDE.md) |
+| Update available but it doesn't install | v0.4.8 and older: install the [latest version](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once | [TROUBLESHOOTING.md](TROUBLESHOOTING.md#updates) |
 
-> 💡 **Found a workaround for another browser, antivirus or setting?** Share it on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) or email [Team@thiinkmediagraphics.com](mailto:Team@thiinkmediagraphics.com) and we'll add it.
+### Smart App Control (Windows 11)
+
+<img width="460" alt="Smart App Control blocked an app that may be unsafe" src="docs/images/smart-app-control-blocked.png" />
+
+There's no "Run anyway" button here; clicking **Okay** just closes the installer. The installer is open source but not code-signed yet, which is why Windows blocks it.
+
+1. Click the Windows search bar (or press the Windows key) and type **Smart App Control**.
+2. Click **Smart App Control settings**. It opens Windows Security › App & browser control › Smart App Control.
+3. Choose **Off**.
+
+   <img width="520" alt="Smart App Control settings with Off selected" src="docs/images/smart-app-control-off.png" />
+4. Run `EnhancedYoutubeDownloader-Setup-vX.X.X.exe` again from your Downloads folder.
+
+> ⚠️ On many PCs Smart App Control can't be turned back on without resetting Windows. Microsoft Defender and SmartScreen keep protecting you either way.
+
+### SmartScreen ("Windows protected your PC")
+
+<img width="420" alt="Windows protected your PC" src="https://github.com/user-attachments/assets/3ad1fcbf-4f86-4520-afa6-2285c0baaa95" />
+
+Click **More info**, then **Run anyway**. More detail: [Installation Guide](INSTALLATION_GUIDE.md#windows-smartscreen-warning).
+
+### Browser download warnings
+
+<details open>
+<summary><b>Microsoft Edge</b> ✅ tested</summary>
+
+<img width="280" alt="Edge Downloads panel: isn't commonly downloaded" src="docs/images/edge-downloads-not-commonly-downloaded.png" />
+
+1. Open **Downloads** (Ctrl + J), or click the download icon in the toolbar.
+2. Hover over the file and click **⋯ (More actions)** › **Keep**.
+3. If asked again, click **Show more** › **Keep anyway**.
+4. Click **Open file**. If Windows then shows Smart App Control or SmartScreen, see above.
+</details>
+
+<details>
+<summary><b>Google Chrome</b> (general steps, not yet tested by us)</summary>
+
+1. Open **Downloads** (Ctrl + J).
+2. If the file shows a warning, click **Keep** (or **⋮** › **Download dangerous file / Keep anyway**).
+3. Open the file from the Downloads list.
+</details>
+
+<details>
+<summary><b>Mozilla Firefox</b> (general steps, not yet tested by us)</summary>
+
+1. Open the **Downloads** panel (Ctrl + Shift + Y or the arrow icon).
+2. If the file says it may be harmful, right-click it › **Allow download**.
+3. Click the file to open it.
+</details>
+
+<details>
+<summary><b>Brave / Opera</b> (general steps, not yet tested by us)</summary>
+
+Both are based on Chrome: open Downloads (Ctrl + J) and choose **Keep** on the warning, then open the file.
+</details>
+
+> 💡 **Tested a browser we haven't?** Or found a workaround for an antivirus or setting? Share it on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) or email [Team@thiinkmediagraphics.com](mailto:Team@thiinkmediagraphics.com) and we'll add it (and mark it tested).
 
 ## Technology Stack
 
