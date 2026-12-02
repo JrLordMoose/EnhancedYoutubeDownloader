@@ -28,6 +28,12 @@ public partial class TutorialViewModel : DialogViewModelBase
     public const string PrivacyUrl =
         "https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9";
 
+    // Help Center troubleshooting page (Notion) and the GitHub guide with screenshots
+    public const string TroubleshootingUrl =
+        "https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703";
+    public const string TroubleshootingGuideUrl =
+        "https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/TROUBLESHOOTING.md";
+
     public string Title => "How to Use Enhanced YouTube Downloader";
 
     public TutorialViewModel()
@@ -46,6 +52,12 @@ public partial class TutorialViewModel : DialogViewModelBase
 
     [RelayCommand]
     private void OpenHelpCenter() => OpenUrl(HelpCenterUrl);
+
+    [RelayCommand]
+    private void OpenTroubleshooting() => OpenUrl(TroubleshootingUrl);
+
+    [RelayCommand]
+    private void OpenTroubleshootingGuide() => OpenUrl(TroubleshootingGuideUrl);
 
     [RelayCommand]
     private void OpenTerms() => OpenUrl(TermsUrl);

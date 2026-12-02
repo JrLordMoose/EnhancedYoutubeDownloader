@@ -803,6 +803,33 @@
                                                     Padding="0"
                                                     Cursor="Hand"
                                                     ToolTip.Tip="https://www.thiinkmediagraphics.com/"/>
+                                            <!-- Help links -->
+                                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                                <Button Content="Help Center"
+                                                        Command="{Binding OpenHelpCenterCommand}"
+                                                        Theme="{DynamicResource MaterialFlatButton}"
+                                                        Foreground="{DynamicResource AppAccentTextBrush}"
+                                                        FontSize="12"
+                                                        Padding="0"
+                                                        Cursor="Hand"
+                                                        ToolTip.Tip="Tutorials, settings explained, glossary and FAQ"/>
+                                                <Button Content="Troubleshooting"
+                                                        Command="{Binding OpenTroubleshootingCommand}"
+                                                        Theme="{DynamicResource MaterialFlatButton}"
+                                                        Foreground="{DynamicResource AppAccentTextBrush}"
+                                                        FontSize="12"
+                                                        Padding="0"
+                                                        Cursor="Hand"
+                                                        ToolTip.Tip="Fixes for common problems, like Smart App Control blocking the installer"/>
+                                                <Button Content="Report a bug"
+                                                        Command="{Binding OpenBugReportCommand}"
+                                                        Theme="{DynamicResource MaterialFlatButton}"
+                                                        Foreground="{DynamicResource AppAccentTextBrush}"
+                                                        FontSize="12"
+                                                        Padding="0"
+                                                        Cursor="Hand"
+                                                        ToolTip.Tip="Report a bug, share a workaround or suggest a feature"/>
+                                            </StackPanel>
                                             <!-- Legal links -->
                                             <StackPanel Orientation="Horizontal" Spacing="16">
                                                 <Button Content="Terms of Use"

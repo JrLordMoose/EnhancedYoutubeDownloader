@@ -2,6 +2,7 @@
 
 ## Table of Contents
 1. [Windows SmartScreen Warning](#windows-smartscreen-warning)
+   - [Smart App Control blocked the installer](#smart-app-control-blocked-the-installer)
 2. [Installation Steps](#installation-steps)
 3. [Uninstallation](#uninstallation)
 4. [Troubleshooting](#troubleshooting)
@@ -87,7 +88,7 @@ Read the license agreement (MIT License).
 
 #### 3. Select Destination Location
 Choose where to install Enhanced YouTube Downloader.
-- **Default:** `C:\Program Files\Enhanced YouTube Downloader\`
+- **Default:** `%LocalAppData%\Programs\Enhanced YouTube Downloader\`
 - Click **Next** (or **Browse** to change location)
 
 #### 4. Select Start Menu Folder
@@ -136,7 +137,7 @@ Installation complete!
 ## What Gets Installed
 
 ### Installation Directory
-**Location:** `C:\Program Files\Enhanced YouTube Downloader\`
+**Location:** `%LocalAppData%\Programs\Enhanced YouTube Downloader\`
 
 **Contents:**
 - `EnhancedYoutubeDownloader.exe` - Main application
@@ -191,7 +192,7 @@ You have **4 easy ways** to uninstall:
 
 ### Method 5: Installation Directory
 1. Open File Explorer
-2. Navigate to `C:\Program Files\Enhanced YouTube Downloader\`
+2. Navigate to `%LocalAppData%\Programs\Enhanced YouTube Downloader\`
 3. Double-click **`unins000.exe`**
 4. Confirm uninstallation
 
@@ -218,6 +219,29 @@ During uninstallation, you'll be asked:
 
 ## Troubleshooting
 
+<a id="smart-app-control-blocked-the-installer"></a>
+### Issue: "Smart App Control blocked an app that may be unsafe"
+Windows 11's Smart App Control blocks unsigned apps and has **no "Run anyway" button**.
+
+<img width="460" alt="Smart App Control blocked an app that may be unsafe" src="docs/images/smart-app-control-blocked.png" />
+
+**Solution:**
+1. Type **Smart App Control** in the Windows search bar and click **Smart App Control settings**
+   (Windows Security › App & browser control › Smart App Control settings).
+2. Choose **Off**.
+
+   <img width="560" alt="Smart App Control settings with Off selected" src="docs/images/smart-app-control-off.png" />
+3. Run the installer again.
+
+> ⚠️ On many PCs Smart App Control can't be turned back on without resetting Windows. Defender and SmartScreen keep protecting you. Full details: [TROUBLESHOOTING.md](TROUBLESHOOTING.md#smart-app-control-blocked-an-app-that-may-be-unsafe).
+
+### Issue: Edge says the file "isn't commonly downloaded"
+<img width="280" alt="Edge Downloads panel" src="docs/images/edge-downloads-not-commonly-downloaded.png" />
+
+**Solution:** open Edge's Downloads panel (Ctrl + J), hover over the file, then **⋯ › Keep** (and **Show more › Keep anyway** if asked).
+
+> 💡 Found a workaround for another browser or antivirus? Share it on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) or email [Team@thiinkmediagraphics.com](mailto:Team@thiinkmediagraphics.com).
+
 ### Issue: "Windows protected your PC" warning won't go away
 **Solution:** Follow the [SmartScreen bypass steps](#how-to-bypass-the-warning-safe) above. Make sure you click "More info" first, then "Run anyway".
 
@@ -232,14 +256,14 @@ During uninstallation, you'll be asked:
 - Check Desktop for uninstall shortcut (if you selected it during install)
 - Check Start Menu under "Enhanced YouTube Downloader" folder
 - Go to Windows Settings → Apps → Enhanced YouTube Downloader
-- Navigate to installation folder: `C:\Program Files\Enhanced YouTube Downloader\unins000.exe`
+- Navigate to installation folder: `%LocalAppData%\Programs\Enhanced YouTube Downloader\uninstall.exe`
 
 ### Issue: Application won't launch after installation
 **Solution:**
 1. Make sure installation completed successfully
 2. Check Windows Event Viewer for error details
 3. Try running as administrator: Right-click app → "Run as administrator"
-4. Report issue at https://forms.gle/PiFJk212eFwrFB8Z6
+4. Report issue at https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform
 
 ### Issue: Antivirus blocks the installer
 **Solution:**
@@ -247,7 +271,7 @@ Some overly cautious antivirus programs may block unsigned executables:
 1. Temporarily disable your antivirus
 2. Run the installer
 3. Re-enable your antivirus
-4. Add `C:\Program Files\Enhanced YouTube Downloader\` to antivirus exclusions
+4. Add `%LocalAppData%\Programs\Enhanced YouTube Downloader\` to antivirus exclusions
 
 ---
 
@@ -291,7 +315,7 @@ Some overly cautious antivirus programs may block unsigned executables:
 ## Support & Resources
 
 ### Get Help
-- **Bug Reports:** https://forms.gle/PiFJk212eFwrFB8Z6
+- **Bug Reports:** https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform
 - **GitHub Issues:** https://github.com/JrLordMoose/EnhancedYoutubeDownloader/issues
 - **In-App Tutorial:** Click the "Tutorial" button in the app header
 

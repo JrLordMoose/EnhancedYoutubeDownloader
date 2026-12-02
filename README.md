@@ -128,6 +128,17 @@ Updates replace the app's files in place: your settings, download folder, shortc
 
 ---
 
+## 🛠️ Troubleshooting
+
+Installer blocked, download failing or update not installing? See **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** (with screenshots) or the [Help Center › Troubleshooting & FAQ](https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703).
+
+- **Smart App Control blocked the installer:** Windows search › *Smart App Control settings* › **Off**, then run the installer again ([steps](TROUBLESHOOTING.md#smart-app-control-blocked-an-app-that-may-be-unsafe))
+- **Edge "isn't commonly downloaded":** Downloads (Ctrl + J) › **⋯ › Keep**
+- **"Windows protected your PC":** **More info** › **Run anyway**
+- **"Sign in to confirm you're not a bot":** add a cookies.txt ([Cookies Guide](COOKIES_GUIDE.md))
+
+> 💡 **Found a workaround for another browser, antivirus or setting?** Share it on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) or email [Team@thiinkmediagraphics.com](mailto:Team@thiinkmediagraphics.com) and we'll add it.
+
 ## Technology Stack
 
 - **Framework**: .NET 9.0
@@ -146,7 +157,7 @@ Updates replace the app's files in place: your settings, download folder, shortc
 
 #### Windows
 Download and run the installer:
-1. **[Download EnhancedYoutubeDownloader-Setup-v0.4.16.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.4.16/EnhancedYoutubeDownloader-Setup-v0.4.16.exe)** (~93 MB)
+1. **[Download EnhancedYoutubeDownloader-Setup-v0.4.17.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.4.17/EnhancedYoutubeDownloader-Setup-v0.4.17.exe)** (~93 MB)
 2. Run the installer and follow the setup wizard
 
 **⚠️ Windows SmartScreen Warning**
@@ -166,6 +177,19 @@ You may see a red warning screen saying "Windows protected your PC".
 1. Click **"More info"** on the warning screen
 2. Click **"Run anyway"** button that appears
 3. The installer is safe - all code is open-source and can be reviewed on GitHub
+
+**🛡️ "Smart App Control blocked an app that may be unsafe" (Windows 11)**
+
+<img width="460" alt="Smart App Control blocked an app that may be unsafe" src="docs/images/smart-app-control-blocked.png" />
+
+Smart App Control has **no "Run anyway" button**. To install:
+1. Type **Smart App Control** in the Windows search bar and click **Smart App Control settings** (Windows Security › App & browser control › Smart App Control settings).
+2. Choose **Off**, then run the installer again.
+
+<img width="520" alt="Smart App Control settings with Off selected" src="docs/images/smart-app-control-off.png" />
+
+> ⚠️ On many PCs it can't be turned back on without resetting Windows; Defender and SmartScreen still protect you. Edge may also say the file *"isn't commonly downloaded"*: open Downloads (Ctrl + J) › **⋯ › Keep**. More fixes: [Troubleshooting](TROUBLESHOOTING.md).
+
 
 3. **Terms of Use and Privacy Policy:** read them, choose **I accept**, then **Next** (you can't continue without accepting; with **I do not accept** a note explains that **Cancel** exits and nothing is installed). **Save as text file** keeps a copy. You accept once: the app won't ask again unless the terms change.
 
@@ -308,7 +332,7 @@ dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r win-x6
 # 2. Build installer with Inno Setup
 "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
 
-# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.4.16.exe
+# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.4.17.exe
 ```
 
 **Installer Features:**

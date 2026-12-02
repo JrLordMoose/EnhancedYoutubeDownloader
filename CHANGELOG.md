@@ -2,6 +2,15 @@
 
 User-facing changes per release. The app's update dialog shows the "What's New" bullets from each GitHub release.
 
+## v0.4.17 - 2026-12-01 - Troubleshooting help and terms v1.1
+
+- Troubleshooting help: new Troubleshooting buttons in the Tutorial window, and Help Center, Troubleshooting and Report a bug links in Settings > About
+- Installer blocked by Windows 11 "Smart App Control"? The new troubleshooting guide shows how to get past it step by step, with screenshots (plus Edge's "isn't commonly downloaded" warning)
+- Found a workaround for another browser or antivirus? Share it with the bug form or by email, and we'll add it for everyone
+- Terms of Use and Privacy Policy updated to version 1.1: each version is numbered and kept, the app asks you to accept a new version before you update, and the updates section now describes required updates. You'll be asked to accept once
+
+Terms: v1.1 (last updated 2026-12-01) - CHANGED from v1.0, users must accept them again
+
 ## v0.4.16 - 2026-12-01 - Bulk downloads, terms and uninstaller fixes
 
 - Bulk downloads: paste several links at once (separated by commas, spaces or new lines, from one or more sites) and set quality, format and folder for each video before downloading them all

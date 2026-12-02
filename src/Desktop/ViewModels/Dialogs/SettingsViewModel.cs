@@ -327,6 +327,15 @@ public partial class SettingsViewModel : DialogViewModelBase
     private void OpenCreatorSite() => OpenUrl(TutorialViewModel.CreatorSiteUrl);
 
     [RelayCommand]
+    private void OpenHelpCenter() => OpenUrl(TutorialViewModel.HelpCenterUrl);
+
+    [RelayCommand]
+    private void OpenTroubleshooting() => OpenUrl(TutorialViewModel.TroubleshootingUrl);
+
+    [RelayCommand]
+    private void OpenBugReport() => OpenUrl(TutorialViewModel.FeedbackFormUrl);
+
+    [RelayCommand]
     private void OpenTerms() => OpenUrl(TutorialViewModel.TermsUrl);
 
     [RelayCommand]

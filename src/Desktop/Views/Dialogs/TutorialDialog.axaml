@@ -315,6 +315,26 @@
                                 ToolTip.Tip="Tutorials, settings explained, glossary and FAQ">
                             <TextBlock Text="📖  Help Center: tutorials, glossary and FAQ" FontSize="14"/>
                         </Button>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <Button Grid.Column="0"
+                                    Classes="Outline"
+                                    Height="44"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Command="{Binding OpenTroubleshootingCommand}"
+                                    ToolTip.Tip="Help Center fixes: installer blocked by Smart App Control, sign-in, updates">
+                                <TextBlock Text="🛠️  Troubleshooting &amp; FAQ" FontSize="14"/>
+                            </Button>
+                            <Button Grid.Column="2"
+                                    Classes="Outline"
+                                    Height="44"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Command="{Binding OpenTroubleshootingGuideCommand}"
+                                    ToolTip.Tip="Step-by-step troubleshooting guide with screenshots on GitHub">
+                                <TextBlock Text="🧭  Troubleshooting guide (GitHub)" FontSize="14"/>
+                            </Button>
+                        </Grid>
                     </StackPanel>
 
                     <!-- ===== About / credit ===== -->
