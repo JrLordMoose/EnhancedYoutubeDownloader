@@ -34,6 +34,13 @@ To find the current one:
 ls docs/images | grep -E '^ytd-main-app-screenshot\([0-9]+\)\.' | sort -t'(' -k2 -n | tail -1
 ```
 
+### Email copies
+
+Release emails can't load images from a URL: the Gmail connector removes them. So the task attaches an
+email-sized copy inline instead: `docs/images/email/ytd-main-app-screenshot(N)-email.jpg` (1088 px wide,
+JPEG quality 85). The task makes it if it's missing. It has to live in the project folder, because the
+connector can't attach files from anywhere else.
+
 ## Other images
 
 - `app-*.png`: individual app windows and settings tabs (README and landing page).
