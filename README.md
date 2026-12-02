@@ -15,7 +15,7 @@ A free, open-source Windows app for downloading videos and audio from YouTube, T
 ## 🌐 [View Landing Page](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/)
 
 <br>
-<img width="1186" alt="Enhanced YouTube Downloader main window with a finished download and its Link, Open, Restart and Delete buttons" src="docs/images/app-main-window.png" />
+<img width="1186" alt="Enhanced YouTube Downloader main window with finished TikTok, YouTube and X/Twitter downloads and their Link, Open, Restart and Delete buttons" src="docs/images/ytd-main-app-screenshot%281%29.png" />
 </br>
 <p>&nbsp;</p>
 

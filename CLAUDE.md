@@ -668,6 +668,15 @@ src/
 - **FluentAssertions** - Assertion library
 - **CSharpier.MsBuild** - Code formatting
 
+## Main screenshot naming (marketing images)
+
+- The main app screenshot is `docs/images/ytd-main-app-screenshot(N).<ext>`, where N goes up by one
+  for each new screenshot. Never overwrite or rename older ones. **The highest N is current.** Blur the
+  title-bar version number and anything personal first.
+- It's used by the landing page hero, the screenshot card, JSON-LD and `sitemap.xml`, the README top
+  image, and the release-email hero (`eyd-feedback-and-updates` picks the highest N by itself). In URLs,
+  encode the brackets as `%28N%29`. Details: `docs/images/README.md`.
+
 ## Configuration
 
 - **Directory.Build.props** - Shared MSBuild properties (targets .NET 9.0, enables nullable, treats warnings as errors)

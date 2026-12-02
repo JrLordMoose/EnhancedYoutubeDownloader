@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Performance optimization: Preload important images
     const preloadImages = [
-        'images/main-screenshot.png'
+        'images/ytd-main-app-screenshot(1).png'
     ];
 
     preloadImages.forEach(src => {
