@@ -40,14 +40,14 @@ function Download-JsRuntime {
     # quickjs-ng publishes one static binary per platform. Windows ARM64 has no
     # native build, so it uses the x86_64 binary under emulation.
     $asset = switch -Wildcard ($platformInfo) {
-        "win-x86"     { "qjs-windows-x86.exe" }
-        "win-*"       { "qjs-windows-x86_64.exe" }
-        "linux-arm64" { "qjs-linux-aarch64" }
-        "linux-arm"   { "qjs-linux-armv7" }
-        "linux-x86"   { "qjs-linux-x86" }
-        "linux-*"     { "qjs-linux-x86_64" }
-        "osx-arm64"   { "qjs-darwin-arm64" }
-        "osx-*"       { "qjs-darwin-x86_64" }
+        "win-x86"     { "qjs-windows-x86.exe"; break }
+        "win-*"       { "qjs-windows-x86_64.exe"; break }
+        "linux-arm64" { "qjs-linux-aarch64"; break }
+        "linux-arm"   { "qjs-linux-armv7"; break }
+        "linux-x86"   { "qjs-linux-x86"; break }
+        "linux-*"     { "qjs-linux-x86_64"; break }
+        "osx-arm64"   { "qjs-darwin-arm64"; break }
+        "osx-*"       { "qjs-darwin-x86_64"; break }
         default       { throw "Unsupported platform: $platformInfo" }
     }
 
