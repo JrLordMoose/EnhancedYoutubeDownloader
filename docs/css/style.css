@@ -3241,3 +3241,18 @@ body.mobile-menu-open {
    END OF BLOG & UPDATES PAGE STYLES
    ======================================== */
 
+
+.hero-platforms {
+    margin-top: var(--spacing-sm, 0.5rem);
+    font-size: var(--font-sm, 0.875rem);
+    color: var(--text-tertiary);
+}
+
+.hero-platforms a {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.hero-platforms-note {
+    opacity: 0.75;
+}

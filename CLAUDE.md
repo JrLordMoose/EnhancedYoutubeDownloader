@@ -199,6 +199,7 @@ When the owner says **"deploy"** or **"approve"** in Claude (or replies `deploy`
 - A draft auto-sends 24 hours after it's created unless the owner sent it manually (detected in Gmail Sent) or deleted it.
 - A draft or sent email that names an older version than the latest release is re-drafted for the latest one.
 - Every release email has a web-version block: state.json `webAppUrl` null → "Coming soon"; set → "Open the web version" button + footer link. Set `webAppUrl` when the web app (`src/Web`) goes live.
+- **Web app is live** (2026-12-08): https://enhanced-youtube-downloader-web.fly.dev/ — Fly.io app `enhanced-youtube-downloader-web`, org slug `personal`. Redeploy from the repo root every week or two: `fly deploy --config src/Web/fly.toml --dockerfile src/Web/Dockerfile --ha=false --remote-only` (one machine only: jobs are in memory).
 
 When the owner says **"send the release email now"**: read `pendingDraft` in the same state file. If it's empty, say so. Otherwise, first check Gmail Sent so nothing is sent twice. Then send it with the Gmail connector's `send_message(draftId)` and record it the way the task does (notifiedRows, ledger Sends/Contacts, clear `pendingDraft`). Never send release drafts from Gmail's compose window: the inline screenshot is lost. Hosted image links (Imgur etc.) are stripped by the connector too.
 

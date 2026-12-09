@@ -12,12 +12,15 @@
 </p>
 
 > [!NOTE]
-> **🆕 Coming soon: the web version.** No computer? Download YouTube & online videos on the go, right from your phone's browser. Paste a link, pick MP4 or MP3, save. Works with YouTube, TikTok, Instagram, X, Facebook and 8 more sites. Free, no install, no account.
-> **[Get notified when it's live →](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform)**
+> **🆕 New: the web version is here.** No computer? Download YouTube & online videos on the go, right from your phone: **[Open the web app →](https://enhanced-youtube-downloader-web.fly.dev/)**
+> Paste a link, pick MP4 or MP3, save. Works with YouTube, TikTok, Instagram, X, Facebook and 8 more sites. Free, no install, no account.
+>
+> **🐧🍎 macOS and Linux (beta)** desktop downloads start with v0.5.0: see [macOS](#macos-beta) and [Linux](#linux-beta) (the Linux download is about 160 MB).
 
 | | Topic | What to know |
 |---|---|---|
-| 📱 | **Web version (coming soon)** | Use it in your phone's browser: YouTube & online videos as MP4 or MP3, nothing to install. [Get notified](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) when it launches. |
+| 📱 | **Web version (new)** | No PC? [Use it in your phone's browser](https://enhanced-youtube-downloader-web.fly.dev/): YouTube & online videos as MP4 or MP3, nothing to install. |
+| 🐧 | **macOS & Linux (beta)** | From v0.5.0: [.dmg for macOS](#macos-beta) and [AppImage for Linux](#linux-beta). The Linux download is large (~160 MB) because everything is bundled. |
 | 🎉 | **Automatic updates** | Fixed in v0.4.10 and newer. On **v0.4.8 or older**? Download the [latest installer](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once; after that the app updates itself. |
 | 🛠️ | **Installer blocked?** | Windows 11 *Smart App Control*, Edge or SmartScreen warnings: see [Troubleshooting](#troubleshooting) (steps, screenshots, each browser). |
 | 📬 | **Release emails** | [Sign up](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) for an email when a new version is out, from **Thiink Media Graphics**. [Unsubscribe any time](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7). |
@@ -288,7 +291,7 @@ Smart App Control has **no "Run anyway" button**. To install:
 
 **Features:**
 - Per-user install (no admin needed) to `%LocalAppData%\Programs\Enhanced YouTube Downloader`
-- Terms of Use and Privacy Policy page (version 1.0, accept once, save as .txt)
+- Terms of Use and Privacy Policy page (current version 1.3, accept once, save as .txt)
 - Desktop and Start menu shortcuts, plus an optional uninstall shortcut where you choose
 - Listed in Windows **Settings › Apps › Installed apps** with the current version, publisher (Thiink Media Graphics), size and a working Uninstall button
 - Automatic updates keep shortcuts, settings and videos as they are
@@ -321,6 +324,8 @@ Use any of these: **Settings › Apps › Installed apps › Enhanced YouTube Do
 
 #### Linux (beta)
 
+> 📦 **Heads-up: the Linux download is large, about 160 MB** (AppImage; the .tar.gz is about 170 MB and unpacks to about 340 MB), compared with about 93 MB for the Windows installer. It bundles its own .NET runtime, yt-dlp and a full static FFmpeg so it runs on any distribution without installing anything. Use a good connection, and keep about 400 MB free.
+
 1. On the [latest release](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest), download `EnhancedYoutubeDownloader-X.Y.Z-linux-x64.AppImage` (one file that runs on most distributions: Ubuntu 22.04+, Debian 12+, Fedora, Mint, Arch, …).
 2. Make it executable: right-click › **Properties › Permissions › Allow executing file as program**, or:
    ```bash
@@ -334,7 +339,7 @@ Use any of these: **Settings › Apps › Installed apps › Enhanced YouTube Do
 
 | | Windows | macOS (beta) | Linux (beta) |
 |---|---|---|---|
-| Download | Setup .exe | .dmg (Apple Silicon / Intel) | .AppImage or .tar.gz |
+| Download | Setup .exe (~93 MB) | .dmg (Apple Silicon / Intel) | .AppImage (~160 MB) or .tar.gz (~170 MB) |
 | Updates | Automatic, in place | Notified, opens the download | Notified, opens the download |
 | Notifications | Windows notification center | Notification Center | notify-send |
 | First-launch warning | SmartScreen / Smart App Control | "Open Anyway" in Privacy & Security | none (make it executable) |
@@ -456,7 +461,7 @@ src/
 
 **In short:** the app is free and open source, has no accounts, ads, analytics or telemetry, and keeps your downloads, settings and cookies on your computer. Use it only for content you have the right to download and follow each site's rules.
 
-You accept the terms once (when installing, or the first time you open the app). The current version is **1.1, last updated December 1, 2026** (v1.1 makes the "changes to these terms" and "updates" sections match the accept-once and required-update flow; the app asks for it with the next update); every version is kept in [Installer Docs](Installer%20Docs). Updates only ask again when the version changes.
+You accept the terms once (when installing, or the first time you open the app). The current version is **1.3, last updated December 8, 2026** (v1.2 added the web version; v1.3 covers the macOS and Linux beta: where each system keeps your settings, its notifications, and how updates work there; the app asks for it with the next update); every version is kept in [Installer Docs](Installer%20Docs). Updates only ask again when the version changes.
 
 - 📜 [Terms of Use](https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5)
 - 🔒 [Privacy Policy](https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9)

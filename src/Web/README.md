@@ -80,7 +80,7 @@ week or two (or when downloads start failing) to pick up site fixes.
 
 ## Launch checklist
 
-1. Deploy (see above) and note the public address, e.g. `https://<app-name>.fly.dev`.
+1. ✅ Deployed 2026-12-08: **https://enhanced-youtube-downloader-web.fly.dev** (Fly.io app `enhanced-youtube-downloader-web`, org "Thiink Media Graphics Team" (`personal`), region iad, 1 machine). Steps 2–4 below are done.
 2. GitHub README: a "Coming soon" note and table row are already at the top. Replace them
    with these, swapping in `WEB_URL`:
 

@@ -96,6 +96,7 @@ Native downloads for macOS and Linux start with v0.5.0 ([install steps](README.m
 | macOS: which .dmg do I need? | Apple menu › **About This Mac**. "Chip: Apple M…" → `macos-arm64`. "Processor: Intel" → `macos-x64`. |
 | Linux: double-clicking the AppImage does nothing | Make it executable first: right-click › **Properties › Permissions › Allow executing**, or `chmod +x EnhancedYoutubeDownloader-*.AppImage`. |
 | Linux: *"AppImages require FUSE to run"* / `libfuse.so.2` missing | Ubuntu 22.04: `sudo apt install libfuse2`. Ubuntu 24.04: `sudo apt install libfuse2t64`. Or run it with `--appimage-extract-and-run`, or use the `.tar.gz` instead. |
+| Linux: the download is much bigger than the Windows one | Expected: about 160 MB (AppImage) or 170 MB (.tar.gz), about 340 MB unpacked. It carries its own .NET runtime, yt-dlp and a full static FFmpeg so nothing else needs installing. If it stops partway, download it again on a steadier connection; the release page shows the exact size to compare. |
 | Linux: no "download finished" notification | Notifications use `notify-send`. Install it with `sudo apt install libnotify-bin` (Fedora: `libnotify`). |
 | Update doesn't install by itself | On macOS and Linux the app tells you about the update and opens the download; replace the old app (drag the new one into Applications, or swap the AppImage file). Settings are kept. |
 
