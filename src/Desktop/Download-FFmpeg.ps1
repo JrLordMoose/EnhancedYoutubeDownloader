@@ -50,7 +50,11 @@ function Download-FFmpeg {
 
             # Extract the archive
             Write-Host "Extracting FFmpeg..."
-            Expand-Archive -Path $outputFile -DestinationPath $extractPath -Force
+            # Not Expand-Archive: under GitHub Actions, Windows PowerShell inherits PowerShell 7's
+            # module path and its Expand-Archive fails ("Cannot find an overload for ExtractToDirectory").
+            if (Test-Path $extractPath) { Remove-Item $extractPath -Recurse -Force }
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            [System.IO.Compression.ZipFile]::ExtractToDirectory($outputFile, $extractPath)
 
             # Find ffmpeg.exe and ffprobe.exe in the extracted folder (usually in bin subdirectory)
             $ffmpegExe = Get-ChildItem -Path $extractPath -Filter "ffmpeg.exe" -Recurse | Select-Object -First 1

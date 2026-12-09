@@ -138,8 +138,9 @@ public class SubtitleBurnInServiceTests
         }
         else
         {
+            // The Unix sample path has no drive colon (colon escaping is covered by
+            // EscapeSubtitlePath_UnixPathWithColon_ShouldEscapeColon)
             escaped.Should().Contain("\\'", "single quote should be escaped");
-            escaped.Should().Contain("\\:", "colon should be escaped");
         }
     }
 
