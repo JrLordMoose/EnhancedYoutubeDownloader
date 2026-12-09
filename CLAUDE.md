@@ -135,6 +135,21 @@ EnhancedYoutubeDownloader-X.X.X.zip
 
 ---
 
+## 🐧🍎 macOS and Linux builds (beta, from v0.5.0)
+
+- One project builds for all three: `net9.0-windows10.0.17763.0` for Windows, `net9.0` elsewhere
+  (`WINDOWS` define for WinRT code). Tool names come from `Core/Utils/ToolPaths.cs`.
+- Packaging: `.github/workflows/release-unix.yml` (manual, `version` + `upload`) runs
+  `packaging/linux/build-appimage.sh` and `packaging/macos/build-dmg.sh`. Assets:
+  `EnhancedYoutubeDownloader-X.Y.Z-linux-x64.AppImage` / `.tar.gz`, `-macos-arm64.dmg`, `-macos-x64.dmg`.
+- **Never a `.zip` for Linux/macOS** (Onova on Windows takes any `EnhancedYoutubeDownloader-*.zip`).
+- Updates there are notify + download (`ReleaseChecker`, matches the asset for the OS; supports
+  `EYD_UPDATE_SOURCE`). macOS is unsigned (ad-hoc), users click "Open Anyway" once.
+- Test Linux in WSL (WSLg): publish `-r linux-x64`, copy to `~`, needs libICE/libSM (bundled in the
+  AppImage). `PUBLISHED_DIR`/`EXTRA_LIB_DIR` let the AppImage script package an existing build.
+
+---
+
 ## 📜 Terms (Update B) and the release helper (since v0.4.16)
 
 - **Terms live in `Installer Docs/`**: one folder per version, `v[version] [yyyy-mm-dd]/`, with
@@ -183,6 +198,7 @@ When the owner says **"deploy"** or **"approve"** in Claude (or replies `deploy`
 - Drafts use the branded template next to its SKILL.md (hero = newest `ytd-main-app-screenshot(N)`, Useful links footer).
 - A draft auto-sends 24 hours after it's created unless the owner sent it manually (detected in Gmail Sent) or deleted it.
 - A draft or sent email that names an older version than the latest release is re-drafted for the latest one.
+- Every release email has a web-version block: state.json `webAppUrl` null → "Coming soon"; set → "Open the web version" button + footer link. Set `webAppUrl` when the web app (`src/Web`) goes live.
 
 When the owner says **"send the release email now"**: read `pendingDraft` in the same state file. If it's empty, say so. Otherwise, first check Gmail Sent so nothing is sent twice. Then send it with the Gmail connector's `send_message(draftId)` and record it the way the task does (notifiedRows, ledger Sends/Contacts, clear `pendingDraft`). Never send release drafts from Gmail's compose window: the inline screenshot is lost. Hosted image links (Imgur etc.) are stripped by the connector too.
 

@@ -296,13 +296,20 @@ public partial class SettingsService : SettingsBase, INotifyPropertyChanged
         try
         {
             Directory.CreateDirectory(directory);
+
+            // A file that isn't JSON would crash startup (Cogwheel's Load throws): set it aside
+            if (File.Exists(path) && !LooksLikeJson(path))
+                File.Move(path, path + ".invalid", overwrite: true);
+
             if (!File.Exists(path))
             {
+                // On Linux/macOS the legacy name is also the name of the app's own executable,
+                // so only a file that really is JSON counts.
                 var legacy = new[]
                 {
                     Path.Combine(AppContext.BaseDirectory, Program.Name),
                     Path.Combine(Environment.CurrentDirectory, Program.Name),
-                }.FirstOrDefault(File.Exists);
+                }.FirstOrDefault(f => File.Exists(f) && LooksLikeJson(f));
 
                 if (legacy != null)
                     File.Copy(legacy, path);
@@ -314,6 +321,26 @@ public partial class SettingsService : SettingsBase, INotifyPropertyChanged
         }
 
         return path;
+    }
+
+    /// <summary>True when the file's first non-blank character is '{' (a JSON object).</summary>
+    internal static bool LooksLikeJson(string file)
+    {
+        try
+        {
+            using var reader = new StreamReader(file);
+            int c;
+            while ((c = reader.Read()) != -1)
+            {
+                if (!char.IsWhiteSpace((char)c) && c != 0xFEFF)
+                    return c == '{';
+            }
+            return false;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 
     private void SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)

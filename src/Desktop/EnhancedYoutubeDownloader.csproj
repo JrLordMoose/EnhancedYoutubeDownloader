@@ -1,10 +1,32 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows builds (win-* runtime, or no runtime on a Windows machine) use the Windows TFM so
+       the app can show native Windows notifications (DesktopNotificationsNet8 needs the WinRT
+       projections). Linux and macOS builds use plain net9.0. Code that needs WinRT is inside
+       #if WINDOWS (the SDK defines it for the Windows TFM). -->
   <PropertyGroup>
-    <!-- Windows TFM (overrides net9.0 from Directory.Build.props) so the app can show native
-         Windows notifications (DesktopNotificationsNet8 needs the WinRT projections). -->
+    <IsWindowsBuild Condition="$(RuntimeIdentifier.StartsWith('win'))">true</IsWindowsBuild>
+    <IsWindowsBuild
+      Condition="'$(RuntimeIdentifier)' == '' AND $([MSBuild]::IsOSPlatform('Windows'))"
+      >true</IsWindowsBuild
+    >
+    <IsWindowsBuild Condition="'$(IsWindowsBuild)' == ''">false</IsWindowsBuild>
+    <!-- Download scripts: Windows PowerShell on Windows, PowerShell 7 (pwsh) elsewhere -->
+    <PowerShellExe Condition="$([MSBuild]::IsOSPlatform('Windows'))">powershell</PowerShellExe>
+    <PowerShellExe Condition="'$(PowerShellExe)' == ''">pwsh</PowerShellExe>
+    <!-- Tool file names: ffmpeg.exe on Windows, ffmpeg on Linux/macOS -->
+    <ToolExt Condition="'$(IsWindowsBuild)' == 'true'">.exe</ToolExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(IsWindowsBuild)' == 'true'">
     <TargetFramework>net9.0-windows10.0.17763.0</TargetFramework>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(IsWindowsBuild)' != 'true'">
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>EnhancedYoutubeDownloader</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup>
     <ApplicationIcon>..\..\favicon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <PublishTrimmed>false</PublishTrimmed>
@@ -35,21 +57,24 @@
       LogicalName="EnhancedYoutubeDownloader.Terms.txt"
     />
   </ItemGroup>
+  <!-- Bundled tools for the target OS only (the Windows .exe files are in the repo) -->
   <ItemGroup>
     <None
-      Include="ffmpeg.exe"
+      Include="ffmpeg$(ToolExt)"
       CopyToOutputDirectory="PreserveNewest"
-      Condition="Exists('ffmpeg.exe')"
+      Condition="Exists('ffmpeg$(ToolExt)')"
     />
-    <None Include="ffmpeg" CopyToOutputDirectory="PreserveNewest" Condition="Exists('ffmpeg')" />
+    <!-- ffprobe is not bundled (it only adds burn-in progress and is ~110 MB); the app works without it -->
     <None
-      Include="yt-dlp.exe"
+      Include="yt-dlp$(ToolExt)"
       CopyToOutputDirectory="PreserveNewest"
-      Condition="Exists('yt-dlp.exe')"
+      Condition="Exists('yt-dlp$(ToolExt)')"
     />
-    <None Include="yt-dlp" CopyToOutputDirectory="PreserveNewest" Condition="Exists('yt-dlp')" />
-    <None Include="qjs.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('qjs.exe')" />
-    <None Include="qjs" CopyToOutputDirectory="PreserveNewest" Condition="Exists('qjs')" />
+    <None
+      Include="qjs$(ToolExt)"
+      CopyToOutputDirectory="PreserveNewest"
+      Condition="Exists('qjs$(ToolExt)')"
+    />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AsyncImageLoader.Avalonia" Version="3.3.0" />
@@ -65,7 +90,6 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="CSharpier.MsBuild" Version="1.0.2" PrivateAssets="all" />
     <PackageReference Include="Deorcify" Version="1.1.0" PrivateAssets="all" />
-    <PackageReference Include="DesktopNotificationsNet8.Avalonia" Version="1.3.3" />
     <PackageReference Include="DialogHost.Avalonia" Version="0.9.3" />
     <PackageReference Include="Gress" Version="2.1.1" />
     <PackageReference Include="Material.Avalonia" Version="3.9.2" />
@@ -76,39 +100,27 @@
     <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.0" />
     <PackageReference Include="Onova" Version="2.6.13" />
-    <PackageReference Include="WebView.Avalonia" Version="11.0.0.1" />
-    <PackageReference Include="WebView.Avalonia.Desktop" Version="11.0.0.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(IsWindowsBuild)' == 'true'">
+    <PackageReference Include="DesktopNotificationsNet8.Avalonia" Version="1.3.3" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Core\EnhancedYoutubeDownloader.Core.csproj" />
     <ProjectReference Include="..\Shared\EnhancedYoutubeDownloader.Shared.csproj" />
   </ItemGroup>
-  <!-- Avalonia.WebView is completely incompatible with trimming -->
-  <ItemGroup>
-    <TrimmerRootAssembly Include="Avalonia.WebView" />
-    <TrimmerRootAssembly Include="Avalonia.WebView.Desktop" />
-    <TrimmerRootAssembly Include="Avalonia.WebView.Linux" />
-    <TrimmerRootAssembly Include="Avalonia.WebView.MacCatalyst" />
-    <TrimmerRootAssembly Include="Avalonia.WebView.Windows" />
-    <TrimmerRootAssembly Include="AvaloniaWebView.Shared" />
-    <TrimmerRootAssembly Include="Linux.WebView.Core" />
-    <TrimmerRootAssembly Include="Microsoft.Web.WebView2.Core" />
-    <TrimmerRootAssembly Include="WebView.Avalonia" />
-    <TrimmerRootAssembly Include="WebView.Core" />
-  </ItemGroup>
   <!-- FFmpeg download target - automatically downloads FFmpeg during restore -->
   <Target
     Name="DownloadFFmpeg"
     BeforeTargets="Restore;PreBuildEvent"
-    Condition="$(DownloadFFmpeg) AND !Exists('ffmpeg.exe') AND !Exists('ffmpeg')"
+    Condition="$(DownloadFFmpeg) AND !Exists('ffmpeg$(ToolExt)')"
   >
     <Exec
-      Command="powershell -ExecutionPolicy Bypass -File $(ProjectDir)/Download-FFmpeg.ps1 -Platform $(RuntimeIdentifier) -OutputPath $(ProjectDir)"
+      Command="$(PowerShellExe) -ExecutionPolicy Bypass -File $(ProjectDir)/Download-FFmpeg.ps1 -Platform $(RuntimeIdentifier) -OutputPath $(ProjectDir)"
       LogStandardErrorAsError="true"
       Condition="'$(RuntimeIdentifier)' != ''"
     />
     <Exec
-      Command="powershell -ExecutionPolicy Bypass -File $(ProjectDir)/Download-FFmpeg.ps1 -OutputPath $(ProjectDir)"
+      Command="$(PowerShellExe) -ExecutionPolicy Bypass -File $(ProjectDir)/Download-FFmpeg.ps1 -OutputPath $(ProjectDir)"
       LogStandardErrorAsError="true"
       Condition="'$(RuntimeIdentifier)' == ''"
     />
@@ -117,15 +129,15 @@
   <Target
     Name="DownloadYtDlp"
     BeforeTargets="Restore;PreBuildEvent"
-    Condition="$(DownloadYtDlp) AND !Exists('yt-dlp.exe') AND !Exists('yt-dlp')"
+    Condition="$(DownloadYtDlp) AND !Exists('yt-dlp$(ToolExt)')"
   >
     <Exec
-      Command="powershell -ExecutionPolicy Bypass -File $(ProjectDir)/Download-YtDlp.ps1 -Platform $(RuntimeIdentifier) -OutputPath $(ProjectDir)"
+      Command="$(PowerShellExe) -ExecutionPolicy Bypass -File $(ProjectDir)/Download-YtDlp.ps1 -Platform $(RuntimeIdentifier) -OutputPath $(ProjectDir)"
       LogStandardErrorAsError="true"
       Condition="'$(RuntimeIdentifier)' != ''"
     />
     <Exec
-      Command="powershell -ExecutionPolicy Bypass -File $(ProjectDir)/Download-YtDlp.ps1 -OutputPath $(ProjectDir)"
+      Command="$(PowerShellExe) -ExecutionPolicy Bypass -File $(ProjectDir)/Download-YtDlp.ps1 -OutputPath $(ProjectDir)"
       LogStandardErrorAsError="true"
       Condition="'$(RuntimeIdentifier)' == ''"
     />
@@ -135,15 +147,15 @@
   <Target
     Name="DownloadJsRuntime"
     BeforeTargets="Restore;PreBuildEvent"
-    Condition="$(DownloadJsRuntime) AND !Exists('qjs.exe') AND !Exists('qjs')"
+    Condition="$(DownloadJsRuntime) AND !Exists('qjs$(ToolExt)')"
   >
     <Exec
-      Command="powershell -ExecutionPolicy Bypass -File $(ProjectDir)/Download-JsRuntime.ps1 -Platform $(RuntimeIdentifier) -OutputPath $(ProjectDir)"
+      Command="$(PowerShellExe) -ExecutionPolicy Bypass -File $(ProjectDir)/Download-JsRuntime.ps1 -Platform $(RuntimeIdentifier) -OutputPath $(ProjectDir)"
       LogStandardErrorAsError="true"
       Condition="'$(RuntimeIdentifier)' != ''"
     />
     <Exec
-      Command="powershell -ExecutionPolicy Bypass -File $(ProjectDir)/Download-JsRuntime.ps1 -OutputPath $(ProjectDir)"
+      Command="$(PowerShellExe) -ExecutionPolicy Bypass -File $(ProjectDir)/Download-JsRuntime.ps1 -OutputPath $(ProjectDir)"
       LogStandardErrorAsError="true"
       Condition="'$(RuntimeIdentifier)' == ''"
     />

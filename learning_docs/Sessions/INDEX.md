@@ -1,6 +1,6 @@
 # Sessions Index
 
-**Last Updated**: 2026-12-01 · **Total Logged Here**: 5
+**Last Updated**: 2026-12-08 · **Total Logged Here**: 6
 
 > Full session history (Sessions 1–37) lives in [`guides-and-instructions/chats/`](../../guides-and-instructions/chats/) and its [SESSION_INDEX.md](../../guides-and-instructions/chats/SESSION_INDEX.md). This index tracks sessions logged through the universal-session-learner workflow.
 
@@ -8,6 +8,7 @@
 
 | Date | # | Title | Status | Summary | Link |
 |---|---|---|---|---|---|
+| 2026-12-08 | 43 | Web Version, Terms v1.2, Linux/macOS Desktop Builds | 🚧 In Progress | Web version (src/Web) + terms v1.2 + README coming-soon; email template web block; desktop builds for Linux (AppImage) and macOS (dmg, beta) with notify+download updates, tested in WSLg; docs/site/Notion for 3 platforms; terms v1.3 drafted in Notion for approval; web deploy waits on Fly.io account. | [Session 43](December%202026/2026-12-08_Session_43.md) |
 | 2026-12-01 | 42 | Smart App Control Fix, v0.4.17, Branded Release Emails, Unsubscribe + Audience Ledger | ✅ Complete | Troubleshooting docs/screenshots/app links; v0.4.17 released; numbered hero screenshot; release-email template + Gmail fixes (inline cid hero, background-color); 24h scheduler with screenshot/old-version checks; Unsubscribe form; Drive ledger + Activity Log; v0.4.17 email sent (compose dropped hero → send-via-connector rule, Imgur stripped); final connector test passed; README badges/table/troubleshooting + Notion troubleshooting in sync. | [Session 42](December%202026/2026-12-01_Session_42.md) |
 | 2026-12-01 | 41 | Bulk Downloads, Uninstaller Fixes, Versioned Terms, Required Updates (v0.4.16, v0.4.17) | ✅ Complete | Bulk Download dialog; uninstaller rewrite (optional uninstall shortcut, removes every shortcut, no userprofile crash); Installed apps kept current; Terms of Use + Privacy (Update B) in installer and app with Installer Docs versions; required updates; release helper + agent; v0.4.16 released. Addendum: Smart App Control troubleshooting (docs, screenshots, Notion, app help links) + terms v1.1 in v0.4.17. | [Session 41](December%202026/2026-12-01_Session_41.md) |
 | 2026-12-01 | 40 | Tutorial Redesign, Help Center Wiki, Notifications, Link Button, Duplicate Downloads (v0.4.12 – v0.4.15) | ✅ Complete | Tutorial + creator credit; menu audit doc; README/site screenshots; fixed update-check button, blank message boxes, Reset dialog (v0.4.12); Notion Help Center + Terms/Privacy; Windows notifications, AI subtitle progress/errors (v0.4.13); always-on native toasts, display name/icon, Windows status in Settings (v0.4.14); Link button, download-folder startup question (v0.4.15); Duplicate Downloads (pushed, ships in v0.4.16). | [Session 40](December%202026/2026-12-01_Session_40.md) |
@@ -23,10 +24,11 @@ Carried from the most recent session:
 
 0. **Menu audit fixes** (Session 40): see `guides-and-instructions/claude-subagent-findings/MENU_AND_SUBMENU_AUDIT_2026-12.md` priority list.
 
-1. `.github/workflows/ci.yml` is still untracked: needs `gh auth refresh -s workflow` on JrLordMoose before it can be pushed.
+1. `.github/workflows/ci.yml` + `release-unix.yml` committed in Session 43 (push needs the `workflow` scope on JrLordMoose).
+1a. Session 43: terms v1.3 approval, v0.5.0 release + Unix workflow, web deploy (Fly.io), 512 px icon.
 2. ~~CLAUDE.md SettingsDialog:406 reference~~: fixed in Session 39.
 3. ~~Stale v0.4.1 comment in docs/index.html~~: fixed in Session 39.
 4. ~~Non-YouTube platforms unverified~~: Session 39 QA verified MP4+MP3 on 9 platforms (Instagram/Reddit/Vimeo need login).
-5. Real pause/resume (.part continuation) and bundling ffprobe.exe.
+5. Real pause/resume (.part continuation). ffprobe stays unbundled (Session 43 decision).
 6. ThreatLens open items TL-20261125-01..04 (`Security Audits/CHECKLIST.md`).
 7. Optional perf: yt-dlp as a Python library to cut ~1.9s PyInstaller startup.

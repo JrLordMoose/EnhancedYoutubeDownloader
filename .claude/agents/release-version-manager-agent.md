@@ -153,14 +153,27 @@ gh release view vX.Y.Z --json assets,body --jq '.assets[].name, (.body|test("ter
 ```
 Then verify what installed copies will actually download:
 ```bash
-# exactly 2 assets; the ZIP and EXE must respond 200 after redirects
+# the ZIP and EXE must respond 200 after redirects (2 Windows assets; Unix files come next)
 curl -sIL -o /dev/null -w "%{http_code}\n" https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/vX.Y.Z/EnhancedYoutubeDownloader-X.Y.Z.zip
 curl -sIL -o /dev/null -w "%{http_code}\n" https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/vX.Y.Z/EnhancedYoutubeDownloader-Setup-vX.Y.Z.exe
 # the terms text older apps fetch at the tag (spaces encoded)
 curl -sI -o /dev/null -w "%{http_code}\n" "https://raw.githubusercontent.com/JrLordMoose/EnhancedYoutubeDownloader/vX.Y.Z/Installer%20Docs/v<T>%20<date>/v<T>%20Terms%20and%20Privacy.txt"
 ```
 STOP and alert if the ZIP is missing or unreachable, the marker isn't in the body, or the terms
-text isn't reachable at the tag. Then switch the gh
+text isn't reachable at the tag.
+
+**macOS and Linux (beta, since v0.5.0):** after the Windows release checks pass, run the
+**Build Linux & macOS** workflow, which adds the Unix files to the same release:
+```bash
+gh workflow run release-unix.yml -f version=X.Y.Z -f upload=true
+gh run watch "$(gh run list --workflow release-unix.yml --limit 1 --json databaseId --jq '.[0].databaseId')"
+gh release view vX.Y.Z --json assets --jq '.assets[].name'
+```
+Expect 6 assets: the EXE, the ZIP, `EnhancedYoutubeDownloader-X.Y.Z-linux-x64.AppImage`,
+`...-linux-x64.tar.gz`, `...-macos-arm64.dmg`, `...-macos-x64.dmg`. **Never upload a `.zip`
+for Linux or macOS**: Onova would pick it up as a Windows update. If the workflow fails, the
+Windows release is still fine: report it and leave the Unix files out (the app on macOS/Linux
+only offers updates when its own file is on the latest release). Then switch the gh
 account back (`gh auth switch --user ThiinkMG`), add a line to the session log and to
 `Scheduled Logs/INDEX.md`, and clear `pendingDeploy` in
 `C:\Users\leore\.claude\scheduled-tasks\eyd-feedback-and-updates\state.json` if this release

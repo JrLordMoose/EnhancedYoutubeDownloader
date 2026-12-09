@@ -95,7 +95,7 @@
           },
           "applicationCategory": "MultimediaApplication",
           "applicationSubCategory": "Video Downloader",
-          "operatingSystem": "Windows 10, Windows 11",
+          "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
           "softwareVersion": "0.4.17",
           "datePublished": "2025-10-06",
           "dateModified": "2026-12-01",
@@ -233,7 +233,7 @@
               "name": "What operating systems are supported?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Currently, Enhanced YouTube Downloader officially supports Windows 10 and Windows 11. The installer is self-contained and includes .NET 9.0 runtime, so no additional dependencies are required."
+                "text": "Windows 10 and 11 are fully supported, with a self-contained installer and automatic updates. Starting with v0.5.0 there are also beta downloads for macOS (Apple Silicon and Intel .dmg) and Linux (x64 AppImage). Everything is bundled, so there's nothing else to install."
               }
             },
             {
@@ -688,7 +688,7 @@
             <div class="system-requirements">
                 <h3>System Requirements</h3>
                 <ul>
-                    <li><strong>Operating System:</strong> Windows 10 or Windows 11</li>
+                    <li><strong>Operating System:</strong> Windows 10 or Windows 11; macOS 12+ and Linux x64 in beta from v0.5.0</li>
                     <li><strong>Runtime:</strong> .NET 9.0 (bundled in installer)</li>
                     <li><strong>Disk Space:</strong> about 300 MB for installation (plus room for your downloads)</li>
                     <li><strong>Memory:</strong> 2 GB RAM minimum</li>
@@ -728,6 +728,17 @@
                         Download Installer
                         <span class="btn-subtitle">93 MB | Windows 10/11 | Self-Contained</span>
                     </a>
+                    <div class="download-platforms" aria-label="Other systems">
+                        <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest" class="btn btn-secondary" target="_blank" rel="noopener">
+                            macOS (beta)
+                            <span class="btn-subtitle">.dmg | Apple Silicon &amp; Intel | from v0.5.0</span>
+                        </a>
+                        <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest" class="btn btn-secondary" target="_blank" rel="noopener">
+                            Linux (beta)
+                            <span class="btn-subtitle">.AppImage | x64 | from v0.5.0</span>
+                        </a>
+                    </div>
+                    <p class="download-alt">macOS: first launch, open <strong>System Settings › Privacy &amp; Security › Open Anyway</strong> (the app isn't notarized yet). Linux: make the AppImage executable (<code>chmod +x</code>), then open it. <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader#macos-beta" target="_blank" rel="noopener">Full steps</a></p>
                     <p class="download-alt">
                         <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" target="_blank">View all releases</a> |
                         <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.4.17" target="_blank">Release notes</a> |
@@ -866,7 +877,7 @@
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Currently, Enhanced YouTube Downloader officially supports Windows 10 and Windows 11. The installer is self-contained and includes .NET 9.0 runtime, so no additional dependencies are required.</p>
+                        <p>Windows 10 and 11 are fully supported, with a self-contained installer and automatic updates. Starting with v0.5.0 there are also beta downloads for macOS (Apple Silicon and Intel .dmg) and Linux (x64 AppImage). Everything is bundled, so there's nothing else to install.</p>
                     </div>
                 </div>
 

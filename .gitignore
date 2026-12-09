@@ -53,6 +53,12 @@ node_modules/
 
 # Project-specific exclusions
 src/Desktop/ffmpeg.exe
+# Linux/macOS tools downloaded at build time
+src/Desktop/ffmpeg
+src/Desktop/ffprobe
+src/Desktop/ffprobe.exe
+src/Desktop/yt-dlp
+src/Desktop/qjs
 original-youtubedownloader/
 src/**/bin/
 src/**/obj/

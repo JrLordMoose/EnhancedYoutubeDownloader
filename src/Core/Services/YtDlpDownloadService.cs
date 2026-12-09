@@ -3,17 +3,19 @@ using System.Reactive.Subjects;
 using EnhancedYoutubeDownloader.Shared.Interfaces;
 using EnhancedYoutubeDownloader.Shared.Models;
 using Gress;
-using YoutubeExplode.Videos;
 using YoutubeDLSharp;
 using YoutubeDLSharp.Options;
+using YoutubeExplode.Videos;
 
 namespace EnhancedYoutubeDownloader.Core.Services;
+
 using EnhancedYoutubeDownloader.Core.Utils;
 
 public class YtDlpDownloadService : IDownloadService, IDisposable
 {
     private readonly ConcurrentDictionary<string, DownloadItem> _downloads = new();
-    private readonly ConcurrentDictionary<string, CancellationTokenSource> _cancellationTokens = new();
+    private readonly ConcurrentDictionary<string, CancellationTokenSource> _cancellationTokens =
+        new();
     private readonly Subject<DownloadItem> _downloadStatusChanged = new();
     private readonly Subject<double> _overallProgress = new();
     private readonly YoutubeDL _ytdl;
@@ -30,14 +32,17 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         object settingsService,
         int maxConcurrentDownloads = 3,
         ISubtitleGenerationService? subtitleGenerationService = null,
-        DownloadStateRepository? stateRepository = null)
+        DownloadStateRepository? stateRepository = null
+    )
     {
         _subtitleGenerationService = subtitleGenerationService;
-        _subtitleBurnInService = subtitleBurnInService ?? throw new ArgumentNullException(nameof(subtitleBurnInService));
-        _settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
-        // Initialize YoutubeDL with path to yt-dlp.exe
-        var ytdlpPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "yt-dlp.exe");
-        var ffmpegPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ffmpeg.exe");
+        _subtitleBurnInService =
+            subtitleBurnInService ?? throw new ArgumentNullException(nameof(subtitleBurnInService));
+        _settingsService =
+            settingsService ?? throw new ArgumentNullException(nameof(settingsService));
+        // Initialize YoutubeDL with the bundled yt-dlp (yt-dlp.exe on Windows)
+        var ytdlpPath = ToolPaths.YtDlp;
+        var ffmpegPath = ToolPaths.Ffmpeg;
 
         TraceLog.Write($"[YTDLP] Initializing YoutubeDL with yt-dlp: {ytdlpPath}");
         TraceLog.Write($"[YTDLP] FFmpeg path: {ffmpegPath}");
@@ -51,7 +56,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             // yt-dlp saw the cut-off file from the earlier run, said "already downloaded"
             // and the item showed Completed with a truncated video. Paths are made unique
             // when the download is created, so this only ever replaces our own partial file.
-            OverwriteFiles = true
+            OverwriteFiles = true,
         };
 
         _defaultParallelLimit = Math.Max(1, maxConcurrentDownloads);
@@ -62,7 +67,12 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
     public IObservable<DownloadItem> DownloadStatusChanged => _downloadStatusChanged;
     public IObservable<double> OverallProgress => _overallProgress;
 
-    public Task<DownloadItem> CreateDownloadAsync(IVideo video, string filePath, FormatProfile? profile = null, PlatformType platform = PlatformType.YouTube)
+    public Task<DownloadItem> CreateDownloadAsync(
+        IVideo video,
+        string filePath,
+        FormatProfile? profile = null,
+        PlatformType platform = PlatformType.YouTube
+    )
     {
         TraceLog.Write($"[YTDLP] Creating download for: {video.Title}");
 
@@ -78,21 +88,28 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             CanPause = false,
             CanResume = false,
             CanCancel = true,
-            CanRestart = false
+            CanRestart = false,
         };
 
         _downloads[downloadItem.Id] = downloadItem;
         _downloadStatusChanged.OnNext(downloadItem);
 
-        TraceLog.Write($"[YTDLP] Download item created: {downloadItem.Id} with profile: {downloadItem.FormatProfile.Quality} {downloadItem.FormatProfile.Container}");
+        TraceLog.Write(
+            $"[YTDLP] Download item created: {downloadItem.Id} with profile: {downloadItem.FormatProfile.Quality} {downloadItem.FormatProfile.Container}"
+        );
         return Task.FromResult(downloadItem);
     }
 
     public Task StartDownloadAsync(DownloadItem downloadItem)
     {
-        if (downloadItem.Status != DownloadStatus.Queued && downloadItem.Status != DownloadStatus.Paused)
+        if (
+            downloadItem.Status != DownloadStatus.Queued
+            && downloadItem.Status != DownloadStatus.Paused
+        )
         {
-            TraceLog.Write($"[YTDLP] Cannot start download {downloadItem.Id} - invalid status: {downloadItem.Status}");
+            TraceLog.Write(
+                $"[YTDLP] Cannot start download {downloadItem.Id} - invalid status: {downloadItem.Status}"
+            );
             return Task.CompletedTask;
         }
 
@@ -163,7 +180,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         if (savedState != null)
         {
             // Validate partial file
-            if (!string.IsNullOrEmpty(savedState.PartialFilePath) && File.Exists(savedState.PartialFilePath))
+            if (
+                !string.IsNullOrEmpty(savedState.PartialFilePath)
+                && File.Exists(savedState.PartialFilePath)
+            )
             {
                 var fileInfo = new FileInfo(savedState.PartialFilePath);
                 if (fileInfo.Length == savedState.BytesDownloaded)
@@ -172,7 +192,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                     downloadItem.BytesDownloaded = savedState.BytesDownloaded;
                     downloadItem.TotalBytes = savedState.TotalBytes;
                     downloadItem.PartialFilePath = savedState.PartialFilePath;
-                    TraceLog.Write($"[YTDLP] Restored state: {downloadItem.BytesDownloaded}/{downloadItem.TotalBytes} bytes");
+                    TraceLog.Write(
+                        $"[YTDLP] Restored state: {downloadItem.BytesDownloaded}/{downloadItem.TotalBytes} bytes"
+                    );
                 }
                 else
                 {
@@ -224,7 +246,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         downloadItem.ResetTracking();
 
         // Clean up partial file
-        if (!string.IsNullOrEmpty(downloadItem.PartialFilePath) && File.Exists(downloadItem.PartialFilePath))
+        if (
+            !string.IsNullOrEmpty(downloadItem.PartialFilePath)
+            && File.Exists(downloadItem.PartialFilePath)
+        )
         {
             File.Delete(downloadItem.PartialFilePath);
         }
@@ -261,7 +286,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         downloadItem.ResetTracking();
 
         // Clean up partial file
-        if (!string.IsNullOrEmpty(downloadItem.PartialFilePath) && File.Exists(downloadItem.PartialFilePath))
+        if (
+            !string.IsNullOrEmpty(downloadItem.PartialFilePath)
+            && File.Exists(downloadItem.PartialFilePath)
+        )
         {
             File.Delete(downloadItem.PartialFilePath);
         }
@@ -288,7 +316,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         _cancellationTokens.TryRemove(downloadItem.Id, out _);
 
         // Clean up partial file
-        if (!string.IsNullOrEmpty(downloadItem.PartialFilePath) && File.Exists(downloadItem.PartialFilePath))
+        if (
+            !string.IsNullOrEmpty(downloadItem.PartialFilePath)
+            && File.Exists(downloadItem.PartialFilePath)
+        )
         {
             File.Delete(downloadItem.PartialFilePath);
         }
@@ -307,7 +338,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         _downloadStatusChanged.OnNext(downloadItem);
     }
 
-    private async Task ProcessDownloadAsync(DownloadItem downloadItem, CancellationToken cancellationToken)
+    private async Task ProcessDownloadAsync(
+        DownloadItem downloadItem,
+        CancellationToken cancellationToken
+    )
     {
         TraceLog.Write($"[YTDLP] ProcessDownloadAsync started for {downloadItem.Id}");
 
@@ -330,7 +364,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
             if (cancellationToken.IsCancellationRequested)
             {
-                TraceLog.Write($"[YTDLP] Cancellation requested before start for {downloadItem.Id}");
+                TraceLog.Write(
+                    $"[YTDLP] Cancellation requested before start for {downloadItem.Id}"
+                );
                 return;
             }
 
@@ -338,13 +374,19 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             if (downloadItem.Video == null)
             {
                 TraceLog.Write($"[YTDLP] ERROR: Video is null for download {downloadItem.Id}");
-                throw new InvalidOperationException($"Cannot download: Video is null for download {downloadItem.Id}");
+                throw new InvalidOperationException(
+                    $"Cannot download: Video is null for download {downloadItem.Id}"
+                );
             }
 
             if (string.IsNullOrWhiteSpace(downloadItem.FilePath))
             {
-                TraceLog.Write($"[YTDLP] ERROR: FilePath is null or empty for download {downloadItem.Id}");
-                throw new InvalidOperationException($"Cannot download: FilePath is required for download {downloadItem.Id}");
+                TraceLog.Write(
+                    $"[YTDLP] ERROR: FilePath is null or empty for download {downloadItem.Id}"
+                );
+                throw new InvalidOperationException(
+                    $"Cannot download: FilePath is required for download {downloadItem.Id}"
+                );
             }
 
             // Validate and create directory if needed
@@ -352,7 +394,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             if (string.IsNullOrWhiteSpace(directory))
             {
                 TraceLog.Write($"[YTDLP] ERROR: Invalid directory path for {downloadItem.Id}");
-                throw new InvalidOperationException($"Cannot download: Invalid directory path for {downloadItem.FilePath}");
+                throw new InvalidOperationException(
+                    $"Cannot download: Invalid directory path for {downloadItem.FilePath}"
+                );
             }
 
             if (!Directory.Exists(directory))
@@ -371,7 +415,8 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             // External keeps the .srt next to the video instead of embedding it.
             // Audio-only downloads never carry subtitles.
             var shouldWriteSubs = profile.IncludeSubtitles && !isAudioOnly;
-            var shouldEmbedSubs = shouldWriteSubs && profile.SubtitleStyle == SubtitleStyle.Embedded;
+            var shouldEmbedSubs =
+                shouldWriteSubs && profile.SubtitleStyle == SubtitleStyle.Embedded;
 
             var options = new OptionSet
             {
@@ -392,7 +437,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 EmbedThumbnail = profile.IncludeTags && profile.Container != "webm",
 
                 // Audio extraction (for audio-only downloads)
-                ExtractAudio = isAudioOnly
+                ExtractAudio = isAudioOnly,
             };
 
             ApplyCompatibilityOptions(options);
@@ -431,14 +476,21 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 }
 
                 // Settings > Downloads > MP3 Quality (0 = best VBR)
-                options.AddCustomOption("--audio-quality", GetAudioQualityArgument(ReadSetting("AudioQuality", 0)));
+                options.AddCustomOption(
+                    "--audio-quality",
+                    GetAudioQualityArgument(ReadSetting("AudioQuality", 0))
+                );
             }
 
             TraceLog.Write($"[YTDLP] Downloading video: {downloadItem.Video!.Url}");
             TraceLog.Write($"[YTDLP] Format: {formatString}");
             TraceLog.Write($"[YTDLP] Quality: {profile.Quality}, Container: {profile.Container}");
-            TraceLog.Write($"[YTDLP] Subtitles: {profile.IncludeSubtitles}, Style: {profile.SubtitleStyle}, Tags: {profile.IncludeTags}");
-            TraceLog.Write($"[YTDLP] Subtitle Settings - EmbedSubs: {shouldEmbedSubs}, WriteSubs: {shouldWriteSubs}");
+            TraceLog.Write(
+                $"[YTDLP] Subtitles: {profile.IncludeSubtitles}, Style: {profile.SubtitleStyle}, Tags: {profile.IncludeTags}"
+            );
+            TraceLog.Write(
+                $"[YTDLP] Subtitle Settings - EmbedSubs: {shouldEmbedSubs}, WriteSubs: {shouldWriteSubs}"
+            );
             TraceLog.Write($"[YTDLP] Output path: {downloadItem.FilePath}");
 
             // Set up progress reporting
@@ -480,7 +532,8 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                                 }
                                 else
                                 {
-                                    downloadItem.DownloadSpeed = (downloadItem.DownloadSpeed * 0.7) + (instantSpeed * 0.3);
+                                    downloadItem.DownloadSpeed =
+                                        (downloadItem.DownloadSpeed * 0.7) + (instantSpeed * 0.3);
                                 }
 
                                 // Calculate ETA
@@ -488,7 +541,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                                 {
                                     var remainingBytes = totalBytes - newBytesDownloaded;
                                     var etaSeconds = remainingBytes / downloadItem.DownloadSpeed;
-                                    downloadItem.EstimatedTimeRemaining = TimeSpan.FromSeconds(etaSeconds);
+                                    downloadItem.EstimatedTimeRemaining = TimeSpan.FromSeconds(
+                                        etaSeconds
+                                    );
                                 }
                             }
 
@@ -503,7 +558,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
                 if (downloadItem.Progress % 10 < 1) // Log every 10%
                 {
-                    TraceLog.Write($"[YTDLP] Progress: {downloadItem.Progress:F1}% • {downloadItem.FormattedSpeed} • ETA: {downloadItem.FormattedEta}");
+                    TraceLog.Write(
+                        $"[YTDLP] Progress: {downloadItem.Progress:F1}% • {downloadItem.FormattedSpeed} • ETA: {downloadItem.FormattedEta}"
+                    );
                 }
             });
 
@@ -517,9 +574,12 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
             // Browser cookies couldn't be read (Chrome/Edge/Brave on Windows): that shouldn't
             // fail a download that may not need sign-in at all. Retry once without them.
-            if (!result.Success
-                && YtDlpErrorClassifier.Classify(string.Join(", ", result.ErrorOutput)) == YtDlpErrorKind.CookieReadFailed
-                && RemoveBrowserCookieOption(options))
+            if (
+                !result.Success
+                && YtDlpErrorClassifier.Classify(string.Join(", ", result.ErrorOutput))
+                    == YtDlpErrorKind.CookieReadFailed
+                && RemoveBrowserCookieOption(options)
+            )
             {
                 TraceLog.Write("[YTDLP] Browser cookies unreadable; retrying without them");
                 result = await _ytdl.RunVideoDownload(
@@ -533,7 +593,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             if (!result.Success)
             {
                 TraceLog.Write($"[YTDLP] Download failed: {string.Join(", ", result.ErrorOutput)}");
-                throw new Exception($"yt-dlp download failed: {string.Join(", ", result.ErrorOutput)}");
+                throw new Exception(
+                    $"yt-dlp download failed: {string.Join(", ", result.ErrorOutput)}"
+                );
             }
 
             // Download completed successfully
@@ -560,7 +622,8 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                     var possibleFiles = FindDownloadedFileCandidates(
                         searchDir,
                         baseFileName,
-                        downloadItem.StartedAt ?? downloadItem.CreatedAt);
+                        downloadItem.StartedAt ?? downloadItem.CreatedAt
+                    );
 
                     TraceLog.Write($"[YTDLP] Searching directory: {searchDir}");
                     TraceLog.Write($"[YTDLP] Base filename: {baseFileName}");
@@ -572,7 +635,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                         TraceLog.Write($"[YTDLP] Found actual file: {actualFilePath}");
 
                         // If it's not at the expected location, move it
-                        if (actualFilePath != downloadItem.FilePath && !string.IsNullOrEmpty(downloadItem.FilePath))
+                        if (
+                            actualFilePath != downloadItem.FilePath
+                            && !string.IsNullOrEmpty(downloadItem.FilePath)
+                        )
                         {
                             if (File.Exists(downloadItem.FilePath))
                             {
@@ -580,7 +646,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                             }
                             File.Move(actualFilePath, downloadItem.FilePath!);
                             actualFilePath = downloadItem.FilePath;
-                            TraceLog.Write($"[YTDLP] File moved to expected location: {actualFilePath}");
+                            TraceLog.Write(
+                                $"[YTDLP] File moved to expected location: {actualFilePath}"
+                            );
                         }
                     }
                     else
@@ -602,15 +670,23 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                     // "Completed" (QA saw Completed items with no file on disk).
                     TraceLog.Write($"[YTDLP] ERROR: Could not locate downloaded file!");
                     throw new InvalidOperationException(
-                        "yt-dlp finished but the downloaded file could not be found");
+                        "yt-dlp finished but the downloaded file could not be found"
+                    );
                 }
 
                 // Embedded style: the track is inside the video now, so remove the .srt that
                 // --convert-subs leaves next to it
-                if (shouldEmbedSubs && !aiSubtitlesActive && !string.IsNullOrEmpty(downloadItem.FilePath))
+                if (
+                    shouldEmbedSubs
+                    && !aiSubtitlesActive
+                    && !string.IsNullOrEmpty(downloadItem.FilePath)
+                )
                 {
-                    while (FindSubtitleFile(downloadItem.FilePath) is { } sidecar
-                        && File.GetLastWriteTimeUtc(sidecar) >= (downloadItem.StartedAt ?? downloadItem.CreatedAt).AddSeconds(-5))
+                    while (
+                        FindSubtitleFile(downloadItem.FilePath) is { } sidecar
+                        && File.GetLastWriteTimeUtc(sidecar)
+                            >= (downloadItem.StartedAt ?? downloadItem.CreatedAt).AddSeconds(-5)
+                    )
                     {
                         TryDelete(sidecar);
                         if (File.Exists(sidecar))
@@ -619,13 +695,21 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 }
 
                 // Post-processing: AI subtitle fallback when the site provided none
-                if (aiSubtitlesActive && !string.IsNullOrEmpty(downloadItem.FilePath) && File.Exists(downloadItem.FilePath))
+                if (
+                    aiSubtitlesActive
+                    && !string.IsNullOrEmpty(downloadItem.FilePath)
+                    && File.Exists(downloadItem.FilePath)
+                )
                 {
                     await ProcessAiSubtitlesAsync(downloadItem, profile, cancellationToken);
                 }
 
                 // Post-processing: Burn in subtitles if requested
-                if (profile.IncludeSubtitles && profile.SubtitleStyle == SubtitleStyle.BurnedIn && !string.IsNullOrEmpty(downloadItem.FilePath))
+                if (
+                    profile.IncludeSubtitles
+                    && profile.SubtitleStyle == SubtitleStyle.BurnedIn
+                    && !string.IsNullOrEmpty(downloadItem.FilePath)
+                )
                 {
                     await ProcessBurnInSubtitlesAsync(downloadItem, cancellationToken);
                 }
@@ -640,7 +724,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                     var fileInfo = new FileInfo(downloadItem.FilePath);
                     downloadItem.TotalBytes = fileInfo.Length;
                     downloadItem.BytesDownloaded = fileInfo.Length;
-                    TraceLog.Write($"[YTDLP] Set file size from completed file: {fileInfo.Length} bytes");
+                    TraceLog.Write(
+                        $"[YTDLP] Set file size from completed file: {fileInfo.Length} bytes"
+                    );
                 }
 
                 downloadItem.CanPause = false;
@@ -704,16 +790,22 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
             // Only remove OUR token: a quick Pause→Resume registers a new one before this
             // run finishes, and removing it made the next Pause unable to stop yt-dlp.
-            if (_cancellationTokens.TryGetValue(downloadItem.Id, out var current)
-                && current.Token == cancellationToken)
+            if (
+                _cancellationTokens.TryGetValue(downloadItem.Id, out var current)
+                && current.Token == cancellationToken
+            )
             {
                 _cancellationTokens.TryRemove(
-                    new KeyValuePair<string, CancellationTokenSource>(downloadItem.Id, current));
+                    new KeyValuePair<string, CancellationTokenSource>(downloadItem.Id, current)
+                );
             }
         }
     }
 
-    private async Task ProcessBurnInSubtitlesAsync(DownloadItem downloadItem, CancellationToken cancellationToken)
+    private async Task ProcessBurnInSubtitlesAsync(
+        DownloadItem downloadItem,
+        CancellationToken cancellationToken
+    )
     {
         try
         {
@@ -733,12 +825,12 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             string? subtitlePath = null;
             var searchPatterns = new[]
             {
-                $"{videoFileName}.part.en.srt",     // is_video.mp4.part.en.srt
+                $"{videoFileName}.part.en.srt", // is_video.mp4.part.en.srt
                 $"{videoFileNameWithoutExt}.part.en.srt", // is_video.part.en.srt
                 $"{videoFileNameWithoutExt}.en.srt", // is_video.en.srt
-                $"{videoFileName}.part.srt",         // is_video.mp4.part.srt
+                $"{videoFileName}.part.srt", // is_video.mp4.part.srt
                 $"{videoFileNameWithoutExt}.part.srt", // is_video.part.srt
-                $"{videoFileNameWithoutExt}.srt"     // is_video.srt
+                $"{videoFileNameWithoutExt}.srt" // is_video.srt
             };
 
             foreach (var pattern in searchPatterns)
@@ -770,7 +862,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             _downloadStatusChanged.OnNext(downloadItem);
 
             // Create temporary output path
-            var tempOutputPath = Path.Combine(videoDirectory, $"{videoFileNameWithoutExt}_burned.mp4");
+            var tempOutputPath = Path.Combine(
+                videoDirectory,
+                $"{videoFileNameWithoutExt}_burned.mp4"
+            );
 
             // Set up progress reporting
             var burnInProgress = new Progress<double>(p =>
@@ -798,7 +893,8 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             if (!success)
             {
                 TraceLog.Write($"[BURN-IN] Failed to burn in subtitles");
-                downloadItem.StatusNote = "Subtitles couldn't be burned in (the video was kept without them)";
+                downloadItem.StatusNote =
+                    "Subtitles couldn't be burned in (the video was kept without them)";
                 _downloadStatusChanged.OnNext(downloadItem);
 
                 // Clean up temp file if it exists
@@ -897,8 +993,14 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         var numberPart = new string(trimmed.TakeWhile(c => char.IsDigit(c) || c == '.').ToArray());
         var unitPart = trimmed.Substring(numberPart.Length).Trim();
 
-        if (!double.TryParse(numberPart, System.Globalization.NumberStyles.Float,
-                System.Globalization.CultureInfo.InvariantCulture, out double value))
+        if (
+            !double.TryParse(
+                numberPart,
+                System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture,
+                out double value
+            )
+        )
             return false;
 
         bytes = unitPart.ToUpperInvariant() switch
@@ -907,7 +1009,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             "KB" or "KIB" => (long)(value * 1024),
             "MB" or "MIB" => (long)(value * 1024 * 1024),
             "GB" or "GIB" => (long)(value * 1024 * 1024 * 1024),
-            _ => 0
+            _ => 0,
         };
 
         return bytes > 0;
@@ -920,7 +1022,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             Quality = "highest",
             Container = "mp4",
             IncludeSubtitles = true,
-            IncludeTags = true
+            IncludeTags = true,
         };
     }
 
@@ -934,7 +1036,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             {
                 "m4a" => "bestaudio[ext=m4a]/bestaudio/best",
                 "webm" => "bestaudio[ext=webm]/bestaudio/best",
-                _ => "bestaudio/best"
+                _ => "bestaudio/best",
             };
         }
 
@@ -945,7 +1047,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             "720p" => "[height<=720]",
             "480p" => "[height<=480]",
             "360p" => "[height<=360]",
-            _ => "" // highest quality, no filter
+            _ => "", // highest quality, no filter
         };
 
         // Preferred container first, then any streams at the requested quality, then
@@ -957,10 +1059,11 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         // which Windows can't play without extra codec packs and many editors can't open.
         return profile.Container switch
         {
-            "webm" => $"bestvideo{qualityFilter}[ext=webm]+bestaudio[ext=webm]/best{qualityFilter}[ext=webm]/{fallback}",
+            "webm" =>
+                $"bestvideo{qualityFilter}[ext=webm]+bestaudio[ext=webm]/best{qualityFilter}[ext=webm]/{fallback}",
             _ => $"bestvideo{qualityFilter}[ext=mp4][vcodec^=avc1]+bestaudio[ext=m4a]"
                 + $"/best{qualityFilter}[ext=mp4][vcodec^=avc1]"
-                + $"/bestvideo{qualityFilter}[ext=mp4]+bestaudio[ext=m4a]/best{qualityFilter}[ext=mp4]/{fallback}"
+                + $"/bestvideo{qualityFilter}[ext=mp4]+bestaudio[ext=m4a]/best{qualityFilter}[ext=mp4]/{fallback}",
         };
     }
 
@@ -971,7 +1074,17 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
     private static readonly HashSet<string> MediaExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
-        ".mp4", ".webm", ".mkv", ".mov", ".m4a", ".mp3", ".opus", ".ogg", ".aac", ".flac", ".wav",
+        ".mp4",
+        ".webm",
+        ".mkv",
+        ".mov",
+        ".m4a",
+        ".mp3",
+        ".opus",
+        ".ogg",
+        ".aac",
+        ".flac",
+        ".wav",
     };
 
     /// <summary>
@@ -980,7 +1093,11 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
     /// written after the download started qualify, so an older "Intro to Python.mp4" can
     /// never be picked up (and renamed) for a download named "Intro".
     /// </summary>
-    internal static List<string> FindDownloadedFileCandidates(string directory, string baseFileName, DateTime startedUtc)
+    internal static List<string> FindDownloadedFileCandidates(
+        string directory,
+        string baseFileName,
+        DateTime startedUtc
+    )
     {
         if (string.IsNullOrEmpty(baseFileName) || !Directory.Exists(directory))
             return [];
@@ -1013,11 +1130,18 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             var directory = Path.GetDirectoryName(downloadItem.FilePath) ?? string.Empty;
             var baseFileName = Path.GetFileNameWithoutExtension(downloadItem.FilePath);
             var candidates = FindDownloadedFileCandidates(
-                directory, baseFileName, downloadItem.StartedAt ?? downloadItem.CreatedAt);
+                directory,
+                baseFileName,
+                downloadItem.StartedAt ?? downloadItem.CreatedAt
+            );
 
             foreach (var file in candidates.Append(downloadItem.FilePath).Distinct())
             {
-                if (File.Exists(file) && File.GetLastWriteTimeUtc(file) >= (downloadItem.StartedAt ?? downloadItem.CreatedAt).AddSeconds(-5))
+                if (
+                    File.Exists(file)
+                    && File.GetLastWriteTimeUtc(file)
+                        >= (downloadItem.StartedAt ?? downloadItem.CreatedAt).AddSeconds(-5)
+                )
                     File.Delete(file);
             }
         }
@@ -1027,9 +1151,19 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         }
     }
 
-    private static readonly HashSet<string> SidecarExtensions = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly HashSet<string> SidecarExtensions = new(
+        StringComparer.OrdinalIgnoreCase
+    )
     {
-        ".jpg", ".jpeg", ".png", ".webp", ".srt", ".vtt", ".ass", ".part", ".ytdl",
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".webp",
+        ".srt",
+        ".vtt",
+        ".ass",
+        ".part",
+        ".ytdl",
     };
 
     /// <summary>
@@ -1051,9 +1185,12 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             var notBefore = (downloadItem.StartedAt ?? downloadItem.CreatedAt).AddSeconds(-5);
             foreach (var file in Directory.EnumerateFiles(directory))
             {
-                if (Path.GetFileName(file).StartsWith(baseFileName + ".", StringComparison.OrdinalIgnoreCase)
+                if (
+                    Path.GetFileName(file)
+                        .StartsWith(baseFileName + ".", StringComparison.OrdinalIgnoreCase)
                     && SidecarExtensions.Contains(Path.GetExtension(file))
-                    && File.GetLastWriteTimeUtc(file) >= notBefore)
+                    && File.GetLastWriteTimeUtc(file) >= notBefore
+                )
                 {
                     File.Delete(file);
                 }
@@ -1075,7 +1212,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             _ => "0",
         };
 
-    private static YoutubeDLSharp.Options.AudioConversionFormat? GetAudioFormat(FormatProfile profile)
+    private static YoutubeDLSharp.Options.AudioConversionFormat? GetAudioFormat(
+        FormatProfile profile
+    )
     {
         if (!IsAudioOnly(profile))
             return null;
@@ -1086,7 +1225,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             "m4a" => YoutubeDLSharp.Options.AudioConversionFormat.M4a,
             "wav" => YoutubeDLSharp.Options.AudioConversionFormat.Wav,
             "flac" => YoutubeDLSharp.Options.AudioConversionFormat.Flac,
-            _ => YoutubeDLSharp.Options.AudioConversionFormat.Best
+            _ => YoutubeDLSharp.Options.AudioConversionFormat.Best,
         };
     }
 
@@ -1097,7 +1236,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         // and every download fails with HTTP 403 Forbidden. We ship QuickJS next to the
         // executable; yt-dlp still auto-detects and prefers a system Deno/Node/Bun.
         var baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        var quickJsPath = Path.Combine(baseDir, OperatingSystem.IsWindows() ? "qjs.exe" : "qjs");
+        var quickJsPath = ToolPaths.QuickJs;
 
         if (File.Exists(quickJsPath))
         {
@@ -1150,14 +1289,18 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         else if (ex is IOException ioEx)
         {
             // Check for disk space issues
-            if (baseMessage.Contains("disk", StringComparison.OrdinalIgnoreCase) ||
-                baseMessage.Contains("space", StringComparison.OrdinalIgnoreCase))
+            if (
+                baseMessage.Contains("disk", StringComparison.OrdinalIgnoreCase)
+                || baseMessage.Contains("space", StringComparison.OrdinalIgnoreCase)
+            )
             {
                 return $"Insufficient disk space for '{Path.GetFileName(downloadItem.FilePath)}'. Free up space and restart download.";
             }
             // Check for file in use
-            else if (baseMessage.Contains("being used", StringComparison.OrdinalIgnoreCase) ||
-                     baseMessage.Contains("in use", StringComparison.OrdinalIgnoreCase))
+            else if (
+                baseMessage.Contains("being used", StringComparison.OrdinalIgnoreCase)
+                || baseMessage.Contains("in use", StringComparison.OrdinalIgnoreCase)
+            )
             {
                 return $"File is in use: '{Path.GetFileName(downloadItem.FilePath)}'. Close other programs and restart.";
             }
@@ -1166,22 +1309,29 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 return $"File error: {baseMessage}. Check file path and permissions.";
             }
         }
-        else if (ex is System.Net.Http.HttpRequestException || ex is System.Net.WebException ||
-                 baseMessage.Contains("network", StringComparison.OrdinalIgnoreCase) ||
-                 baseMessage.Contains("connection", StringComparison.OrdinalIgnoreCase) ||
-                 baseMessage.Contains("timeout", StringComparison.OrdinalIgnoreCase))
+        else if (
+            ex is System.Net.Http.HttpRequestException
+            || ex is System.Net.WebException
+            || baseMessage.Contains("network", StringComparison.OrdinalIgnoreCase)
+            || baseMessage.Contains("connection", StringComparison.OrdinalIgnoreCase)
+            || baseMessage.Contains("timeout", StringComparison.OrdinalIgnoreCase)
+        )
         {
             return $"Network error downloading '{downloadItem.Video?.Title ?? "video"}'. Check internet connection and restart.";
         }
-        else if (baseMessage.Contains("unavailable", StringComparison.OrdinalIgnoreCase) ||
-                 baseMessage.Contains("not available", StringComparison.OrdinalIgnoreCase) ||
-                 baseMessage.Contains("removed", StringComparison.OrdinalIgnoreCase) ||
-                 baseMessage.Contains("private", StringComparison.OrdinalIgnoreCase))
+        else if (
+            baseMessage.Contains("unavailable", StringComparison.OrdinalIgnoreCase)
+            || baseMessage.Contains("not available", StringComparison.OrdinalIgnoreCase)
+            || baseMessage.Contains("removed", StringComparison.OrdinalIgnoreCase)
+            || baseMessage.Contains("private", StringComparison.OrdinalIgnoreCase)
+        )
         {
             return $"Video unavailable: {baseMessage}";
         }
-        else if (baseMessage.Contains("format", StringComparison.OrdinalIgnoreCase) ||
-                 baseMessage.Contains("quality", StringComparison.OrdinalIgnoreCase))
+        else if (
+            baseMessage.Contains("format", StringComparison.OrdinalIgnoreCase)
+            || baseMessage.Contains("quality", StringComparison.OrdinalIgnoreCase)
+        )
         {
             return $"Format not available for '{downloadItem.Video?.Title ?? "video"}'. Try different quality/format.";
         }
@@ -1209,7 +1359,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
     /// Used when YoutubeExplode is blocked (YouTube bot check) and for non-YouTube sites,
     /// which previously showed "YouTube video" / "Video from TikTok" placeholders.
     /// </summary>
-    public async Task<IVideo?> TryFetchVideoInfoAsync(string url, CancellationToken cancellationToken = default)
+    public async Task<IVideo?> TryFetchVideoInfoAsync(
+        string url,
+        CancellationToken cancellationToken = default
+    )
     {
         try
         {
@@ -1220,25 +1373,55 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             ApplyCompatibilityOptions(options);
             ApplyCookieOptions(options);
 
-            var result = await _ytdl.RunVideoDataFetch(url, timeout.Token, flat: false, overrideOptions: options);
-            if (!result.Success
-                && YtDlpErrorClassifier.Classify(string.Join(", ", result.ErrorOutput ?? [])) == YtDlpErrorKind.CookieReadFailed
-                && RemoveBrowserCookieOption(options))
+            var result = await _ytdl.RunVideoDataFetch(
+                url,
+                timeout.Token,
+                flat: false,
+                overrideOptions: options
+            );
+            if (
+                !result.Success
+                && YtDlpErrorClassifier.Classify(string.Join(", ", result.ErrorOutput ?? []))
+                    == YtDlpErrorKind.CookieReadFailed
+                && RemoveBrowserCookieOption(options)
+            )
             {
-                result = await _ytdl.RunVideoDataFetch(url, timeout.Token, flat: false, overrideOptions: options);
+                result = await _ytdl.RunVideoDataFetch(
+                    url,
+                    timeout.Token,
+                    flat: false,
+                    overrideOptions: options
+                );
             }
-            if (!result.Success || result.Data == null || string.IsNullOrWhiteSpace(result.Data.Title))
+            if (
+                !result.Success
+                || result.Data == null
+                || string.IsNullOrWhiteSpace(result.Data.Title)
+            )
             {
-                TraceLog.Write($"[YTDLP] Metadata fetch failed: {string.Join(", ", result.ErrorOutput ?? [])}");
+                TraceLog.Write(
+                    $"[YTDLP] Metadata fetch failed: {string.Join(", ", result.ErrorOutput ?? [])}"
+                );
                 return null;
             }
 
             var data = result.Data;
             var author = FirstNonEmpty(data.Uploader, data.Channel, data.Extractor);
-            TimeSpan? duration = data.Duration is > 0 ? TimeSpan.FromSeconds(data.Duration.Value) : null;
-            return new Models.GenericVideo(url, data.Title, data.ID, author, duration, data.Thumbnail);
+            TimeSpan? duration = data.Duration is > 0
+                ? TimeSpan.FromSeconds(data.Duration.Value)
+                : null;
+            return new Models.GenericVideo(
+                url,
+                data.Title,
+                data.ID,
+                author,
+                duration,
+                data.Thumbnail
+            );
         }
-        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+        catch (Exception ex)
+            when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested
+            )
         {
             TraceLog.Write($"[YTDLP] Metadata fetch error: {ex.Message}");
             return null;
@@ -1355,7 +1538,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         // Match by prefix in code rather than a glob: titles can contain glob characters
         return Directory
             .EnumerateFiles(directory, "*.srt")
-            .Where(f => Path.GetFileName(f).StartsWith(nameWithoutExt + ".", StringComparison.OrdinalIgnoreCase))
+            .Where(f =>
+                Path.GetFileName(f)
+                    .StartsWith(nameWithoutExt + ".", StringComparison.OrdinalIgnoreCase)
+            )
             .OrderByDescending(f => new FileInfo(f).Length)
             .FirstOrDefault();
     }
@@ -1366,7 +1552,8 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
     private async Task ProcessAiSubtitlesAsync(
         DownloadItem downloadItem,
         FormatProfile profile,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken
+    )
     {
         var videoPath = downloadItem.FilePath!;
         try
@@ -1378,9 +1565,12 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 var language = ReadSetting("AISubtitleLanguage", "auto");
                 subtitlePath = Path.Combine(
                     Path.GetDirectoryName(videoPath) ?? string.Empty,
-                    $"{Path.GetFileNameWithoutExtension(videoPath)}.srt");
+                    $"{Path.GetFileNameWithoutExtension(videoPath)}.srt"
+                );
 
-                TraceLog.Write($"[AI-SUBS] No subtitles from source, generating with Whisper ({language})");
+                TraceLog.Write(
+                    $"[AI-SUBS] No subtitles from source, generating with Whisper ({language})"
+                );
                 downloadItem.StatusNote = "Generating AI subtitles...";
                 _downloadStatusChanged.OnNext(downloadItem);
 
@@ -1388,19 +1578,27 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 // then Whisper's real percentage mapped to 0.3-0.95
                 var progress = new Progress<double>(p =>
                 {
-                    downloadItem.StatusNote = p < 0.2
-                        ? $"Downloading AI subtitle model (one time, ~141 MB)... {p / 0.2 * 100:F0}%"
-                        : $"Generating AI subtitles... {Math.Clamp((p - 0.3) / 0.65, 0, 1) * 100:F0}%";
+                    downloadItem.StatusNote =
+                        p < 0.2
+                            ? $"Downloading AI subtitle model (one time, ~141 MB)... {p / 0.2 * 100:F0}%"
+                            : $"Generating AI subtitles... {Math.Clamp((p - 0.3) / 0.65, 0, 1) * 100:F0}%";
                     _downloadStatusChanged.OnNext(downloadItem);
                 });
 
                 var generated = await _subtitleGenerationService!.GenerateSubtitlesAsync(
-                    videoPath, subtitlePath, language, progress, cancellationToken);
+                    videoPath,
+                    subtitlePath,
+                    language,
+                    progress,
+                    cancellationToken
+                );
 
                 if (!generated || !File.Exists(subtitlePath))
                 {
                     var reason = _subtitleGenerationService.LastFailureReason ?? "unknown error";
-                    TraceLog.Write($"[AI-SUBS] Generation failed ({reason}), keeping video without subtitles");
+                    TraceLog.Write(
+                        $"[AI-SUBS] Generation failed ({reason}), keeping video without subtitles"
+                    );
                     // Kept on the card after completion; the dashboard also shows a warning
                     downloadItem.StatusNote = $"{AiSubtitleFailurePrefix}{reason}";
                     return;
@@ -1413,7 +1611,13 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 downloadItem.StatusNote = "Embedding subtitles...";
                 _downloadStatusChanged.OnNext(downloadItem);
 
-                if (await _subtitleBurnInService.EmbedSubtitlesAsync(videoPath, subtitlePath, cancellationToken))
+                if (
+                    await _subtitleBurnInService.EmbedSubtitlesAsync(
+                        videoPath,
+                        subtitlePath,
+                        cancellationToken
+                    )
+                )
                 {
                     TryDelete(subtitlePath);
                 }

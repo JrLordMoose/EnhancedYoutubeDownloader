@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using EnhancedYoutubeDownloader.Shared.Interfaces;
 
 namespace EnhancedYoutubeDownloader.Core.Services;
+
 using EnhancedYoutubeDownloader.Core.Utils;
 
 /// <summary>
@@ -16,11 +17,8 @@ public class SubtitleBurnInService : ISubtitleBurnInService
 
     public SubtitleBurnInService()
     {
-        var baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        var isWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-
-        _ffmpegPath = Path.Combine(baseDir, isWindows ? "ffmpeg.exe" : "ffmpeg");
-        _ffprobePath = Path.Combine(baseDir, isWindows ? "ffprobe.exe" : "ffprobe");
+        _ffmpegPath = ToolPaths.Ffmpeg;
+        _ffprobePath = ToolPaths.Ffprobe;
     }
 
     public async Task<bool> BurnSubtitlesAsync(
@@ -28,7 +26,8 @@ public class SubtitleBurnInService : ISubtitleBurnInService
         string subtitlePath,
         string outputPath,
         IProgress<double>? progress = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default
+    )
     {
         try
         {
@@ -48,20 +47,29 @@ public class SubtitleBurnInService : ISubtitleBurnInService
 
             // Build FFmpeg subtitle filter with professional styling
             // Fixed settings: Font size 24, black semi-transparent background
-            var subtitleFilter = $"subtitles='{escapedSubtitlePath}':force_style='" +
-                $"FontName=Arial," +
-                $"FontSize=24," +
-                $"PrimaryColour=&H00FFFFFF," + // White text
-                $"OutlineColour=&H00000000," + // Black outline
-                $"BackColour=&H40000000," + // Black background with 75% opacity
-                $"BorderStyle=4," + // Box background
-                $"Outline=1," + // Text outline thickness
-                $"Shadow=0," + // No shadow
-                $"MarginV=20," + // Bottom margin
+            var subtitleFilter =
+                $"subtitles='{escapedSubtitlePath}':force_style='"
+                + $"FontName=Arial,"
+                + $"FontSize=24,"
+                + $"PrimaryColour=&H00FFFFFF,"
+                + // White text
+                $"OutlineColour=&H00000000,"
+                + // Black outline
+                $"BackColour=&H40000000,"
+                + // Black background with 75% opacity
+                $"BorderStyle=4,"
+                + // Box background
+                $"Outline=1,"
+                + // Text outline thickness
+                $"Shadow=0,"
+                + // No shadow
+                $"MarginV=20,"
+                + // Bottom margin
                 $"Alignment=2'"; // Bottom center
 
             // Build FFmpeg command
-            var arguments = $"-i \"{videoPath}\" -vf \"{subtitleFilter}\" -c:a copy -y \"{outputPath}\"";
+            var arguments =
+                $"-i \"{videoPath}\" -vf \"{subtitleFilter}\" -c:a copy -y \"{outputPath}\"";
 
             TraceLog.Write($"[BURN-SUBS] Starting FFmpeg process...");
             TraceLog.Write($"[BURN-SUBS] Command: {_ffmpegPath} {arguments}");
@@ -73,7 +81,7 @@ public class SubtitleBurnInService : ISubtitleBurnInService
                 UseShellExecute = false,
                 RedirectStandardError = true,
                 RedirectStandardOutput = true,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             };
 
             Process? process = null;
@@ -162,17 +170,23 @@ public class SubtitleBurnInService : ISubtitleBurnInService
     /// <summary>
     /// Gets the duration of a video file in seconds
     /// </summary>
-    private async Task<double> GetVideoDurationAsync(string videoPath, CancellationToken cancellationToken)
+    private async Task<double> GetVideoDurationAsync(
+        string videoPath,
+        CancellationToken cancellationToken
+    )
     {
         try
         {
             if (!File.Exists(_ffprobePath))
             {
-                TraceLog.Write($"[BURN-SUBS] ffprobe not found at {_ffprobePath}, progress reporting disabled");
+                TraceLog.Write(
+                    $"[BURN-SUBS] ffprobe not found at {_ffprobePath}, progress reporting disabled"
+                );
                 return 0;
             }
 
-            var arguments = $"-v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 \"{videoPath}\"";
+            var arguments =
+                $"-v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 \"{videoPath}\"";
 
             var processInfo = new ProcessStartInfo
             {
@@ -180,7 +194,7 @@ public class SubtitleBurnInService : ISubtitleBurnInService
                 Arguments = arguments,
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             };
 
             using var process = new Process { StartInfo = processInfo };
@@ -279,7 +293,8 @@ public class SubtitleBurnInService : ISubtitleBurnInService
     public async Task<bool> EmbedSubtitlesAsync(
         string videoPath,
         string subtitlePath,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default
+    )
     {
         if (!File.Exists(videoPath) || !File.Exists(subtitlePath) || !File.Exists(_ffmpegPath))
         {
@@ -288,19 +303,33 @@ public class SubtitleBurnInService : ISubtitleBurnInService
         }
 
         var extension = Path.GetExtension(videoPath);
-        var codec = extension.Equals(".webm", StringComparison.OrdinalIgnoreCase)
-            ? "webvtt"
-            : extension.Equals(".mkv", StringComparison.OrdinalIgnoreCase) ? "srt" : "mov_text";
+        var codec =
+            extension.Equals(".webm", StringComparison.OrdinalIgnoreCase) ? "webvtt"
+            : extension.Equals(".mkv", StringComparison.OrdinalIgnoreCase) ? "srt"
+            : "mov_text";
         var tempOutput = Path.Combine(
             Path.GetDirectoryName(videoPath) ?? string.Empty,
-            $"{Path.GetFileNameWithoutExtension(videoPath)}.subs-tmp{extension}");
+            $"{Path.GetFileNameWithoutExtension(videoPath)}.subs-tmp{extension}"
+        );
 
         var args = new[]
         {
-            "-y", "-hide_banner", "-loglevel", "error",
-            "-i", videoPath, "-i", subtitlePath,
-            "-map", "0", "-map", "1:0",
-            "-c", "copy", "-c:s", codec,
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            videoPath,
+            "-i",
+            subtitlePath,
+            "-map",
+            "0",
+            "-map",
+            "1:0",
+            "-c",
+            "copy",
+            "-c:s",
+            codec,
             tempOutput,
         };
 
@@ -319,19 +348,33 @@ public class SubtitleBurnInService : ISubtitleBurnInService
     public Task<bool> ExtractWavAudioAsync(
         string videoPath,
         string wavOutputPath,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default
+    )
     {
         var args = new[]
         {
-            "-y", "-hide_banner", "-loglevel", "error",
-            "-i", videoPath,
-            "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            videoPath,
+            "-vn",
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-c:a",
+            "pcm_s16le",
             wavOutputPath,
         };
         return RunFfmpegAsync(args, cancellationToken);
     }
 
-    private async Task<bool> RunFfmpegAsync(IEnumerable<string> args, CancellationToken cancellationToken)
+    private async Task<bool> RunFfmpegAsync(
+        IEnumerable<string> args,
+        CancellationToken cancellationToken
+    )
     {
         var startInfo = new ProcessStartInfo
         {

@@ -70,7 +70,7 @@ function Download-JsRuntime {
     }
 
     if (-not $isWin) {
-        chmod +x $outputFile
+        if ($IsLinux -or $IsMacOS) { chmod +x $outputFile }  # host check: no chmod on Windows
     }
 
     Write-Host "QuickJS copied to: $outputFile"

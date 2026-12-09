@@ -1,6 +1,6 @@
 # Context Learning Index
 
-**Last Updated**: 2026-12-01 · **Total**: 10 · **Critical**: 5
+**Last Updated**: 2026-12-08 · **Total**: 11 · **Critical**: 6
 
 ---
 
@@ -8,7 +8,8 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
-| 2026-12-01 | [Native Windows Notifications Change the Build Target](December%202026/2026-12-01_Context_Session_40b.md) | build | Desktop TFM is `net9.0-windows10.0.17763.0`; publish path lives in build-installer.ps1 + setup.iss. Use DesktopNotificationsNet8 (Avalonia 11). Dev builds use a "(Dev)" shortcut and share the real settings file. |
+| 2026-12-08 | [Cross-Platform Builds (Linux/macOS) and WSL Testing](December%202026/2026-12-08_Context_Session_43.md) | build | Tool names via `$(ToolExt)`/`ToolPaths` (yt-dlp.exe is in git); never migrate a non-JSON legacy settings file; bundle libICE/libSM; no Unix .zip on releases; installer test builds = 99.0.0 only. |
+| 2026-12-01 | [Native Windows Notifications Change the Build Target](December%202026/2026-12-01_Context_Session_40b.md) | build | Desktop TFM is `net9.0-windows10.0.17763.0` on Windows (`net9.0` on Linux/macOS since Session 43); publish path lives in build-installer.ps1 + setup.iss. Use DesktopNotificationsNet8 (Avalonia 11). Dev builds use a "(Dev)" shortcut and share the real settings file. |
 | 2026-11-25 | [Latent Runtime Crashes + Test-Update Safety](November%202026/2026-11-25_Context_Session_39c.md) | ui/process | Fixing UI that never rendered exposed a MultiBinding+IValueConverter crash. Render every variant before release. Pseudo updates: local only, version 99.0.0, clean Onova cache, never a GitHub release. |
 | 2026-11-25 | [Auto-Update Must Prompt, Show Progress and Exit in 15s](November%202026/2026-11-25_Context_Session_39b.md) | build/ui | Onova LaunchUpdater waits ~15s for the app to exit, then installs nothing. Use UpdateCoordinator; test vN→vN+1 locally with EYD_UPDATE_SOURCE before every release. |
 | 2026-11-25 | [Sign-in Walls, Settings Load Order, One Dialog at a Time](November%202026/2026-11-25_Context_Session_39.md) | auth/config/ui | YouTube bot check needs cookies.txt (Chromium cookies unreadable on Windows). Load settings before services read them. Never nest DialogManager dialogs. Marshal DownloadStatusChanged to the UI thread. |
@@ -21,6 +22,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-08 | [Cross-Platform Builds (Linux/macOS) and WSL Testing](December%202026/2026-12-08_Context_Session_43.md) | build | Tool names via `$(ToolExt)`/`ToolPaths` (yt-dlp.exe is in git); never migrate a non-JSON legacy settings file; bundle libICE/libSM; no Unix .zip on releases; installer test builds = 99.0.0 only. |
 | 2026-12-01 | [Gmail Connector Rewrites Email HTML; Redact Public Screenshots](December%202026/2026-12-01_Context_Session_42.md) | api/process | Use background-color + bgcolor (never `background:`); images only as inline cid attachments from the repo; verify the draft + send a [Preview]. Redact usernames/faces/bookmarks in screenshots. |
 | 2026-12-01 | [Installer and Update Testing Gotchas](December%202026/2026-12-01_Context_Session_41.md) | build | Position Inno controls in CurPageChanged; chain Inno radio OnClick handlers; uninstall.exe relaunches from %TEMP%; test env vars leak into child processes (Explorer). |
 | 2026-12-01 | [How Windows Connects a Desktop App to Notifications](December%202026/2026-12-01_Context_Session_40c.md) | ui | No Windows permission prompt; an app shows in Windows notification settings only after its first toast. Diagnose via registry + a PowerShell test toast. Always send the toast; set DisplayName/icon ourselves. |
@@ -35,6 +37,7 @@
 
 ### Build
 
+- [2026-12-08 — Cross-Platform Builds (Linux/macOS) and WSL Testing](December%202026/2026-12-08_Context_Session_43.md)
 - [2026-12-01 — Native Windows Notifications Change the Build Target](December%202026/2026-12-01_Context_Session_40b.md)
   - Publish path: `bin\Release\net9.0-windows10.0.17763.0\win-x64\publish` (update build-installer.ps1 + setup.iss together)
 - [2026-08-22 — yt-dlp Requires a Bundled JavaScript Runtime](August%202026/2026-08-22_Context_Session_37.md)

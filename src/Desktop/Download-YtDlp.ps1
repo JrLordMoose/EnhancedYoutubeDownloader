@@ -63,8 +63,9 @@ function Download-YtDlp {
         }
     }
     elseif ($platformInfo -like "linux-*") {
-        # Linux: Download yt-dlp (no .exe extension)
-        $downloadUrl = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp"
+        # Linux: standalone binary (the plain "yt-dlp" asset needs Python installed)
+        $asset = if ($platformInfo -like "*arm64") { "yt-dlp_linux_aarch64" } else { "yt-dlp_linux" }
+        $downloadUrl = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/$asset"
         $outputFile = Join-Path $OutputPath "yt-dlp"
 
         Write-Host "Downloading yt-dlp for platform: $platformInfo"
@@ -76,7 +77,7 @@ function Download-YtDlp {
 
             # Make executable on Unix systems
             if (Test-Path $outputFile) {
-                chmod +x $outputFile
+                if ($IsLinux -or $IsMacOS) { chmod +x $outputFile }  # host check: no chmod on Windows
             }
 
             Write-Host "yt-dlp downloaded and configured successfully"
@@ -100,7 +101,7 @@ function Download-YtDlp {
 
             # Make executable on Unix systems
             if (Test-Path $outputFile) {
-                chmod +x $outputFile
+                if ($IsLinux -or $IsMacOS) { chmod +x $outputFile }  # host check: no chmod on Windows
             }
 
             Write-Host "yt-dlp downloaded and configured successfully"

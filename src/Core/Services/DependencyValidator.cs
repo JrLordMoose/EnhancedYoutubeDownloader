@@ -5,6 +5,7 @@ using System.IO;
 using System.Threading.Tasks;
 
 namespace EnhancedYoutubeDownloader.Core.Services;
+
 using EnhancedYoutubeDownloader.Core.Utils;
 
 public interface IDependencyValidator
@@ -34,16 +35,18 @@ public class DependencyValidator : IDependencyValidator
         var baseDir = AppDomain.CurrentDomain.BaseDirectory;
 
         // Check for yt-dlp.exe
-        var ytdlpPath = Path.Combine(baseDir, "yt-dlp.exe");
+        var ytdlpPath = ToolPaths.YtDlp;
         if (!File.Exists(ytdlpPath))
         {
-            result.MissingDependencies.Add(new MissingDependency
-            {
-                Name = "yt-dlp",
-                ExpectedPath = ytdlpPath,
-                DownloadUrl = "https://github.com/yt-dlp/yt-dlp/releases",
-                IsRequired = true
-            });
+            result.MissingDependencies.Add(
+                new MissingDependency
+                {
+                    Name = "yt-dlp",
+                    ExpectedPath = ytdlpPath,
+                    DownloadUrl = "https://github.com/yt-dlp/yt-dlp/releases",
+                    IsRequired = true,
+                }
+            );
             TraceLog.Write($"[DEPENDENCY] MISSING: yt-dlp.exe at {ytdlpPath}");
         }
         else
@@ -65,16 +68,18 @@ public class DependencyValidator : IDependencyValidator
         }
 
         // Check for ffmpeg.exe
-        var ffmpegPath = Path.Combine(baseDir, "ffmpeg.exe");
+        var ffmpegPath = ToolPaths.Ffmpeg;
         if (!File.Exists(ffmpegPath))
         {
-            result.MissingDependencies.Add(new MissingDependency
-            {
-                Name = "FFmpeg",
-                ExpectedPath = ffmpegPath,
-                DownloadUrl = "https://www.gyan.dev/ffmpeg/builds/",
-                IsRequired = true
-            });
+            result.MissingDependencies.Add(
+                new MissingDependency
+                {
+                    Name = "FFmpeg",
+                    ExpectedPath = ffmpegPath,
+                    DownloadUrl = "https://www.gyan.dev/ffmpeg/builds/",
+                    IsRequired = true,
+                }
+            );
             TraceLog.Write($"[DEPENDENCY] MISSING: ffmpeg.exe at {ffmpegPath}");
         }
         else
@@ -101,7 +106,9 @@ public class DependencyValidator : IDependencyValidator
         }
         else
         {
-            TraceLog.Write($"[DEPENDENCY] ✗ Validation failed: {result.MissingDependencies.Count} missing dependencies");
+            TraceLog.Write(
+                $"[DEPENDENCY] ✗ Validation failed: {result.MissingDependencies.Count} missing dependencies"
+            );
         }
 
         return result;
@@ -119,8 +126,8 @@ public class DependencyValidator : IDependencyValidator
                     Arguments = "--version",
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
-                    CreateNoWindow = true
-                }
+                    CreateNoWindow = true,
+                },
             };
 
             process.Start();
@@ -147,8 +154,8 @@ public class DependencyValidator : IDependencyValidator
                     Arguments = "-version",
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
-                    CreateNoWindow = true
-                }
+                    CreateNoWindow = true,
+                },
             };
 
             process.Start();

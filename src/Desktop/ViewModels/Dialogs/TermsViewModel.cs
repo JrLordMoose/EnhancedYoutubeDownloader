@@ -146,8 +146,9 @@ public partial class TermsViewModel : DialogViewModelBase<TermsChoice>
         {
             IsUpdate = true,
             Title = $"Update available: v{newVersion.ToString(3)}",
-            Intro =
-                $"You have v{Program.VersionString}. This update is required to keep using Enhanced YouTube Downloader. Update Now shows the download progress; the app then closes, installs the update and reopens by itself (about 10–20 seconds). Your settings, shortcuts and videos are kept.",
+            Intro = OperatingSystem.IsWindows()
+                ? $"You have v{Program.VersionString}. This update is required to keep using Enhanced YouTube Downloader. Update Now shows the download progress; the app then closes, installs the update and reopens by itself (about 10–20 seconds). Your settings, shortcuts and videos are kept."
+                : $"You have v{Program.VersionString}. This update is required to keep using Enhanced YouTube Downloader. Update Now opens the download for your system; install it the same way you installed this version. Your settings and videos are kept.",
             WhatsNew = release.WhatsNew,
             ReleaseUrl = release.ReleaseUrl,
             RequiresAcceptance = changed,

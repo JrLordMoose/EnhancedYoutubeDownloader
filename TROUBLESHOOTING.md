@@ -14,9 +14,10 @@ Fixes for the most common install and download problems. The same guide, with mo
    - [Edge says the file "isn't commonly downloaded"](#edge-says-the-file-isnt-commonly-downloaded)
    - ["Windows protected your PC" (SmartScreen)](#windows-protected-your-pc-smartscreen)
    - [Antivirus blocks or deletes the installer](#antivirus-blocks-or-deletes-the-installer)
-2. [Downloads](#downloads)
-3. [Updates](#updates)
-4. [Still stuck?](#still-stuck)
+2. [macOS and Linux (beta)](#macos-and-linux-beta)
+3. [Downloads](#downloads)
+4. [Updates](#updates)
+5. [Still stuck?](#still-stuck)
 
 ---
 
@@ -81,6 +82,22 @@ Some antivirus programs are cautious with new, unsigned files.
    [latest release](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest).
 2. Add an exception for `%LocalAppData%\Programs\Enhanced YouTube Downloader`.
 3. Optional: scan the installer on [VirusTotal](https://www.virustotal.com/) first, for peace of mind.
+
+---
+
+## macOS and Linux (beta)
+
+Native downloads for macOS and Linux start with v0.5.0 ([install steps](README.md#macos-beta)).
+
+| Problem | Fix |
+|---|---|
+| macOS: *"Apple could not verify Enhanced YouTube Downloader is free of malware"* | The app isn't notarized yet. Click **Done**, open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to the app's name, then enter your password. You only do this once. |
+| macOS: *"is damaged and can't be opened"* | Downloaded with a browser that marks files as quarantined. In Terminal: `xattr -dr com.apple.quarantine "/Applications/Enhanced YouTube Downloader.app"`, then open it again. |
+| macOS: which .dmg do I need? | Apple menu › **About This Mac**. "Chip: Apple M…" → `macos-arm64`. "Processor: Intel" → `macos-x64`. |
+| Linux: double-clicking the AppImage does nothing | Make it executable first: right-click › **Properties › Permissions › Allow executing**, or `chmod +x EnhancedYoutubeDownloader-*.AppImage`. |
+| Linux: *"AppImages require FUSE to run"* / `libfuse.so.2` missing | Ubuntu 22.04: `sudo apt install libfuse2`. Ubuntu 24.04: `sudo apt install libfuse2t64`. Or run it with `--appimage-extract-and-run`, or use the `.tar.gz` instead. |
+| Linux: no "download finished" notification | Notifications use `notify-send`. Install it with `sudo apt install libnotify-bin` (Fedora: `libnotify`). |
+| Update doesn't install by itself | On macOS and Linux the app tells you about the update and opens the download; replace the old app (drag the new one into Applications, or swap the AppImage file). Settings are kept. |
 
 ---
 

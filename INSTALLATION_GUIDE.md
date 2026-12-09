@@ -1,5 +1,7 @@
 # Installation Guide - Enhanced YouTube Downloader
 
+> This guide covers **Windows**. macOS (.dmg) and Linux (.AppImage) beta downloads start with v0.5.0: see [README › macOS (beta)](README.md#macos-beta), [Linux (beta)](README.md#linux-beta) and [Troubleshooting › macOS and Linux](TROUBLESHOOTING.md#macos-and-linux-beta).
+
 ## Table of Contents
 1. [Windows SmartScreen Warning](#windows-smartscreen-warning)
    - [Smart App Control blocked the installer](#smart-app-control-blocked-the-installer)

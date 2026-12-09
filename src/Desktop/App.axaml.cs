@@ -7,7 +7,6 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Platform;
-using AvaloniaWebView;
 using EnhancedYoutubeDownloader.Core.Services;
 using EnhancedYoutubeDownloader.Framework;
 using EnhancedYoutubeDownloader.Services;
@@ -173,13 +172,6 @@ public class App : Application, IDisposable
         base.Initialize();
 
         AvaloniaXamlLoader.Load(this);
-    }
-
-    public override void RegisterServices()
-    {
-        base.RegisterServices();
-
-        AvaloniaWebViewBuilder.Initialize(config => config.IsInPrivateModeEnabled = true);
     }
 
     private void InitializeTheme()

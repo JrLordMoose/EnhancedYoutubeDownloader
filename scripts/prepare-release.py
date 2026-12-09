@@ -132,6 +132,15 @@ def notes(args):
         "Already installed? The app offers this update automatically (Settings > General > Check for updates now).", "",
         "You may see a Windows SmartScreen warning: click \"More info\", then \"Run anyway\".", "",
         f"Auto-update package: `EnhancedYoutubeDownloader-{v}.zip` ({mb(zip_)})", "",
+        "### macOS and Linux (beta)", "",
+        "Added by the **Build Linux & macOS** workflow after this release is published:", "",
+        f"- macOS Apple Silicon: [EnhancedYoutubeDownloader-{v}-macos-arm64.dmg]({base}/EnhancedYoutubeDownloader-{v}-macos-arm64.dmg)",
+        f"- macOS Intel: [EnhancedYoutubeDownloader-{v}-macos-x64.dmg]({base}/EnhancedYoutubeDownloader-{v}-macos-x64.dmg)",
+        f"- Linux x64: [EnhancedYoutubeDownloader-{v}-linux-x64.AppImage]({base}/EnhancedYoutubeDownloader-{v}-linux-x64.AppImage)"
+        f" (or [.tar.gz]({base}/EnhancedYoutubeDownloader-{v}-linux-x64.tar.gz))", "",
+        "macOS: on first launch, open System Settings > Privacy & Security > Open Anyway. "
+        "Linux: make the AppImage executable (`chmod +x`), then open it. "
+        f"[Full steps](https://github.com/{REPO}#macos-beta)", "",
         "## Links", "",
         f"- [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)",
         f"- [Report issues](https://github.com/{REPO}/issues)", "",

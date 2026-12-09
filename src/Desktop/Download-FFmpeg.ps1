@@ -95,34 +95,77 @@ function Download-FFmpeg {
             throw
         }
     }
-    else {
-        # For non-Windows platforms, try the FFmpegBin repo
-        $downloadUrl = "https://github.com/FFmpegBin/FFmpegBin/releases/download/7.1.1/ffmpeg-$platformInfo.zip"
-        $outputFile = Join-Path $OutputPath "ffmpeg.zip"
+    elseif ($platformInfo -like "linux-*") {
+        # Linux: static builds from yt-dlp's own FFmpeg-Builds (only ffmpeg is used)
+        $asset = if ($platformInfo -like "*arm64") { "linuxarm64" } else { "linux64" }
+        $downloadUrl = "https://github.com/yt-dlp/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-$asset-gpl.tar.xz"
+        $outputFile = Join-Path $OutputPath "ffmpeg.tar.xz"
+        $extractPath = Join-Path $OutputPath "ffmpeg-temp"
 
         Write-Host "Downloading FFmpeg for platform: $platformInfo"
         Write-Host "URL: $downloadUrl"
 
         try {
             Invoke-WebRequest -Uri $downloadUrl -OutFile $outputFile -UseBasicParsing
-            Write-Host "Download completed successfully"
+            New-Item -ItemType Directory -Force -Path $extractPath | Out-Null
+            # On a Windows host use Windows' own tar (bsdtar): Git Bash's GNU tar reads "C:" as a host
+            $tarExe = if ($env:OS -eq "Windows_NT") { Join-Path $env:SystemRoot "System32/tar.exe" } else { "tar" }
+            & $tarExe -xJf $outputFile -C $extractPath
+            if ($LASTEXITCODE -ne 0) { throw "tar failed to extract $outputFile" }
 
-            # Extract the archive
-            Expand-Archive -Path $outputFile -DestinationPath $OutputPath -Force
-            Remove-Item $outputFile -Force
-
-            # Make executable on Unix systems
-            $ffmpegPath = Join-Path $OutputPath "ffmpeg"
-            if (Test-Path $ffmpegPath) {
-                chmod +x $ffmpegPath
+            foreach ($tool in @("ffmpeg")) {
+                $found = Get-ChildItem -Path $extractPath -Filter $tool -Recurse -File | Select-Object -First 1
+                if (-not $found) { throw "Could not find $tool in the downloaded archive" }
+                $target = Join-Path $OutputPath $tool
+                Copy-Item $found.FullName -Destination $target -Force
+                if ($IsLinux -or $IsMacOS) { chmod +x $target }  # host check: no chmod on Windows
             }
 
+            Remove-Item $outputFile -Force
+            Remove-Item $extractPath -Recurse -Force
             Write-Host "FFmpeg extracted and configured successfully"
         }
         catch {
             Write-Error "Failed to download or extract FFmpeg: $_"
             throw
         }
+    }
+    elseif ($platformInfo -like "osx-*") {
+        # macOS: static builds from ffmpeg-static (Apple Silicon and Intel, ffmpeg only)
+        $arch = if ($platformInfo -like "*arm64") { "arm64" } else { "x64" }
+
+        try {
+            foreach ($tool in @("ffmpeg")) {
+                $downloadUrl = "https://github.com/eugeneware/ffmpeg-static/releases/latest/download/$tool-darwin-$arch.gz"
+                $gzFile = Join-Path $OutputPath "$tool.gz"
+                $target = Join-Path $OutputPath $tool
+                Write-Host "Downloading $tool for platform: $platformInfo"
+                Write-Host "URL: $downloadUrl"
+                Invoke-WebRequest -Uri $downloadUrl -OutFile $gzFile -UseBasicParsing
+
+                $in = [System.IO.File]::OpenRead($gzFile)
+                $out = [System.IO.File]::Create($target)
+                try {
+                    $gz = New-Object System.IO.Compression.GZipStream($in, [System.IO.Compression.CompressionMode]::Decompress)
+                    $gz.CopyTo($out)
+                    $gz.Dispose()
+                }
+                finally {
+                    $out.Dispose()
+                    $in.Dispose()
+                }
+                Remove-Item $gzFile -Force
+                if ($IsLinux -or $IsMacOS) { chmod +x $target }  # host check: no chmod on Windows
+            }
+            Write-Host "FFmpeg downloaded and configured successfully"
+        }
+        catch {
+            Write-Error "Failed to download FFmpeg: $_"
+            throw
+        }
+    }
+    else {
+        throw "Unsupported platform for FFmpeg download: $platformInfo"
     }
 }
 

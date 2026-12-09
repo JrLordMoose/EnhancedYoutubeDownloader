@@ -618,13 +618,12 @@ public partial class SettingsViewModel : DialogViewModelBase
     }
 
     [RelayCommand(CanExecute = nameof(CanCheckForUpdates))]
-    [SupportedOSPlatform("windows")]
     private async Task CheckForUpdatesAsync()
     {
         if (!_updateCoordinator.IsSupported)
         {
             UpdateStatus = "Update service not available";
-            TraceLog.Write("[SETTINGS] Update service is not available (Windows-only)");
+            TraceLog.Write("[SETTINGS] Update service is not available on this system");
             return;
         }
 

@@ -7,14 +7,17 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
+using EnhancedYoutubeDownloader.Utils;
+#if WINDOWS
 using DesktopNotifications;
 using DesktopNotifications.Windows;
-using EnhancedYoutubeDownloader.Utils;
+#endif
 
 namespace EnhancedYoutubeDownloader.Services;
 
 /// <summary>
-/// Native Windows notifications (Action Center toasts) for finished downloads.
+/// System notifications for finished downloads: Windows Action Center toasts (with Open file /
+/// Show in folder buttons), notify-send on Linux and Notification Center (osascript) on macOS.
 /// The notification manager is created lazily on first use, so users who never turn
 /// notifications on never get the Start-menu/AUMID registration it performs.
 /// </summary>
@@ -42,10 +45,31 @@ public class SystemNotificationService : IDisposable
     private const string ShowInFolderAction = "folder";
 
     private readonly ConcurrentDictionary<string, string> _filesByKey = new();
+#if WINDOWS
     private INotificationManager? _manager;
+#endif
     private bool _initFailed;
 
-    public bool IsSupported => OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763);
+    public bool IsSupported =>
+        OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763)
+        || OperatingSystem.IsMacOS()
+        || (OperatingSystem.IsLinux() && FindOnPath("notify-send") != null);
+
+    private static string? FindOnPath(string name)
+    {
+        foreach (
+            var dir in (Environment.GetEnvironmentVariable("PATH") ?? string.Empty).Split(
+                Path.PathSeparator,
+                StringSplitOptions.RemoveEmptyEntries
+            )
+        )
+        {
+            var candidate = Path.Combine(dir, name);
+            if (File.Exists(candidate))
+                return candidate;
+        }
+        return null;
+    }
 
     /// <summary>
     /// True when the main window is the active (focused) window. Notifications are only
@@ -65,10 +89,14 @@ public class SystemNotificationService : IDisposable
     /// <summary>Creates the notification manager (registers the app with Windows).</summary>
     public bool EnsureInitialized()
     {
-        if (_manager != null)
-            return true;
         if (_initFailed || !IsSupported)
             return false;
+#if !WINDOWS
+        // Linux/macOS: each notification is a short process (notify-send / osascript)
+        return true;
+#else
+        if (_manager != null)
+            return true;
 
         try
         {
@@ -87,7 +115,10 @@ public class SystemNotificationService : IDisposable
             TraceLog.Write($"[NOTIFY] Could not initialize notifications: {ex.Message}");
             return false;
         }
+#endif
     }
+
+#if WINDOWS
 
     [System.Runtime.Versioning.SupportedOSPlatform("windows10.0.17763")]
     private static INotificationManager CreateManager()
@@ -162,6 +193,7 @@ public class SystemNotificationService : IDisposable
             TraceLog.Write($"[NOTIFY] Could not set display name/icon: {ex.Message}");
         }
     }
+#endif
 
     /// <summary>What Windows currently allows for this app's notifications.</summary>
     public enum WindowsNotificationState
@@ -175,6 +207,9 @@ public class SystemNotificationService : IDisposable
 
     public WindowsNotificationState GetWindowsState()
     {
+#if !WINDOWS
+        return WindowsNotificationState.Unknown;
+#else
         if (!IsSupported || !OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763))
             return WindowsNotificationState.Unknown;
         try
@@ -201,48 +236,57 @@ public class SystemNotificationService : IDisposable
             TraceLog.Write($"[NOTIFY] Could not read Windows notification setting: {ex.Message}");
             return WindowsNotificationState.Unknown;
         }
+#endif
     }
 
-    /// <summary>"Download complete" notification with Open file / Show in folder buttons.</summary>
+    /// <summary>"Download complete" notification (Windows adds Open file / Show in folder).</summary>
     public Task<bool> ShowDownloadCompleteAsync(string title, string? filePath)
     {
-        var notification = new Notification
-        {
-            Title = "Download complete",
-            Body = string.IsNullOrWhiteSpace(title) ? "Your download is ready." : title,
-        };
-
+        var body = string.IsNullOrWhiteSpace(title) ? "Your download is ready." : title;
+        var buttons = new System.Collections.Generic.List<(string Title, string ActionId)>();
         if (!string.IsNullOrWhiteSpace(filePath))
         {
             var key = Guid.NewGuid().ToString("N");
             _filesByKey[key] = filePath;
-            notification.Buttons.Add(("Open file", $"{OpenFileAction}|{key}"));
-            notification.Buttons.Add(("Show in folder", $"{ShowInFolderAction}|{key}"));
+            buttons.Add(("Open file", $"{OpenFileAction}|{key}"));
+            buttons.Add(("Show in folder", $"{ShowInFolderAction}|{key}"));
         }
 
-        return ShowAsync(notification);
+        return ShowAsync("Download complete", body, buttons);
     }
 
-    /// <summary>Sends a sample notification so the user can check Windows shows it.</summary>
+    /// <summary>Sends a sample notification so the user can check the system shows it.</summary>
     public Task<bool> SendTestAsync() =>
         ShowAsync(
-            new Notification
-            {
-                Title = "Notifications are working",
-                Body =
-                    "You'll see one of these each time a download finishes. They're also kept in the Windows notification center.",
-            }
+            "Notifications are working",
+            OperatingSystem.IsWindows()
+                ? "You'll see one of these each time a download finishes. They're also kept in the Windows notification center."
+                : "You'll see one of these each time a download finishes.",
+            []
         );
 
-    private async Task<bool> ShowAsync(Notification notification)
+    private async Task<bool> ShowAsync(
+        string title,
+        string body,
+        System.Collections.Generic.List<(string Title, string ActionId)> buttons
+    )
     {
-        if (!EnsureInitialized() || _manager == null)
+        if (!EnsureInitialized())
             return false;
 
         try
         {
+#if WINDOWS
+            if (_manager == null)
+                return false;
+            var notification = new Notification { Title = title, Body = body };
+            foreach (var button in buttons)
+                notification.Buttons.Add(button);
             await _manager.ShowNotification(notification);
             return true;
+#else
+            return await ShowWithCommandAsync(title, body);
+#endif
         }
         catch (Exception ex)
         {
@@ -251,6 +295,38 @@ public class SystemNotificationService : IDisposable
         }
     }
 
+    /// <summary>Linux: notify-send. macOS: AppleScript "display notification".</summary>
+    private static async Task<bool> ShowWithCommandAsync(string title, string body)
+    {
+        ProcessStartInfo startInfo;
+        if (OperatingSystem.IsMacOS())
+        {
+            static string Quote(string text) =>
+                "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+            startInfo = new ProcessStartInfo("osascript");
+            startInfo.ArgumentList.Add("-e");
+            startInfo.ArgumentList.Add(
+                $"display notification {Quote(body)} with title {Quote(title)}"
+            );
+        }
+        else
+        {
+            startInfo = new ProcessStartInfo("notify-send");
+            startInfo.ArgumentList.Add("--app-name=" + DisplayName);
+            startInfo.ArgumentList.Add(title);
+            startInfo.ArgumentList.Add(body);
+        }
+        startInfo.UseShellExecute = false;
+        startInfo.CreateNoWindow = true;
+
+        using var process = Process.Start(startInfo);
+        if (process == null)
+            return false;
+        await process.WaitForExitAsync();
+        return process.ExitCode == 0;
+    }
+
+#if WINDOWS
     private void OnNotificationActivated(object? sender, NotificationActivatedEventArgs e)
     {
         var parts = (e.ActionId ?? string.Empty).Split('|', 2);
@@ -279,6 +355,7 @@ public class SystemNotificationService : IDisposable
             }
         });
     }
+#endif
 
     private static void OpenFile(string path)
     {
@@ -297,15 +374,7 @@ public class SystemNotificationService : IDisposable
     {
         try
         {
-            if (File.Exists(path))
-                Process.Start(
-                    new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"")
-                    {
-                        UseShellExecute = true,
-                    }
-                );
-            else if (Path.GetDirectoryName(path) is { } dir && Directory.Exists(dir))
-                Process.Start(new ProcessStartInfo(dir) { UseShellExecute = true });
+            FileReveal.ShowInFolder(path);
         }
         catch (Exception ex)
         {
@@ -330,7 +399,9 @@ public class SystemNotificationService : IDisposable
 
     public void Dispose()
     {
+#if WINDOWS
         _manager?.Dispose();
         _manager = null;
+#endif
     }
 }

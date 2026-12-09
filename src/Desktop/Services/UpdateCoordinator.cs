@@ -34,6 +34,9 @@ public class UpdateCoordinator
     private Version? _installOnExitVersion;
     private bool _exitHandlerRegistered;
 
+    // Linux/macOS: download link for the version found by CheckForUpdatesAsync
+    private string? _downloadUrl;
+
     public UpdateCoordinator(
         DialogManager dialogManager,
         TermsService termsService,
@@ -45,11 +48,25 @@ public class UpdateCoordinator
         _updateService = updateService;
     }
 
+    /// <summary>Windows: Onova installs the update in place.</summary>
     [System.Runtime.Versioning.SupportedOSPlatformGuard("windows")]
-    public bool IsSupported => _updateService != null && OperatingSystem.IsWindows();
+    private bool IsSelfUpdate => _updateService != null && OperatingSystem.IsWindows();
 
-    public Task<Version?> CheckForUpdatesAsync() =>
-        IsSupported ? _updateService!.CheckForUpdatesAsync() : Task.FromResult<Version?>(null);
+    /// <summary>
+    /// Windows installs updates itself; Linux and macOS are told about them and get a link to
+    /// their download (<see cref="ReleaseChecker"/>).
+    /// </summary>
+    public bool IsSupported => IsSelfUpdate || ReleaseChecker.IsSupported;
+
+    public async Task<Version?> CheckForUpdatesAsync()
+    {
+        if (IsSelfUpdate)
+            return await _updateService!.CheckForUpdatesAsync();
+
+        var found = await ReleaseChecker.CheckAsync(Program.Version);
+        _downloadUrl = found?.DownloadUrl;
+        return found?.Version;
+    }
 
     /// <summary>
     /// The update dialog: "What's new" every time, and the new Terms of Use + Privacy Policy with
@@ -102,8 +119,11 @@ public class UpdateCoordinator
     /// <summary>Downloads with a visible progress dialog, then installs and restarts.</summary>
     public async Task InstallNowAsync(Version version)
     {
-        if (!IsSupported)
+        if (!IsSelfUpdate)
+        {
+            await OpenDownloadAsync(version);
             return;
+        }
 
         var progressDialog = new UpdateProgressViewModel
         {
@@ -176,7 +196,8 @@ public class UpdateCoordinator
     /// </summary>
     public async Task ScheduleInstallOnExitAsync(Version version)
     {
-        if (!IsSupported)
+        // Linux/macOS: nothing to prepare; the update is offered again on next launch
+        if (!IsSelfUpdate)
             return;
 
         try
@@ -203,7 +224,7 @@ public class UpdateCoordinator
 
     private void InstallPendingOnExit()
     {
-        if (_installOnExitVersion is not { } version || !IsSupported)
+        if (_installOnExitVersion is not { } version || !IsSelfUpdate)
             return;
 
         try
@@ -219,6 +240,44 @@ public class UpdateCoordinator
         {
             _installOnExitVersion = null;
         }
+    }
+
+    /// <summary>
+    /// Linux/macOS: open this system's download for the new version, then explain how to
+    /// install it. The app keeps running; the new version replaces it when installed.
+    /// </summary>
+    private async Task OpenDownloadAsync(Version version)
+    {
+        var url = _downloadUrl ?? ReleaseChecker.ReleasesPage;
+        try
+        {
+            if (File.Exists(url))
+                FileReveal.ShowInFolder(url); // local test package
+            else
+                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            TraceLog.Write($"[UPDATE] Couldn't open the download: {ex.Message}");
+        }
+
+        var howTo = OperatingSystem.IsMacOS()
+            ? "Open the downloaded .dmg and drag Enhanced YouTube Downloader into Applications, "
+                + "replacing the old copy. Then open it again."
+            : "Replace your old Enhanced YouTube Downloader .AppImage with the downloaded one, "
+                + "make it executable (right-click › Properties › Allow executing, or chmod +x) "
+                + "and open it.";
+
+        await _dialogManager.ShowDialogAsync(
+            new MessageBoxViewModel
+            {
+                Title = $"Downloading v{version.ToString(3)}",
+                Message =
+                    $"Your browser is downloading the new version.\n\n{howTo}\n\n"
+                    + $"If the download didn't start: {url}",
+                PrimaryButtonText = "OK",
+            }
+        );
     }
 
     /// <summary>

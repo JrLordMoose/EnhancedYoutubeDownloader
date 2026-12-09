@@ -1309,6 +1309,26 @@ section {
     text-align: center;
 }
 
+.download-platforms {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--spacing-lg);
+}
+
+.download-platforms .btn {
+    flex-direction: column;
+    min-width: 200px;
+}
+
+.download-platforms .btn-subtitle {
+    display: block;
+    font-size: var(--font-xs, 0.75rem);
+    opacity: 0.8;
+    font-weight: normal;
+}
+
 .download-alt {
     margin-top: var(--spacing-lg);
     color: var(--text-tertiary);

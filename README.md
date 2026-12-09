@@ -4,6 +4,7 @@
   <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JrLordMoose/EnhancedYoutubeDownloader?label=latest&color=F9A825"></a>
   <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/JrLordMoose/EnhancedYoutubeDownloader/total?color=2b2e2e"></a>
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white">
+  <img alt="macOS and Linux beta" src="https://img.shields.io/badge/macOS%20%7C%20Linux-beta-6b7273">
   <img alt=".NET 9" src="https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet&logoColor=white">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/JrLordMoose/EnhancedYoutubeDownloader"></a>
@@ -23,7 +24,7 @@
 | 🐞 | **Bug or idea?** | Tell us on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform). Your reports shape the next release. |
 | 📖 | **New to the app?** | The [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2) has tutorials, every setting explained, a glossary and an FAQ. |
 
-A free, open-source Windows app for downloading videos and audio from YouTube, TikTok, X / Twitter, Facebook and 1,800+ other sites, with a clean queue, subtitles, MP3 export and automatic updates.
+A free, open-source app for Windows (macOS and Linux in beta from v0.5.0) for downloading videos and audio from YouTube, TikTok, X / Twitter, Facebook and 1,800+ other sites, with a clean queue, subtitles, MP3 export and automatic updates.
 
 **Created by Mustapha C.A Jr** · designed in partnership with **[Thiink Media Graphics](https://www.thiinkmediagraphics.com/)**
 
@@ -46,7 +47,7 @@ The landing page has the download button, screenshots, an install walkthrough an
 <br>
 
 ### Core Features
-- ✅ Windows 10/11 (installer with automatic updates)
+- ✅ Windows 10/11 (installer with automatic updates), plus macOS and Linux (beta) from v0.5.0
 - ✅ Download single videos, playlists, and channels
 - ✅ MP4, WebM and MP3 (with selectable MP3 bitrate)
 - ✅ Subtitles in your language: embedded, burned-in, or a separate .srt file
@@ -304,62 +305,39 @@ Use any of these: **Settings › Apps › Installed apps › Enhanced YouTube Do
 - FFmpeg + yt-dlp bundled for video download and conversion (no extra installs)
 - Dependency validation on startup with download links
 
-> ⚠️ **Note:** Only Windows is currently supported and tested. The download pipeline expects Windows builds of yt-dlp/FFmpeg, so the macOS and Linux steps below are experimental and may not work.
+#### macOS (beta)
 
-#### Mac & macOS
-Currently, Mac support is experimental. To run Enhanced YouTube Downloader on Mac:
+> 🆕 **Native macOS and Linux downloads start with the next release (v0.5.0).** They're marked **beta**: they're built and checked automatically, but we haven't tested them on a real Mac yet. Please [report anything that doesn't work](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform).
 
-1. **Install .NET 9.0 Runtime**:
-   - Download from [dotnet.microsoft.com/download/dotnet/9.0](https://dotnet.microsoft.com/download/dotnet/9.0)
-   - Choose "macOS" → "x64" or "ARM64" (for M1/M2 Macs)
-   - Run the installer package
+1. On the [latest release](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest), download the file for your Mac:
+   - **Apple Silicon (M1, M2, M3, M4):** `EnhancedYoutubeDownloader-X.Y.Z-macos-arm64.dmg`
+   - **Intel:** `EnhancedYoutubeDownloader-X.Y.Z-macos-x64.dmg`
+   - Not sure? Apple menu › **About This Mac**: "Chip: Apple M…" means Apple Silicon.
+2. Open the .dmg and drag **Enhanced YouTube Downloader** into **Applications**.
+3. **First launch only:** the app isn't notarized by Apple yet, so macOS says it *"could not verify"* the app. Click **Done**, then open **System Settings › Privacy & Security**, scroll to *"Enhanced YouTube Downloader was blocked"* and click **Open Anyway** (enter your password). After that it opens normally.
+4. Everything is bundled (yt-dlp, FFmpeg, the JavaScript runtime): no Homebrew or .NET needed. macOS 12 or newer.
 
-2. **Download and Run**:
+**Updates:** the app tells you when a new version is out and opens the new .dmg for you; drag it into Applications again to replace the old copy. Your settings (in `~/Library/Application Support/EnhancedYoutubeDownloader`) are kept.
+
+#### Linux (beta)
+
+1. On the [latest release](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest), download `EnhancedYoutubeDownloader-X.Y.Z-linux-x64.AppImage` (one file that runs on most distributions: Ubuntu 22.04+, Debian 12+, Fedora, Mint, Arch, …).
+2. Make it executable: right-click › **Properties › Permissions › Allow executing file as program**, or:
    ```bash
-   # Clone the repository
-   git clone https://github.com/JrLordMoose/EnhancedYoutubeDownloader.git
-   cd EnhancedYoutubeDownloader
-
-   # Restore dependencies
-   dotnet restore
-
-   # Run the application
-   dotnet run --project src/Desktop/EnhancedYoutubeDownloader.csproj
+   chmod +x EnhancedYoutubeDownloader-*-linux-x64.AppImage
    ```
+3. Double-click it (or run `./EnhancedYoutubeDownloader-*-linux-x64.AppImage`).
+4. **Doesn't open?** Ubuntu 22.04 and newer need FUSE 2 for AppImages: `sudo apt install libfuse2` (Ubuntu 24.04: `libfuse2t64`). Or run it with `--appimage-extract-and-run`, or use the `.tar.gz` (extract and run `EnhancedYoutubeDownloader`).
+5. Everything is bundled (yt-dlp, FFmpeg, the JavaScript runtime): no .NET or other installs needed. x64 only for now.
 
-**Note:** Full Mac installer coming soon!
+**Updates:** the app tells you when a new version is out and opens the new AppImage download; replace the old file with it. Settings live in `~/.config/EnhancedYoutubeDownloader`. Finished-download notifications use `notify-send` (installed on most desktops).
 
-#### Linux
-To run on Linux:
-
-1. **Install .NET 9.0 Runtime**:
-   ```bash
-   # Ubuntu/Debian
-   wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
-   sudo dpkg -i packages-microsoft-prod.deb
-   sudo apt-get update && sudo apt-get install -y dotnet-runtime-9.0
-
-   # Fedora/RHEL
-   sudo dnf install dotnet-runtime-9.0
-
-   # Arch Linux
-   sudo pacman -S dotnet-runtime
-   ```
-
-2. **Download and Run**:
-   ```bash
-   # Clone the repository
-   git clone https://github.com/JrLordMoose/EnhancedYoutubeDownloader.git
-   cd EnhancedYoutubeDownloader
-
-   # Restore dependencies
-   dotnet restore
-
-   # Run the application
-   dotnet run --project src/Desktop/EnhancedYoutubeDownloader.csproj
-   ```
-
-**Note:** Experimental. You'll likely need to install `yt-dlp` and `ffmpeg` yourself (for example `sudo apt install ffmpeg` and `pipx install yt-dlp`).
+| | Windows | macOS (beta) | Linux (beta) |
+|---|---|---|---|
+| Download | Setup .exe | .dmg (Apple Silicon / Intel) | .AppImage or .tar.gz |
+| Updates | Automatic, in place | Notified, opens the download | Notified, opens the download |
+| Notifications | Windows notification center | Notification Center | notify-send |
+| First-launch warning | SmartScreen / Smart App Control | "Open Anyway" in Privacy & Security | none (make it executable) |
 
 ### Building from Source
 
@@ -395,11 +373,14 @@ dotnet run --project src/Desktop/EnhancedYoutubeDownloader.csproj
 
 #### Standard Distribution
 ```bash
-dotnet publish -c Release -r win-x64 --self-contained
-# Experimental:
-dotnet publish -c Release -r linux-x64 --self-contained
-dotnet publish -c Release -r osx-x64 --self-contained
+dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r win-x64 --self-contained
+dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r linux-x64 --self-contained
+dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r osx-arm64 --self-contained
 ```
+The build downloads the right yt-dlp, FFmpeg/ffprobe and QuickJS for the target system (PowerShell 7 `pwsh` is needed on Linux/macOS).
+
+#### Linux AppImage and macOS dmg
+Built by GitHub Actions: **Actions › Build Linux & macOS › Run workflow** (version, and "upload" to add the files to the release). Locally: `packaging/linux/build-appimage.sh X.Y.Z` (Linux) and `packaging/macos/build-dmg.sh X.Y.Z osx-arm64` (macOS). Never upload a `.zip` for Linux/macOS: Windows auto-updates use `EnhancedYoutubeDownloader-*.zip`.
 
 #### Windows Installer
 Build a professional Windows installer with desktop shortcut and launch options:
