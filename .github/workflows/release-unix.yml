@@ -31,7 +31,7 @@ jobs:
       - name: Install libraries bundled into the AppImage
         run: sudo apt-get update && sudo apt-get install -y libice6 libsm6
       - name: Build AppImage and tar.gz
-        run: packaging/linux/build-appimage.sh "${{ inputs.version }}"
+        run: bash packaging/linux/build-appimage.sh "${{ inputs.version }}"
       - name: Smoke test (tools run)
         run: |
           tar -xzf release/*.tar.gz -C /tmp
@@ -60,7 +60,7 @@ jobs:
         with:
           dotnet-version: "9.0.x"
       - name: Build dmg
-        run: packaging/macos/build-dmg.sh "${{ inputs.version }}" "${{ matrix.rid }}"
+        run: bash packaging/macos/build-dmg.sh "${{ inputs.version }}" "${{ matrix.rid }}"
       - name: Check the dmg
         run: |
           hdiutil attach release/*.dmg -mountpoint /tmp/eyd -nobrowse
