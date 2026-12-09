@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>EnhancedYoutubeDownloader.Web</AssemblyName>
+    <RootNamespace>EnhancedYoutubeDownloader.Web</RootNamespace>
+    <!-- Linux container target; no Windows-only pieces. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\EnhancedYoutubeDownloader.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="EnhancedYoutubeDownloader.Tests" />
+  </ItemGroup>
+</Project>

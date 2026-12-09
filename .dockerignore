@@ -1,0 +1,19 @@
+# Only src/Shared, src/Core, src/Web and Directory.Build.props are needed for the web image.
+**/bin/
+**/obj/
+.git/
+.claude/
+.codex/
+release/
+docs/
+guides-and-instructions/
+learning_docs/
+Scheduled Logs/
+Security Audits/
+Installer Docs/
+user-prompts/
+tools/
+cookies temp/
+released app cookies temp/
+src/Desktop/
+src/Tests/

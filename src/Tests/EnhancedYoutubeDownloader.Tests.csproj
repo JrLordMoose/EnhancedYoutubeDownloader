@@ -10,5 +10,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Core\EnhancedYoutubeDownloader.Core.csproj" />
     <ProjectReference Include="..\Shared\EnhancedYoutubeDownloader.Shared.csproj" />
+    <ProjectReference Include="..\Web\EnhancedYoutubeDownloader.Web.csproj" />
   </ItemGroup>
 </Project>

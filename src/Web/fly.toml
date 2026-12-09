@@ -1,0 +1,35 @@
+# Fly.io config for the web version. Deploy from the repository root:
+#   fly deploy --config src/Web/fly.toml --dockerfile src/Web/Dockerfile
+# Set app below to the name you pick in `fly launch --no-deploy` (or `fly apps create`).
+app = "enhanced-youtube-downloader-web"
+primary_region = "iad"
+
+[build]
+
+[env]
+  # Fly's proxy sends the visitor's IP in Fly-Client-IP; needed for per-visitor limits.
+  Downloader__TrustForwardedHeaders = "true"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Jobs live in memory: keep exactly one machine so status polls reach the right one.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  # ffmpeg merging/MP3 conversion needs some CPU; 1 GB keeps two downloads comfortable.
+  size = "shared-cpu-2x"
+  memory = "1gb"

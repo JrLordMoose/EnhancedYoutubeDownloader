@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enhanced YouTube Downloader — Web</title>
+  <meta name="description" content="Download YouTube & online videos as MP4 or MP3 right from your phone. The web version of Enhanced YouTube Downloader.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="favicon.ico">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="favicon.ico" alt="" width="28" height="28">
+      <span>Enhanced YouTube Downloader <em>Web</em></span>
+    </a>
+    <button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+  <nav id="menu" class="menu" aria-label="Main menu" hidden>
+    <div class="menu-head">
+      <span>Menu</span>
+      <button type="button" id="menu-close" class="menu-close" aria-label="Close menu">&times;</button>
+    </div>
+
+    <details class="menu-group" open>
+      <summary>Download</summary>
+      <a href="#top" data-close>Download a video here</a>
+      <a href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/" target="_blank" rel="noopener noreferrer">Windows desktop app</a>
+      <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest" target="_blank" rel="noopener noreferrer">Latest release on GitHub</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform" target="_blank" rel="noopener noreferrer">Get new-release emails</a>
+    </details>
+
+    <details class="menu-group">
+      <summary>Tutorials &amp; how-to's</summary>
+      <a href="#howto-iphone" data-close data-open>Download on iPhone or iPad</a>
+      <a href="#howto-android" data-close data-open>Download on Android</a>
+      <a href="#howto-mp3" data-close data-open>Save audio as MP3</a>
+      <a href="#howto-share" data-close data-open>Send links straight from an app</a>
+      <a href="#howto-sites" data-close data-open>Supported sites &amp; limits</a>
+      <a href="#howto-errors" data-close data-open>When a download fails</a>
+      <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/INSTALLATION_GUIDE.md" target="_blank" rel="noopener noreferrer">Install the desktop app (guide)</a>
+      <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/COOKIES_GUIDE.md" target="_blank" rel="noopener noreferrer">Sign-in &amp; cookies guide (desktop)</a>
+    </details>
+
+    <details class="menu-group">
+      <summary>Help</summary>
+      <a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2" target="_blank" rel="noopener noreferrer">Help Center</a>
+      <a href="https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703" target="_blank" rel="noopener noreferrer">Troubleshooting FAQ</a>
+      <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/TROUBLESHOOTING.md" target="_blank" rel="noopener noreferrer">Troubleshooting guide with screenshots</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform" target="_blank" rel="noopener noreferrer">Report a bug / suggest a feature</a>
+      <a href="mailto:Team@thiinkmediagraphics.com">Email us</a>
+    </details>
+
+    <details class="menu-group">
+      <summary>About</summary>
+      <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" target="_blank" rel="noopener noreferrer">Project on GitHub</a>
+      <a href="https://www.thiinkmediagraphics.com/post/enhanced-youtube-downloader-case-study" target="_blank" rel="noopener noreferrer">Case study</a>
+      <a href="https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5" target="_blank" rel="noopener noreferrer">Terms of Use</a>
+      <a href="https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+    </details>
+  </nav>
+
+  <main id="top">
+    <section class="intro">
+      <h1>Download YouTube &amp; Online videos on the go!</h1>
+      <p>Paste a link, choose MP4 or MP3, and save it. Nothing to install.</p>
+    </section>
+
+    <form id="lookup" class="card" autocomplete="off" novalidate>
+      <label for="url" class="label">Video link</label>
+      <div class="input-row">
+        <input id="url" name="url" type="url" inputmode="url" placeholder="Paste a YouTube, TikTok, Instagram… link" required>
+        <button type="button" id="paste" class="btn btn-ghost" hidden>Paste</button>
+      </div>
+      <button type="submit" id="lookup-btn" class="btn btn-primary btn-block">Get video</button>
+      <p id="lookup-error" class="error" role="alert" hidden></p>
+      <p id="sites" class="muted small sites"></p>
+    </form>
+
+    <section id="video" class="card" hidden>
+      <div class="video-head">
+        <img id="thumb" alt="" width="480" height="360">
+        <div class="video-meta">
+          <h2 id="title"></h2>
+          <p id="meta" class="muted"></p>
+        </div>
+      </div>
+
+      <div id="options">
+        <div class="label">Format</div>
+        <div class="segmented" role="radiogroup" aria-label="Format">
+          <label><input type="radio" name="format" value="mp4" checked><span>Video (MP4)</span></label>
+          <label><input type="radio" name="format" value="mp3"><span>Audio (MP3)</span></label>
+        </div>
+
+        <div id="quality-wrap">
+          <label for="quality" class="label">Quality</label>
+          <select id="quality"></select>
+        </div>
+
+        <p class="fine">Only download videos you own or have permission to save. By continuing you agree to the
+          <a href="https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5" target="_blank" rel="noopener noreferrer">Terms of Use</a> and
+          <a href="https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+
+        <button type="button" id="start" class="btn btn-primary btn-block">Download</button>
+      </div>
+
+      <div id="progress" hidden>
+        <div class="progress-label"><span id="status-text">Starting…</span><span id="percent"></span></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="bar-fill"></div></div>
+        <button type="button" id="cancel" class="btn btn-ghost btn-block">Cancel</button>
+      </div>
+
+      <div id="ready" hidden>
+        <a id="save" class="btn btn-primary btn-block" href="#" download>Save to my phone</a>
+        <p id="ready-note" class="muted small"></p>
+        <p class="muted small" id="ios-tip" hidden>On iPhone: after tapping Save, open the Files app › Downloads. To put a video in Photos, open it there and tap Share › Save Video.</p>
+      </div>
+
+      <p id="job-error" class="error" role="alert" hidden></p>
+      <button type="button" id="again" class="btn btn-ghost btn-block" hidden>Download another video</button>
+    </section>
+
+    <section id="how-to" class="howto">
+      <h2>Tutorials &amp; how-to's</h2>
+
+      <details id="howto-iphone" class="card howto-item">
+        <summary>Download on iPhone or iPad</summary>
+        <ol>
+          <li>In the YouTube (or TikTok, Instagram…) app, tap <strong>Share</strong> › <strong>Copy link</strong>.</li>
+          <li>Open this page in Safari and tap <strong>Paste</strong>, or long-press the box and paste.</li>
+          <li>Tap <strong>Get video</strong>, choose <strong>MP4</strong> or <strong>MP3</strong> and a quality, then <strong>Download</strong>.</li>
+          <li>When it's ready, tap <strong>Save to my phone</strong>, then <strong>Download</strong> in Safari's prompt.</li>
+          <li>Find it in the <strong>Files</strong> app › <strong>Downloads</strong>. To put a video in <strong>Photos</strong>, open it in Files, tap <strong>Share</strong> › <strong>Save Video</strong>.</li>
+        </ol>
+        <p class="muted small">Tip: tap Share › <strong>Add to Home Screen</strong> in Safari to open this page like an app.</p>
+      </details>
+
+      <details id="howto-android" class="card howto-item">
+        <summary>Download on Android</summary>
+        <ol>
+          <li>In the app you're watching, tap <strong>Share</strong> › <strong>Copy link</strong>.</li>
+          <li>Open this page in Chrome, tap <strong>Paste</strong> (allow clipboard access if asked), then <strong>Get video</strong>.</li>
+          <li>Choose the format and quality, tap <strong>Download</strong>, then <strong>Save to my phone</strong>.</li>
+          <li>The file goes to your <strong>Downloads</strong> folder. Videos also show up in Google Photos under <em>Library › Download</em>.</li>
+        </ol>
+      </details>
+
+      <details id="howto-mp3" class="card howto-item">
+        <summary>Save audio as MP3</summary>
+        <p>After <strong>Get video</strong>, pick <strong>Audio (MP3)</strong>. You get the best audio quality available, converted to MP3 with the title and artist filled in. MP3 files are much smaller than videos, so they're also the quickest option on mobile data. SoundCloud links are always saved as MP3.</p>
+      </details>
+
+      <details id="howto-share" class="card howto-item">
+        <summary>Send links straight from an app</summary>
+        <p><strong>Android:</strong> in Chrome, open the menu › <strong>Add to Home screen</strong> (or <em>Install app</em>). This site then appears in the <strong>Share</strong> menu of other apps: share a video to it and it looks the video up right away.</p>
+        <p><strong>Any phone:</strong> you can also open a link directly by adding it to this page's address, like <code>?url=</code> followed by the video link.</p>
+      </details>
+
+      <details id="howto-sites" class="card howto-item">
+        <summary>Supported sites &amp; limits</summary>
+        <p>Paste a link to a <strong>single</strong> video or post. Every site below was tested in December 2026.</p>
+        <table class="sites-table">
+          <thead><tr><th>Site</th><th>Paste a link like</th></tr></thead>
+          <tbody>
+            <tr><td>YouTube</td><td>Videos, Shorts, youtu.be links</td></tr>
+            <tr><td>TikTok</td><td>tiktok.com/@user/video/…, vm.tiktok.com/…</td></tr>
+            <tr><td>Instagram</td><td>Reels and video posts (instagram.com/reel/…, /p/…)</td></tr>
+            <tr><td>X (Twitter)</td><td>Posts with a video (x.com/user/status/…)</td></tr>
+            <tr><td>Facebook</td><td>Public videos and Reels</td></tr>
+            <tr><td>Dailymotion</td><td>dailymotion.com/video/…</td></tr>
+            <tr><td>Twitch</td><td>Clips and past broadcasts (twitch.tv/videos/…)</td></tr>
+            <tr><td>SoundCloud</td><td>Single tracks, saved as MP3</td></tr>
+            <tr><td>Bilibili</td><td>bilibili.com/video/…</td></tr>
+            <tr><td>Streamable</td><td>streamable.com/…</td></tr>
+            <tr><td>Pinterest</td><td>Video pins (pinterest.com/pin/…)</td></tr>
+            <tr><td>Bluesky</td><td>Posts with a video (bsky.app/profile/…/post/…)</td></tr>
+            <tr><td>Rumble</td><td>rumble.com/v…</td></tr>
+          </tbody>
+        </table>
+        <p class="muted small">Not on the web version: playlists, channels and profiles; live streams; private, age-restricted or members-only videos; posts that need you to be signed in. Reddit and Vimeo now require a signed-in account, so use the desktop app for them.</p>
+        <p id="howto-limits" class="muted small"></p>
+        <p>Need playlists, long videos, 4K, subtitles, sign-in or 1,800+ more sites? <a href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/" target="_blank" rel="noopener noreferrer">Get the free Windows app</a>.</p>
+      </details>
+
+      <details id="howto-errors" class="card howto-item">
+        <summary>When a download fails</summary>
+        <ul>
+          <li><strong>"Prove it isn't a bot" / "signed-in account":</strong> the site is blocking our server for now. Try again later, or use the desktop app, which can use your own sign-in (<a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/COOKIES_GUIDE.md" target="_blank" rel="noopener noreferrer">guide</a>).</li>
+          <li><strong>Too long or too large:</strong> pick a lower quality or MP3.</li>
+          <li><strong>Private, age-restricted or members-only:</strong> these can't be downloaded on the web version.</li>
+          <li><strong>"Too many requests":</strong> wait a few minutes. Each visitor can start a limited number of downloads per hour.</li>
+        </ul>
+        <p class="muted small">Still stuck? See the <a href="https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703" target="_blank" rel="noopener noreferrer">Troubleshooting FAQ</a> or <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform" target="_blank" rel="noopener noreferrer">report a problem</a>.</p>
+      </details>
+    </section>
+
+    <section class="card promo">
+      <h2>Have a computer?</h2>
+      <p class="muted">The desktop app downloads playlists and channels, handles long videos, pauses and resumes, and adds subtitles.</p>
+      <a class="btn btn-ghost btn-block" href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/" target="_blank" rel="noopener">Get the free Windows app</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5" target="_blank" rel="noopener noreferrer">Terms of Use</a> ·
+    <a href="https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9" target="_blank" rel="noopener noreferrer">Privacy Policy</a> ·
+    <a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2" target="_blank" rel="noopener noreferrer">Help Center</a>
+    <p class="muted small" id="limits"></p>
+  </footer>
+</body>
+</html>
