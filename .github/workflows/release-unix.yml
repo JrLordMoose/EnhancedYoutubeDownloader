@@ -1,0 +1,78 @@
+name: Build Linux & macOS
+
+# Builds the Linux AppImage/.tar.gz and the macOS .dmg files (Apple Silicon + Intel).
+# Run it from Actions › "Build Linux & macOS" › Run workflow, AFTER the Windows release
+# vX.Y.Z exists (build-installer.ps1 + gh release create). With "upload" ticked, the files are
+# added to that release. Never upload a .zip here: Windows auto-updates (Onova) use
+# EnhancedYoutubeDownloader-*.zip.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, e.g. 0.5.0 (the release tag is v<version>)"
+        required: true
+      upload:
+        description: "Upload the files to release v<version>"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    # Oldest supported runner: an AppImage only runs on systems with the same or newer glibc
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - name: Install libraries bundled into the AppImage
+        run: sudo apt-get update && sudo apt-get install -y libice6 libsm6
+      - name: Build AppImage and tar.gz
+        run: packaging/linux/build-appimage.sh "${{ inputs.version }}"
+      - name: Smoke test (tools run)
+        run: |
+          tar -xzf release/*.tar.gz -C /tmp
+          /tmp/EnhancedYoutubeDownloader/yt-dlp --version
+          /tmp/EnhancedYoutubeDownloader/ffmpeg -version | head -1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64
+          path: |
+            release/*.AppImage
+            release/*.tar.gz
+      - name: Upload to release
+        if: ${{ inputs.upload }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "v${{ inputs.version }}" release/*.AppImage release/*.tar.gz --clobber
+
+  macos:
+    strategy:
+      matrix:
+        rid: [osx-arm64, osx-x64]
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - name: Build dmg
+        run: packaging/macos/build-dmg.sh "${{ inputs.version }}" "${{ matrix.rid }}"
+      - name: Check the dmg
+        run: |
+          hdiutil attach release/*.dmg -mountpoint /tmp/eyd -nobrowse
+          codesign --verify --deep --strict "/tmp/eyd/Enhanced YouTube Downloader.app"
+          ls "/tmp/eyd/Enhanced YouTube Downloader.app/Contents/MacOS" | grep -E "^(yt-dlp|ffmpeg|qjs|EnhancedYoutubeDownloader)$"
+          hdiutil detach /tmp/eyd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.rid }}
+          path: release/*.dmg
+      - name: Upload to release
+        if: ${{ inputs.upload }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "v${{ inputs.version }}" release/*.dmg --clobber
