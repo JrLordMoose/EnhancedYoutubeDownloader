@@ -24,7 +24,7 @@ Carried from the most recent session:
 
 0. **Menu audit fixes** (Session 40): see `guides-and-instructions/claude-subagent-findings/MENU_AND_SUBMENU_AUDIT_2026-12.md` priority list.
 
-1. `.github/workflows/ci.yml` + `release-unix.yml` committed in Session 43 (push needs the `workflow` scope on JrLordMoose).
+1. ~~Workflow files~~: pushed in Session 43 after granting the `workflow` scope.
 1a. Session 43: v0.5.0 release + Unix workflow; Fly.io card; weekly web redeploy; lawyer review + DMCA agent reminder.
 2. ~~CLAUDE.md SettingsDialog:406 reference~~: fixed in Session 39.
 3. ~~Stale v0.4.1 comment in docs/index.html~~: fixed in Session 39.
