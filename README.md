@@ -10,8 +10,13 @@
   <a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2"><img alt="Help Center" src="https://img.shields.io/badge/Help%20Center-Notion-000000?logo=notion&logoColor=white"></a>
 </p>
 
+> [!NOTE]
+> **🆕 Coming soon: the web version.** No computer? Download YouTube & online videos on the go, right from your phone's browser. Paste a link, pick MP4 or MP3, save. Works with YouTube, TikTok, Instagram, X, Facebook and 8 more sites. Free, no install, no account.
+> **[Get notified when it's live →](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform)**
+
 | | Topic | What to know |
 |---|---|---|
+| 📱 | **Web version (coming soon)** | Use it in your phone's browser: YouTube & online videos as MP4 or MP3, nothing to install. [Get notified](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) when it launches. |
 | 🎉 | **Automatic updates** | Fixed in v0.4.10 and newer. On **v0.4.8 or older**? Download the [latest installer](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once; after that the app updates itself. |
 | 🛠️ | **Installer blocked?** | Windows 11 *Smart App Control*, Edge or SmartScreen warnings: see [Troubleshooting](#troubleshooting) (steps, screenshots, each browser). |
 | 📬 | **Release emails** | [Sign up](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) for an email when a new version is out, from **Thiink Media Graphics**. [Unsubscribe any time](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7). |

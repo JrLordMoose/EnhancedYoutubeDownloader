@@ -81,8 +81,8 @@ week or two (or when downloads start failing) to pick up site fixes.
 ## Launch checklist
 
 1. Deploy (see above) and note the public address, e.g. `https://<app-name>.fly.dev`.
-2. GitHub README: paste this above the info table, replacing `WEB_URL` (and add the row
-   below to the table):
+2. GitHub README: a "Coming soon" note and table row are already at the top. Replace them
+   with these, swapping in `WEB_URL`:
 
    ```markdown
    > [!NOTE]
