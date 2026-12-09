@@ -2,6 +2,16 @@
 
 User-facing changes per release. The app's update dialog shows the "What's New" bullets from each GitHub release.
 
+## v0.5.0 - 2026-12-08 - macOS & Linux (beta) and the web version
+
+- New: Enhanced YouTube Downloader for macOS and Linux (beta). Get the .dmg (Apple Silicon or Intel) or the Linux AppImage from the release page
+- New: a free web version for your phone or any browser, nothing to install: https://enhanced-youtube-downloader-web.fly.dev/
+- On macOS and Linux, the update window opens the right download for your system
+- Fixes behind the scenes: the app is now built and tested automatically on Windows, macOS and Linux
+- Terms of Use and Privacy Policy updated to version 1.3: they now cover the web version (how links and temporary files are handled, age 13+, copyright takedown notices) and the macOS/Linux versions (where data is stored, notifications, how updates work). You'll be asked to accept once
+
+Terms: v1.3 (last updated 2026-12-08) - CHANGED from v1.1, users must accept them again
+
 ## v0.4.17 - 2026-12-01 - Troubleshooting help and terms v1.1
 
 - Troubleshooting help: new Troubleshooting buttons in the Tutorial window, and Help Center, Troubleshooting and Report a bug links in Settings > About
