@@ -10,10 +10,10 @@
 ; Terms of Use + Privacy Policy version shown on the license page. build-installer.ps1 passes the
 ; values from "Installer Docs\terms.json"; these defaults must match it.
 #ifndef TermsVersion
-  #define TermsVersion "1.1"
+  #define TermsVersion "1.2"
 #endif
 #ifndef TermsDate
-  #define TermsDate "2026-12-01"
+  #define TermsDate "2026-12-08"
 #endif
 #define TermsFile "Installer Docs\v" + TermsVersion + " " + TermsDate + "\v" + TermsVersion + " Terms and Privacy.txt"
 

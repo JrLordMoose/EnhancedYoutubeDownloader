@@ -184,6 +184,7 @@
         show(el.iosTip, isIOS);
         el.save.href = job.downloadUrl;
         el.save.setAttribute('download', job.fileName || '');
+        if (window.eydShowBanner) window.eydShowBanner();
         el.readyNote.textContent = `${job.fileName} · ${formatSize(job.fileSize)} · available for ${limits.fileLifetimeMinutes} minutes`;
         break;
       case 'failed':
@@ -240,6 +241,34 @@
   }
   window.addEventListener('hashchange', openHashTarget);
   openHashTarget();
+
+  // ---- Subscribe banner: after a finished download or 20 s, never more than once per 30 days ----
+  const banner = $('subscribe-banner');
+  const BANNER_KEY = 'eyd-subscribe';
+  function bannerAllowed() {
+    try {
+      const v = localStorage.getItem(BANNER_KEY);
+      if (v === 'subscribed') return false;
+      return !v || Date.now() > Number(v);
+    } catch { return true; }
+  }
+  function remember(value) { try { localStorage.setItem(BANNER_KEY, value); } catch { /* private mode */ } }
+  function showBanner() {
+    if (!banner.hidden || !bannerAllowed() || !menu.hidden) return;
+    show(banner, true);
+    document.body.classList.add('has-banner');
+  }
+  function hideBanner(value) {
+    remember(value);
+    show(banner, false);
+    document.body.classList.remove('has-banner');
+  }
+  $('sb-yes').addEventListener('click', () => hideBanner('subscribed'));
+  $('sb-no').addEventListener('click', () => hideBanner(String(Date.now() + 30 * 24 * 3600 * 1000)));
+  document.querySelectorAll('a[href*="1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew"]').forEach((a) =>
+    a.addEventListener('click', () => { if (a.id !== 'sb-yes') hideBanner('subscribed'); }));
+  setTimeout(showBanner, 20000);
+  window.eydShowBanner = () => setTimeout(showBanner, 1500);
 
   // ---- Paste helper (only where the browser allows reading the clipboard) ----
   if (navigator.clipboard && navigator.clipboard.readText) {

@@ -77,3 +77,27 @@ week or two (or when downloads start failing) to pick up site fixes.
   cover a hosted web service (files briefly stored on our server, IP-based rate limiting).
   Add a web section to the Notion pages before launch; per CLAUDE.md, terms are copied from
   Notion, never written here.
+
+## Launch checklist
+
+1. Deploy (see above) and note the public address, e.g. `https://<app-name>.fly.dev`.
+2. GitHub README: paste this above the info table, replacing `WEB_URL` (and add the row
+   below to the table):
+
+   ```markdown
+   > [!NOTE]
+   > **🆕 New: the web version is here.** No computer? Download YouTube & online videos on the go, right from your phone: **[Open the web app →](WEB_URL)**
+   > Paste a link, pick MP4 or MP3, save. Works with YouTube, TikTok, Instagram, X, Facebook and 8 more sites. Free, no install, no account.
+   ```
+
+   ```markdown
+   | 📱 | **Web version (new)** | No PC? [Use it in your phone's browser](WEB_URL): YouTube & online videos as MP4 or MP3, nothing to install. |
+   ```
+3. Landing page (`docs/index.html`): add a "Use it on your phone" button (hero + nav) to `WEB_URL`.
+4. Help Center (Notion): add a short "Web version" page linking `WEB_URL`.
+5. Register a DMCA designated agent with the U.S. Copyright Office (copyright.gov/dmca-directory,
+   small fee) so the takedown process in Terms §13 qualifies for safe harbor.
+6. Announce to the release-email list (owner approves the draft before it is sent).
+
+Terms v1.2 (2026-12-08) already covers the web version; the next desktop release asks users
+to accept it.

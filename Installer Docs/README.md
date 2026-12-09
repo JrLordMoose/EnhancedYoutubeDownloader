@@ -32,3 +32,4 @@ Acceptance is only recorded on the user's PC (settings.json and the installer's 
 |---|---|---|
 | 1.0 | 2026-12-01 | First versioned terms (app v0.4.16) |
 | 1.1 | 2026-12-01 | Terms §7 Updates and §14 Changes rewritten for required updates and explicit acceptance (no more "continuing to use means you accept"); Privacy §3, §8, §12 to match. Ships with the next app release (v0.4.17) |
+| 1.2 | 2026-12-08 | Covers the web version: Terms new §6 The web version, age 13+, §13 copyright/DMCA takedown notices, web clauses in warranty, liability, indemnity, ending use and §15 changes (sections renumbered); Privacy new §4 The web version (link, IP, temporary files, logs) and retention, rights, children, security, international, changes to match. Next app release will ask users to accept v1.2 |

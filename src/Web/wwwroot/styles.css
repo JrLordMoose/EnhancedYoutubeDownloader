@@ -49,6 +49,23 @@ a { color: var(--primary-light); }
 .menu-group a:hover, .menu-group a:focus-visible { color: var(--text); background: var(--surface-2); }
 .menu-group a[target="_blank"]::after { content: ' ↗'; color: var(--text-3); font-size: 12px; }
 body.menu-open { overflow: hidden; }
+.menu-home, .menu-subscribe { display: flex; align-items: center; gap: 12px; margin: 12px 12px 0; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); }
+.menu-subscribe { margin-bottom: 12px; border-color: rgba(249, 168, 37, 0.35); background: rgba(249, 168, 37, 0.08); }
+.menu-home span, .menu-subscribe span:last-child { display: flex; flex-direction: column; line-height: 1.3; }
+.menu-home small, .menu-subscribe small { color: var(--text-3); font-size: 12.5px; }
+
+/* Subscribe banner */
+.subscribe-banner { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 15; max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; padding: 14px; background: var(--surface-2); border: 1px solid rgba(249, 168, 37, 0.4); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); animation: rise 0.35s ease-out; }
+.sb-icon { font-size: 26px; }
+.sb-text { display: flex; flex-direction: column; line-height: 1.35; }
+.sb-text span { color: var(--text-2); font-size: 13.5px; }
+.sb-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sb-actions .btn { min-height: 44px; margin: 0; }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 520px) { .subscribe-banner { grid-template-columns: auto 1fr auto; } .sb-actions { grid-column: auto; display: flex; } }
+@media (prefers-reduced-motion: reduce) { .subscribe-banner { animation: none; } }
+.foot-links { margin: 0 0 8px; }
+body.has-banner .foot { padding-bottom: 180px; }
 
 /* How-to */
 .howto h2 { font-size: 20px; margin: 28px 4px 12px; }
