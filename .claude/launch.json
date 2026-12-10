@@ -4,8 +4,26 @@
     {
       "name": "web",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "src/Web/EnhancedYoutubeDownloader.Web.csproj", "--launch-profile", "Web"],
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "src/Web/EnhancedYoutubeDownloader.Web.csproj",
+        "--launch-profile",
+        "Web"
+      ],
       "port": 5180
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5190",
+        "--directory",
+        "docs"
+      ],
+      "port": 5190
     }
   ]
 }
