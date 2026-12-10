@@ -52,6 +52,7 @@
       <a href="#howto-mp3" data-close data-open>Save audio as MP3</a>
       <a href="#howto-share" data-close data-open>Send links straight from an app</a>
       <a href="#howto-sites" data-close data-open>Supported sites &amp; limits</a>
+      <a href="#howto-limits-info" data-close data-open>Limits, explained</a>
       <a href="#howto-errors" data-close data-open>When a download fails</a>
       <a href="#howto-safe" data-close data-open>Is it safe?</a>
       <a href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html" target="_blank" rel="noopener noreferrer">Get the desktop app (Windows, Mac, Linux)</a>
@@ -196,8 +197,20 @@
           </tbody>
         </table>
         <p class="muted small">Not on the web version: playlists, channels and profiles; live streams; private, age-restricted or members-only videos; posts that need you to be signed in. Reddit and Vimeo now require a signed-in account, so use the desktop app for them.</p>
-        <p id="howto-limits" class="muted small"></p>
+        <p class="muted small"><span id="howto-limits"></span> <a href="#howto-limits-info" class="open-howto">What these limits mean</a></p>
         <p>Need playlists, long videos, the highest quality available, subtitles, sign-in or 1,800+ more sites? <a href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html" target="_blank" rel="noopener noreferrer">Get the free desktop app</a> for Windows, Mac or Linux.</p>
+      </details>
+
+      <details id="howto-limits-info" class="card howto-item">
+        <summary>The web version's limits, explained</summary>
+        <p>The web version runs on one small shared server that downloads the video for you, then sends the file to your phone. These limits keep it fast and free for everyone, and they may change (see the <a href="https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5" target="_blank" rel="noopener noreferrer">Terms of Use</a>, section 6). The <a href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/" target="_blank" rel="noopener noreferrer">desktop app</a> has none of them.</p>
+        <ul>
+          <li><strong>Videos up to <span data-limit="maxDurationMinutes">60</span> minutes.</strong> Longer videos take too long to process on a shared server. You'll see a message before anything downloads; use the desktop app for longer videos.</li>
+          <li><strong>Files up to <span data-limit="maxFileSizeMb">500</span> MB.</strong> Your file is kept on our server until you save it, so its size is capped. Too big? Pick a lower quality, or MP3 for audio only: both make much smaller files.</li>
+          <li><strong>Quality up to <span data-limit="maxVideoHeight">1080</span>p.</strong> Higher resolutions make files too large for the web version.</li>
+          <li><strong>Up to <span data-limit="jobsPerHour">10</span> downloads per hour per visitor.</strong> This keeps it fair. If you see "Too many requests", wait a few minutes and try again.</li>
+          <li><strong>Files are deleted after <span data-limit="fileLifetimeMinutes">30</span> minutes.</strong> Save your file within <span data-limit="fileLifetimeMinutes">30</span> minutes of it being ready. After that it's deleted from our server automatically (sooner if the download fails or the server restarts), for your privacy and to free space. Missed it? Just paste the link again.</li>
+        </ul>
       </details>
 
       <details id="howto-safe" class="card howto-item">
@@ -254,6 +267,7 @@
       <a class="trust-badge" href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html" target="_blank" rel="noopener noreferrer"><span class="trust-badge-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v9H4V6Zm-2 11h11v2H2v-2ZM16 11h6v10h-6V11Zm1.5 1.5v6h3v-6h-3ZM2 4v13h1V5h18V4H2Z"/></svg>Also on</span><span class="trust-badge-value">Windows · Mac · Linux</span></a>
     </div>
     <p class="muted small" id="limits"></p>
+    <p class="muted small"><a href="#howto-limits-info" class="open-howto">What these limits mean</a></p>
   </footer>
 </body>
 </html>

@@ -105,6 +105,7 @@ app.MapGet("/api/config", () => Results.Ok(new
     fileLifetimeMinutes = settings.FileLifetimeMinutes,
     sites = MediaUrl.SiteNames,
     jobsPerHour = settings.JobsPerIpPerHour,
+    maxVideoHeight = settings.MaxVideoHeight,
 }));
 
 app.MapPost("/api/info", async (InfoRequest request, YtDlpRunner runner, CancellationToken ct) =>

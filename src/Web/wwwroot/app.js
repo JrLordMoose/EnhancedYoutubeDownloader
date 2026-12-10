@@ -285,12 +285,21 @@
   const shared = new URLSearchParams(location.search).get('url') || new URLSearchParams(location.search).get('text');
   if (shared) { el.url.value = shared; el.form.requestSubmit(); }
 
+  document.querySelectorAll('a.open-howto').forEach((a) => a.addEventListener('click', () => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }));
+
   api('GET', '/api/config').then((c) => {
     limits = c;
     if (c.sites) {
       el.sites.textContent = 'Works with ' + c.sites.join(', ') + '.';
     }
     $('howto-limits').textContent = `Limits: videos up to ${c.maxDurationMinutes} minutes and ${c.maxFileSizeMb} MB, ${c.jobsPerHour || 'a few'} downloads per hour per visitor. Files are deleted from our server ${c.fileLifetimeMinutes} minutes after they're ready.`;
+    document.querySelectorAll('[data-limit]').forEach((n) => {
+      const v = c[n.getAttribute('data-limit')];
+      if (v) n.textContent = v;
+    });
     el.limits.textContent = `Web version limits: videos up to ${c.maxDurationMinutes} minutes and ${c.maxFileSizeMb} MB. Files are deleted from our server after ${c.fileLifetimeMinutes} minutes.`;
   }).catch(() => {});
 })();
