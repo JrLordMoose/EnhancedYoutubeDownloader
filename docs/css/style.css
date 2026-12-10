@@ -3429,3 +3429,5 @@ body.mobile-menu-open {
 .step-content > .btn-stacked + .btn-stacked { margin-top: var(--spacing-md); }
 @media (max-width: 600px) { .step-content > .btn-stacked { width: 100%; } }
 @media (min-width: 601px) { .step-content > .btn-stacked { width: 380px; padding-left: 24px; padding-right: 24px; } }
+/* Mac & Linux menu link: phone menu only (desktop/tablet use Download) */
+@media (min-width: 769px) { .nav-links a.nav-mobile-only { display: none; } }
