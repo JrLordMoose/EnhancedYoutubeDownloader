@@ -3423,3 +3423,9 @@ body.mobile-menu-open {
 .btn-stacked .btn-content { flex-wrap: nowrap; }
 .btn-stacked .btn-main-text { min-width: 0; }
 .btn-stacked .btn-icon { flex-shrink: 0; }
+
+/* Installation step 1: Windows and Mac/Linux buttons, one under the other, same width */
+.step-content > .btn-stacked { display: flex; width: 340px; max-width: 100%; }
+.step-content > .btn-stacked + .btn-stacked { margin-top: var(--spacing-md); }
+@media (max-width: 600px) { .step-content > .btn-stacked { width: 100%; } }
+@media (min-width: 601px) { .step-content > .btn-stacked { width: 380px; padding-left: 24px; padding-right: 24px; } }
