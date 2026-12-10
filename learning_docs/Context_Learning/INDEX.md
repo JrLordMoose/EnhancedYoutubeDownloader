@@ -1,6 +1,6 @@
 # Context Learning Index
 
-**Last Updated**: 2026-12-08 · **Total**: 12 · **Critical**: 6
+**Last Updated**: 2026-12-10 · **Total**: 13 · **Critical**: 6
 
 ---
 
@@ -22,6 +22,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-10 | [Responsive Checks Must Look Past overflow: clip](December%202026/2026-12-10_Context_Session_44.md) | ui | `section { overflow-x: clip }` hides cut-off content from scrollWidth checks. Run the element/clip-parent check at 320–1440 px on every docs page; `min-width: 0` on flex children; buttons must be able to wrap. |
 | 2026-12-08 | [Cross-Platform Builds (Linux/macOS) and WSL Testing](December%202026/2026-12-08_Context_Session_43.md) | build | Tool names via `$(ToolExt)`/`ToolPaths` (yt-dlp.exe is in git); never migrate a non-JSON legacy settings file; bundle libICE/libSM; no Unix .zip on releases; installer test builds = 99.0.0 only. |
 | 2026-12-08 | [GitHub Actions for the 3-OS Build and Release](December%202026/2026-12-08_Context_Session_43b.md) | build | PowerShell `switch` needs `; break`; no `Expand-Archive` under Actions (use ZipFile); `chmod +x` via git + `bash` in workflows; `macos-latest` not `macos-14`; test download scripts in an empty folder. |
 | 2026-12-01 | [Gmail Connector Rewrites Email HTML; Redact Public Screenshots](December%202026/2026-12-01_Context_Session_42.md) | api/process | Use background-color + bgcolor (never `background:`); images only as inline cid attachments from the repo; verify the draft + send a [Preview]. Redact usernames/faces/bookmarks in screenshots. |
@@ -62,6 +63,8 @@
 
 ### UI
 
+- [2026-12-10 — Responsive Checks Must Look Past overflow: clip](December%202026/2026-12-10_Context_Session_44.md)
+  - Overflow check script, 320–1440 px on every page, min-width: 0, wrapping buttons, menu link widths
 - [2026-12-01 — Dialogs That Look Fine in Code but Render Wrong](December%202026/2026-12-01_Context_Session_40.md)
   - Fixed widths, no ScrollViewer in dialog content, Runs on one line, IsDestructive for resets
 - [2026-09-02 - A Visible Dialog Can Still Have a Broken Data Handoff](September%202026/2026-09-02_Context_Session_38.md)

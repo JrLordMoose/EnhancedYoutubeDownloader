@@ -1,6 +1,6 @@
 # Sessions Index
 
-**Last Updated**: 2026-12-08 · **Total Logged Here**: 6
+**Last Updated**: 2026-12-10 · **Total Logged Here**: 7
 
 > Full session history (Sessions 1–37) lives in [`guides-and-instructions/chats/`](../../guides-and-instructions/chats/) and its [SESSION_INDEX.md](../../guides-and-instructions/chats/SESSION_INDEX.md). This index tracks sessions logged through the universal-session-learner workflow.
 
@@ -8,6 +8,7 @@
 
 | Date | # | Title | Status | Summary | Link |
 |---|---|---|---|---|---|
+| 2026-12-10 | 44 | Mac & Linux Download Page, Compact CTAs, Mobile/Tablet Layout Fixes | ✅ Complete | New `docs/download.html` (Mac .dmg ×2, Linux AppImage/.tar.gz, OS detection); Mac/Linux CTAs in hero, download section and install step 1; compact stacked buttons on desktop/tablet; install steps stack on phones; menu fits 769–1440 px; Mac & Linux menu link phone-only; overflow check at 320–1440 px on all pages; prepare-release bumps the new page. | [Session 44](December%202026/2026-12-10_Session_44.md) |
 | 2026-12-08 | 43 | v0.5.0 Released (Windows, macOS, Linux), Web Version Live, Terms v1.3 | ✅ Complete | Web version (src/Web) + terms v1.2 + README coming-soon; email template web block; desktop builds for Linux (AppImage) and macOS (dmg, beta) with notify+download updates, tested in WSLg; docs/site/Notion for 3 platforms; terms v1.3 applied; web app LIVE on Fly.io (enhanced-youtube-downloader-web.fly.dev); Linux size (~160 MB) documented; web button "Save video"; workflow scope granted, CI fixed (FFmpeg unzip, Unix test) and green on Windows/macOS/Linux; **v0.5.0 released** (6 assets, Unix workflow fixed x3); Fly stays on Free plan; release email sent (3 subscribers). | [Session 43](December%202026/2026-12-08_Session_43.md) |
 | 2026-12-01 | 42 | Smart App Control Fix, v0.4.17, Branded Release Emails, Unsubscribe + Audience Ledger | ✅ Complete | Troubleshooting docs/screenshots/app links; v0.4.17 released; numbered hero screenshot; release-email template + Gmail fixes (inline cid hero, background-color); 24h scheduler with screenshot/old-version checks; Unsubscribe form; Drive ledger + Activity Log; v0.4.17 email sent (compose dropped hero → send-via-connector rule, Imgur stripped); final connector test passed; README badges/table/troubleshooting + Notion troubleshooting in sync. | [Session 42](December%202026/2026-12-01_Session_42.md) |
 | 2026-12-01 | 41 | Bulk Downloads, Uninstaller Fixes, Versioned Terms, Required Updates (v0.4.16, v0.4.17) | ✅ Complete | Bulk Download dialog; uninstaller rewrite (optional uninstall shortcut, removes every shortcut, no userprofile crash); Installed apps kept current; Terms of Use + Privacy (Update B) in installer and app with Installer Docs versions; required updates; release helper + agent; v0.4.16 released. Addendum: Smart App Control troubleshooting (docs, screenshots, Notion, app help links) + terms v1.1 in v0.4.17. | [Session 41](December%202026/2026-12-01_Session_41.md) |
@@ -26,6 +27,7 @@ Carried from the most recent session:
 
 1. ~~Workflow files~~: pushed in Session 43 after granting the `workflow` scope.
 1a. Session 43: weekly web redeploy; real-Mac feedback; lawyer review + DMCA agent reminder.
+1b. Session 44: owner to confirm the phone layout after reloading (Safari cache); optional tidy of appended overrides in `docs/css/style.css`.
 2. ~~CLAUDE.md SettingsDialog:406 reference~~: fixed in Session 39.
 3. ~~Stale v0.4.1 comment in docs/index.html~~: fixed in Session 39.
 4. ~~Non-YouTube platforms unverified~~: Session 39 QA verified MP4+MP3 on 9 platforms (Instagram/Reddit/Vimeo need login).
