@@ -24,6 +24,7 @@ return {ov,cl}})()
 - `.btn` is `white-space: nowrap`: any button that can get narrow needs wrapping enabled (keep the icon `flex-shrink: 0`).
 - When adding a menu link, measure the last visible link's right edge at 769–1440 px (the phone menu only starts at 768 px).
 - Phones cache `style.css`: ask the owner to reload before judging a fix from a phone screenshot.
+- Never test the site from `file://` in the Browser pane: it opens as a `data:` URL, so `js/main.js` does not load and localStorage throws. Use the `site` launch config (`python -m http.server 5190 --directory docs`). Keep small must-work handlers (like the announcement bar's close button) inline next to their markup.
 
 ## 🔍 Context
 - **File**: `docs/css/style.css`, `docs/index.html`, `docs/download.html`
