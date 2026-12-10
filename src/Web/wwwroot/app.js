@@ -290,6 +290,24 @@
     if (target && target.tagName === 'DETAILS') target.open = true;
   }));
 
+  // "Learn more" pop-up: easy guide (Help Center) or technical guide (GitHub)
+  const guideDialog = $('guide-dialog');
+  if (guideDialog && typeof guideDialog.showModal === 'function') {
+    let opener = null;
+    document.querySelectorAll('[data-guide-open]').forEach((b) => b.addEventListener('click', () => {
+      opener = b; guideDialog.showModal();
+    }));
+    guideDialog.querySelector('.guide-dialog-close').addEventListener('click', () => guideDialog.close());
+    guideDialog.addEventListener('click', (e) => { if (e.target === guideDialog) guideDialog.close(); });
+    guideDialog.querySelectorAll('.guide-option').forEach((a) => a.addEventListener('click', () => setTimeout(() => guideDialog.close(), 0)));
+    guideDialog.addEventListener('close', () => { if (opener) opener.focus(); });
+  } else if (guideDialog) {
+    // Very old browsers: open the Help Center guide directly
+    document.querySelectorAll('[data-guide-open]').forEach((b) => b.addEventListener('click', () => {
+      window.open(guideDialog.querySelector('.guide-option').href, '_blank', 'noopener');
+    }));
+  }
+
   api('GET', '/api/config').then((c) => {
     limits = c;
     if (c.sites) {

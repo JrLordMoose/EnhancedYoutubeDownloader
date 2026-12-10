@@ -47,6 +47,7 @@
 
     <details class="menu-group">
       <summary>Tutorials &amp; how-to's</summary>
+      <a href="#howto-use" data-close data-open>How to use</a>
       <a href="#howto-iphone" data-close data-open>Download on iPhone or iPad</a>
       <a href="#howto-android" data-close data-open>Download on Android</a>
       <a href="#howto-mp3" data-close data-open>Save audio as MP3</a>
@@ -142,6 +143,18 @@
     <section id="how-to" class="howto">
       <h2>Tutorials &amp; how-to's</h2>
 
+      <details id="howto-use" class="card howto-item">
+        <summary>How to use</summary>
+        <ol>
+          <li>Copy a video link (in the app you're watching: <strong>Share</strong> › <strong>Copy link</strong>).</li>
+          <li>Paste it in the box at the top and tap <strong>Get video</strong>.</li>
+          <li>Choose <strong>MP4</strong> (video) or <strong>MP3</strong> (audio) and a quality, then tap <strong>Download</strong>.</li>
+          <li>When it's ready, tap <strong>Save video</strong>. Save it within 30 minutes, then it's deleted from our server.</li>
+        </ol>
+        <p>Step-by-step pictures for your phone are just below (iPhone, Android, MP3).</p>
+        <button type="button" class="guide-learn-more" data-guide-open aria-haspopup="dialog">Learn more for the web app <span aria-hidden="true">&rarr;</span></button>
+      </details>
+
       <details id="howto-iphone" class="card howto-item">
         <summary>Download on iPhone or iPad</summary>
         <ol>
@@ -234,6 +247,25 @@
         <p class="muted small">Still stuck? See the <a href="https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703" target="_blank" rel="noopener noreferrer">Troubleshooting FAQ</a> or <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform" target="_blank" rel="noopener noreferrer">report a problem</a>.</p>
       </details>
     </section>
+
+    <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-dialog-title">
+      <div class="guide-dialog-inner">
+        <button type="button" class="guide-dialog-close" aria-label="Close">&times;</button>
+        <p class="guide-dialog-eyebrow">Install &amp; help guides</p>
+        <h3 id="guide-dialog-title">Web app guides</h3>
+        <p class="guide-dialog-intro">Pick the guide that suits you. It opens in a new tab.</p>
+        <div class="guide-dialog-options">
+          <a class="guide-option" href="https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083" target="_blank" rel="noopener">
+            <span class="guide-option-icon" aria-hidden="true">📘</span>
+            <span class="guide-option-text"><strong>Easy step-by-step guide</strong><span>Plain language, no tech words. In our Help Center.</span></span>
+          </a>
+          <a class="guide-option" href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/web.md" target="_blank" rel="noopener">
+            <span class="guide-option-icon" aria-hidden="true">🛠️</span>
+            <span class="guide-option-text"><strong>Technical guide</strong><span>Supported sites, limits explained, privacy and running your own copy. On GitHub.</span></span>
+          </a>
+        </div>
+      </div>
+    </dialog>
 
     <section class="card promo">
       <h2>Have a computer?</h2>
