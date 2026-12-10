@@ -3758,3 +3758,30 @@ body.mobile-menu-open {
 .platform-buttons .btn.is-your-mac .btn-subtitle::after { content: " | your Mac"; font-weight: 700; }
 .nav-brand-title { letter-spacing: -0.02em; }
 @media (max-width: 360px) { .nav-brand h1, .nav-brand-title { font-size: 0.92rem; } }
+
+/* Download Options: instructions folded into a dropdown under each button */
+.platform-details {
+    margin-top: auto;
+    border-top: 1px solid var(--glass-border);
+    padding-top: var(--spacing-md);
+}
+.platform-details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-weight: 700; font-size: 0.95rem; color: var(--text-primary);
+    padding: 10px 14px; border-radius: var(--radius-md, 10px);
+    background: var(--bg-tertiary);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.platform-details summary::-webkit-details-marker { display: none; }
+.platform-details summary::after {
+    content: "+"; font-size: 1.3rem; line-height: 1; color: var(--primary); transition: transform 0.2s ease;
+}
+.platform-details[open] summary::after { transform: rotate(45deg); }
+.platform-details summary:hover { color: var(--primary); }
+.platform-details summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.platform-details-body { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-md) 4px 0; }
+.platform-card--web .platform-details summary::after { color: #a78bfa; }
+.platform-grid { align-items: start; }
+.platform-details { margin-top: 0; }
