@@ -327,9 +327,10 @@
                 </button>
                 <div class="nav-links">
                     <a href="#features" aria-label="View features of Enhanced YouTube Downloader">Features</a>
-                    <a href="#installation" aria-label="View installation instructions">Installation</a>
-                    <a href="#screenshots" aria-label="View application screenshots">Screenshots</a>
+                    <a class="nav-optional" href="#installation" aria-label="View installation instructions">Installation</a>
+                    <a class="nav-optional" href="#screenshots" aria-label="View application screenshots">Screenshots</a>
                     <a href="#download" aria-label="Download Enhanced YouTube Downloader">Download</a>
+                    <a href="download.html" aria-label="Download for Mac or Linux">Mac &amp; Linux</a>
                     <a href="#faq" aria-label="View frequently asked questions">FAQ</a>
                     <a href="https://enhanced-youtube-downloader-web.fly.dev/" target="_blank" rel="noopener" aria-label="Open the web version on your phone">📱 Web app</a>
                     <a href="blog.html" aria-label="Read blog and updates">Blog</a>
@@ -355,6 +356,15 @@
                         </span>
                         <span class="btn-subtitle">v0.5.0 | Windows 10/11 | Free & Open Source</span>
                     </a>
+                    <a href="download.html" class="btn btn-primary btn-large btn-stacked" aria-label="Download Enhanced YouTube Downloader for Mac or Linux">
+                        <span class="btn-content">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
+                            </svg>
+                            <span class="btn-main-text">DOWNLOAD FOR MAC OR LINUX</span>
+                        </span>
+                        <span class="btn-subtitle">v0.5.0 | macOS &amp; Linux (beta) | Free &amp; Open Source</span>
+                    </a>
                     <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="View Enhanced YouTube Downloader source code on GitHub">
                         <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
@@ -367,13 +377,6 @@
                         <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z" />
                     </svg>
                     Latest Release: v0.5.0 | Windows 10/11 | .NET 9.0 Runtime Included
-                </p>
-                <p class="hero-platforms">
-                    Also for:
-                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest" target="_blank" rel="noopener">macOS (beta)</a> ·
-                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest" target="_blank" rel="noopener">Linux (beta, ~160 MB)</a>
-                    <span class="hero-platforms-note">from v0.5.0</span> ·
-                    <a href="#download">all downloads</a>
                 </p>
                 <p class="hero-platforms">
                     📱 No computer? <a href="https://enhanced-youtube-downloader-web.fly.dev/" target="_blank" rel="noopener"><strong>Use it on your phone</strong></a>: the free web version, nothing to install.
@@ -739,21 +742,20 @@
                         Download Installer
                         <span class="btn-subtitle">93 MB | Windows 10/11 | Self-Contained</span>
                     </a>
+                    <a href="download.html" class="btn btn-primary btn-large btn-mac-linux">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
+                        </svg>
+                        Download for Mac or Linux
+                        <span class="btn-subtitle">macOS .dmg (Apple Silicon &amp; Intel) | Linux AppImage | beta</span>
+                    </a>
                     <div class="download-platforms" aria-label="Other systems">
                         <a href="https://enhanced-youtube-downloader-web.fly.dev/" class="btn btn-secondary" target="_blank" rel="noopener">
                             📱 Web version
                             <span class="btn-subtitle">Phones &amp; any browser | MP4 / MP3 | no install</span>
                         </a>
-                        <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest" class="btn btn-secondary" target="_blank" rel="noopener">
-                            macOS (beta)
-                            <span class="btn-subtitle">.dmg | Apple Silicon &amp; Intel | from v0.5.0</span>
-                        </a>
-                        <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest" class="btn btn-secondary" target="_blank" rel="noopener">
-                            Linux (beta)
-                            <span class="btn-subtitle">.AppImage | x64 | ~160 MB | from v0.5.0</span>
-                        </a>
                     </div>
-                    <p class="download-alt">macOS: first launch, open <strong>System Settings › Privacy &amp; Security › Open Anyway</strong> (the app isn't notarized yet). Linux: the download is larger (about 160 MB, 340 MB unpacked) because it bundles .NET, yt-dlp and FFmpeg; make the AppImage executable (<code>chmod +x</code>), then open it. <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader#macos-beta" target="_blank" rel="noopener">Full steps</a></p>
+                    <p class="download-alt">Mac or Linux? <a href="download.html">The Mac &amp; Linux page</a> has the right file for your system and the first-launch steps.</p>
                     <p class="download-alt">
                         <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" target="_blank">View all releases</a> |
                         <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.5.0" target="_blank">Release notes</a> |
@@ -1018,6 +1020,7 @@
                 <div class="footer-section">
                     <h4>Links</h4>
                     <ul>
+                        <li><a href="download.html">Download for Mac or Linux</a></li>
                         <li><a href="blog.html">Blog & Updates</a></li>
                         <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
                         <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>

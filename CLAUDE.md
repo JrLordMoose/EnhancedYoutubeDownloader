@@ -65,6 +65,7 @@ The build-installer.ps1 script creates BOTH files automatically. YOU MUST UPLOAD
    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/vX.X.X/EnhancedYoutubeDownloader-Setup-vX.X.X.exe" class="btn btn-primary btn-large">
    ```
    - ⚠️ **MUST update BOTH buttons** or users will download old version!
+   - **`docs/download.html`** (Mac & Linux page, since v0.5.0): every .dmg/AppImage/tar.gz link carries the version. `prepare-release.py bump` updates it.
    - Landing page is the main entry point for new users
    - Direct download links provide better UX than redirecting to releases page
 
