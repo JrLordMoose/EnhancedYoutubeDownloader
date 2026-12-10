@@ -3579,3 +3579,14 @@ body.mobile-menu-open {
     padding: 0 0 2px;
 }
 .promo-close:hover, .promo-close:focus-visible { background: rgba(249, 168, 37, 0.25); border-color: var(--primary); outline: none; }
+/* Announcement bar: purple so it stands apart from the dark/yellow page */
+.promo-bar {
+    background: linear-gradient(90deg, #3b0764 0%, #6d28d9 50%, #3b0764 100%);
+    border-bottom: 1px solid rgba(196, 181, 253, 0.45);
+    box-shadow: 0 2px 18px rgba(124, 58, 237, 0.35);
+}
+.promo-text { color: rgba(255, 255, 255, 0.88); }
+.promo-link { color: #FFD54F; }
+.promo-link:hover { border-bottom-color: #FFD54F; }
+.promo-close { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); }
+.promo-close:hover, .promo-close:focus-visible { background: rgba(255, 255, 255, 0.28); border-color: #fff; }
