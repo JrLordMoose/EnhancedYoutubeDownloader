@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Options: Windows, Mac, Linux and Web - Enhanced YouTube Downloader</title>
+    <meta name="description" content="Download Enhanced YouTube Downloader v0.5.0 for Windows (installer), macOS (Apple Silicon and Intel .dmg) or Linux (AppImage), or use the free web app on any phone. Free and open source.">
+    <link rel="canonical" href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html">
+    <meta property="og:title" content="Download Options - Enhanced YouTube Downloader">
+    <meta property="og:description" content="Windows, macOS, Linux or the web app: every way to get Enhanced YouTube Downloader v0.5.0. Free and open source.">
+    <meta property="og:image" content="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/images/ytd-main-app-screenshot%281%29.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Web app announcement (dismissible, remembered in localStorage) -->
+    <div class="promo-bar" id="promo-bar" role="region" aria-label="Announcement">
+        <div class="promo-bar-inner">
+            <span class="promo-badge">New</span>
+            <p class="promo-text"><strong>The web app is here.</strong><span class="promo-long"> Save videos as MP4 or MP3 right from your phone's browser, nothing to install.</span></p>
+            <a class="promo-link" href="https://enhanced-youtube-downloader-web.fly.dev/" target="_blank" rel="noopener">Try it free <span aria-hidden="true">→</span></a>
+            <button type="button" class="promo-close" aria-label="Dismiss announcement">&times;</button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var bar = document.getElementById('promo-bar');
+            if (!bar) return;
+            try { if (localStorage.getItem('eyd-promo-webapp') === 'dismissed') { bar.remove(); return; } } catch (e) {}
+            bar.querySelector('.promo-close').addEventListener('click', function () {
+                try { localStorage.setItem('eyd-promo-webapp', 'dismissed'); } catch (e) {}
+                bar.classList.add('is-closing');
+                setTimeout(function () { bar.remove(); }, 300);
+            });
+        })();
+    </script>
+    <!-- Navigation (same as the landing page; Download points to this page here) -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <a href="index.html" class="nav-brand-link" aria-label="Back to the home page"><h1>Enhanced YouTube Downloader</h1></a>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="nav-toggle-icon"></span>
+                </button>
+                <div class="nav-links">
+                    <a href="index.html#features">Features</a>
+                    <a class="nav-optional" href="index.html#installation">Installation</a>
+                    <a class="nav-optional" href="index.html#screenshots">Screenshots</a>
+                    <a href="downloads.html" class="active nav-desktop-only" aria-current="page">Download</a>
+                    <a class="nav-mobile-only active" href="downloads.html" aria-current="page">Download options</a>
+                    <a class="nav-optional-sm" href="index.html#faq">FAQ</a>
+                    <a href="https://enhanced-youtube-downloader-web.fly.dev/" target="_blank" rel="noopener" aria-label="Open the web version on your phone">📱 Web app</a>
+                    <a class="nav-optional-sm" href="blog.html">Blog</a>
+                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="platform-hero">
+            <div class="container">
+                <p class="platform-eyebrow">v0.5.0 · Free &amp; Open Source</p>
+                <h2 class="section-title">Download Options</h2>
+                <p class="section-subtitle">Pick your system. The desktop app is the same on Windows, Mac and Linux: YouTube, TikTok, X and 1,800+ sites, MP4 or MP3, playlists and burned-in subtitles. On a phone? Use the web app, nothing to install.</p>
+                <nav class="platform-jump" aria-label="Jump to a platform">
+                    <a href="#windows">Windows</a>
+                    <a href="#mac">macOS <span>beta</span></a>
+                    <a href="#linux">Linux <span>beta</span></a>
+                    <a href="#web">📱 Web app</a>
+                </nav>
+            </div>
+        </section>
+
+        <section class="platform-downloads" id="mac-linux">
+            <div class="container">
+                <div class="platform-grid">
+                    <!-- Windows -->
+                    <article class="platform-card" id="windows" data-os="windows">
+                        <span class="platform-badge" hidden>Recommended for you</span>
+                        <div class="platform-head">
+                            <svg class="platform-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3,12V6.75L9,5.43V11.91L3,12M20,3V11.75L10,11.9V5.21L20,3M3,13L9,13.09V19.9L3,18.75V13M20,13.25V22L10,20.09V13.1L20,13.25Z" /></svg>
+                            <div>
+                                <h3>Windows</h3>
+                                <p class="platform-meta">Windows 10 or 11 · 64-bit · installer (.exe)</p>
+                            </div>
+                        </div>
+                        <div class="platform-buttons">
+                            <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-Setup-v0.5.0.exe" class="btn btn-primary btn-large btn-stacked" rel="nofollow" aria-label="Download the v0.5.0 installer for Windows">
+                                <span class="btn-content">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" /></svg>
+                                    <span class="btn-main-text">DOWNLOAD FOR WINDOWS</span>
+                                </span>
+                                <span class="btn-subtitle">Installer | v0.5.0 | 93 MB</span>
+                            </a>
+                        </div>
+                        <p class="platform-hint"><strong>Everything included:</strong> .NET, yt-dlp and FFmpeg come with the installer, no admin rights needed. The app updates itself when a new version is out.</p>
+                        <ol class="platform-steps">
+                            <li>Run the installer and follow the steps (desktop shortcut optional).</li>
+                            <li>“Windows protected your PC”? Click <strong>More info › Run anyway</strong>. Edge says “isn't commonly downloaded”? Open Downloads (<strong>Ctrl + J</strong>) › ⋯ › <strong>Keep</strong>.</li>
+                            <li>Smart App Control blocked it? It has no Run anyway button: see <a href="index.html#installation">the installation steps</a> for the fix.</li>
+                        </ol>
+                    </article>
+
+                    <!-- macOS -->
+                    <article class="platform-card" id="mac" data-os="mac">
+                        <span class="platform-badge" hidden>Recommended for you</span>
+                        <div class="platform-head">
+                            <svg class="platform-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z" />
+                            </svg>
+                            <div>
+                                <h3>macOS</h3>
+                                <p class="platform-meta">macOS 12 or newer · .dmg</p>
+                            </div>
+                        </div>
+                        <div class="platform-buttons">
+                            <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-0.5.0-macos-arm64.dmg" class="btn btn-primary btn-large btn-stacked" rel="nofollow" aria-label="Download v0.5.0 for Mac with Apple Silicon">
+                                <span class="btn-content">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" /></svg>
+                                    <span class="btn-main-text">DOWNLOAD FOR MAC</span>
+                                </span>
+                                <span class="btn-subtitle">Apple Silicon (M1–M4) | v0.5.0 | about 115 MB</span>
+                            </a>
+                            <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-0.5.0-macos-x64.dmg" class="btn btn-primary btn-large btn-stacked" rel="nofollow" aria-label="Download v0.5.0 for Mac with an Intel processor">
+                                <span class="btn-content">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" /></svg>
+                                    <span class="btn-main-text">DOWNLOAD FOR INTEL MAC</span>
+                                </span>
+                                <span class="btn-subtitle">Intel processor | v0.5.0 | about 125 MB</span>
+                            </a>
+                        </div>
+                        <p class="platform-hint">Not sure which Mac you have? Apple menu › <strong>About This Mac</strong>: “Chip Apple M…” means Apple Silicon, “Processor Intel” means Intel.</p>
+                        <ol class="platform-steps">
+                            <li>Open the .dmg and drag <strong>Enhanced YouTube Downloader</strong> into <strong>Applications</strong>.</li>
+                            <li>First launch only: macOS says it “could not verify” the app (it isn't notarized by Apple yet). Click <strong>Done</strong>, then <strong>System Settings › Privacy &amp; Security › Open Anyway</strong>.</li>
+                            <li>The app tells you when a new version is out and opens the download for you.</li>
+                        </ol>
+                    </article>
+
+                    <!-- Linux -->
+                    <article class="platform-card" id="linux" data-os="linux">
+                        <span class="platform-badge" hidden>Recommended for you</span>
+                        <div class="platform-head">
+                            <svg class="platform-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M14.62,8.35C14.2,8.63 12.87,9.39 12.67,9.54C12.28,9.85 11.92,9.83 11.53,9.53C11.33,9.37 10,8.61 9.58,8.34C9.1,8.03 9.13,7.64 9.66,7.42C11.3,6.73 12.94,6.78 14.57,7.45C15.06,7.66 15.08,8.05 14.62,8.35M21.84,15.63C20.91,13.54 19.64,11.64 18,9.97C17.47,9.42 17.14,8.8 16.94,8.09C16.84,7.76 16.77,7.42 16.7,7.08C16.5,6.2 16.41,5.3 16,4.47C15.27,2.89 14,2.07 12.16,2C10.35,2.05 9,2.81 8.21,4.4C8,4.83 7.85,5.28 7.75,5.74C7.58,6.5 7.43,7.29 7.25,8.06C7.1,8.71 6.8,9.27 6.29,9.77C4.68,11.37 3.39,13.23 2.39,15.29C2.27,15.5 2.19,15.76 2.08,16C1.88,16.5 2.12,16.88 2.65,16.93C3.17,17 3.65,16.81 4.09,16.55C4.29,16.42 4.5,16.29 4.71,16.17C4.88,16.08 5,16.12 5.06,16.31C5.18,16.66 5.33,17 5.5,17.32C5.92,18.15 6.46,18.89 7.18,19.47C7.27,19.54 7.35,19.63 7.42,19.72C7.69,20.06 7.7,20.27 7.41,20.59C7.06,21 7.21,21.25 7.7,21.36C8.16,21.46 8.63,21.5 9.1,21.47C9.85,21.42 10.5,21.13 11,20.56C11.26,20.27 11.57,20.12 12,20.13C12.44,20.14 12.74,20.29 13,20.57C13.5,21.12 14.15,21.4 14.89,21.46C15.37,21.5 15.84,21.47 16.31,21.37C16.81,21.25 16.95,21 16.6,20.6C16.31,20.27 16.32,20.06 16.6,19.72C16.66,19.64 16.74,19.56 16.82,19.5C17.55,18.93 18.09,18.2 18.5,17.37C18.67,17.04 18.82,16.7 18.94,16.35C19,16.14 19.14,16.09 19.32,16.19C19.53,16.31 19.73,16.44 19.93,16.57C20.36,16.83 20.83,17 21.35,16.95C21.88,16.89 22.13,16.5 21.92,16C21.89,15.88 21.87,15.75 21.84,15.63Z" />
+                            </svg>
+                            <div>
+                                <h3>Linux</h3>
+                                <p class="platform-meta">x64 · Ubuntu 22.04+, Debian 12+, Fedora, Mint, Arch</p>
+                            </div>
+                        </div>
+                        <div class="platform-buttons">
+                            <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-0.5.0-linux-x64.AppImage" class="btn btn-primary btn-large btn-stacked" rel="nofollow" aria-label="Download v0.5.0 for Linux as an AppImage">
+                                <span class="btn-content">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" /></svg>
+                                    <span class="btn-main-text">DOWNLOAD FOR LINUX</span>
+                                </span>
+                                <span class="btn-subtitle">AppImage | v0.5.0 | about 150 MB</span>
+                            </a>
+                            <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-0.5.0-linux-x64.tar.gz" class="btn btn-secondary btn-stacked" rel="nofollow" aria-label="Download v0.5.0 for Linux as a tar.gz archive">
+                                <span class="btn-main-text">.tar.gz instead</span>
+                                <span class="btn-subtitle">If the AppImage won't start | about 160 MB</span>
+                            </a>
+                        </div>
+                        <p class="platform-hint"><strong>Why so big?</strong> It carries its own .NET, yt-dlp and FFmpeg so it runs on any distribution without installing anything (about 340 MB unpacked).</p>
+                        <ol class="platform-steps">
+                            <li>Make it executable: right-click › <strong>Properties › Permissions › Allow executing file as program</strong>, or <code>chmod +x EnhancedYoutubeDownloader-*.AppImage</code>.</li>
+                            <li>Double-click it. Nothing happens on Ubuntu? Install FUSE 2: <code>sudo apt install libfuse2</code> (24.04: <code>libfuse2t64</code>), or use the .tar.gz.</li>
+                            <li>The app tells you when a new version is out and opens the download for you.</li>
+                        </ol>
+                    </article>
+                    <!-- Web app -->
+                    <article class="platform-card platform-card--web" id="web" data-os="mobile">
+                        <span class="platform-badge" hidden>Recommended for you</span>
+                        <div class="platform-head">
+                            <svg class="platform-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z" /></svg>
+                            <div>
+                                <h3>Web app</h3>
+                                <p class="platform-meta">iPhone, iPad, Android or any browser · nothing to install</p>
+                            </div>
+                        </div>
+                        <div class="platform-buttons">
+                            <a href="https://enhanced-youtube-downloader-web.fly.dev/" class="btn btn-primary btn-large btn-stacked" target="_blank" rel="noopener" aria-label="Open the free web app (opens in a new tab)">
+                                <span class="btn-content">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z" /></svg>
+                                    <span class="btn-main-text">OPEN THE WEB APP</span>
+                                </span>
+                                <span class="btn-subtitle">Free | Any phone or browser | No install</span>
+                            </a>
+                        </div>
+                        <p class="platform-hint"><strong>For quick saves:</strong> one video at a time, up to 60 minutes and 1080p. For playlists, long videos and burned-in subtitles, use the desktop app.</p>
+                        <ol class="platform-steps">
+                            <li>Copy a video link (Share › <strong>Copy link</strong> in YouTube, TikTok, Instagram, X…) and paste it.</li>
+                            <li>Pick <strong>MP4</strong> video or <strong>MP3</strong> audio and the quality, then save. On iPhone the file goes to <strong>Files › Downloads</strong>.</li>
+                            <li>Android: add it to your Home screen and it shows up in the <strong>Share</strong> menu of other apps.</li>
+                        </ol>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <script>
+            // Put the visitor's system first and mark it "Recommended for you".
+            // downloads.html#mac-linux (from the "Mac or Linux" buttons) puts macOS and Linux first.
+            (function () {
+                var grid = document.querySelector('.platform-grid');
+                if (!grid) return;
+                var nav = navigator.userAgent || '';
+                var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || nav;
+                var touchMac = /mac/i.test(plat) && navigator.maxTouchPoints > 1; // iPadOS reports "Mac"
+                var os = /android|iphone|ipad|ipod/i.test(nav) || touchMac ? 'mobile'
+                       : /win/i.test(plat) ? 'windows'
+                       : /mac/i.test(plat) ? 'mac'
+                       : /cros/i.test(nav) ? 'mobile' // Chromebook: the web app works without setting up Linux
+                       : /linux|x11/i.test(plat) ? 'linux' : null;
+                var hash = location.hash.replace('#', '');
+                var order = ['windows', 'mac', 'linux', 'web'];
+                var idFor = { windows: 'windows', mac: 'mac', linux: 'linux', mobile: 'web' };
+                var rec = os ? idFor[os] : null;
+                if (hash === 'mac-linux') {
+                    order = rec === 'linux' ? ['linux', 'mac', 'windows', 'web'] : ['mac', 'linux', 'windows', 'web'];
+                    if (rec !== 'mac' && rec !== 'linux') rec = null;
+                } else if (rec && !hash) {
+                    order = [rec].concat(order.filter(function (id) { return id !== rec; }));
+                }
+                order.forEach(function (id) { var el = document.getElementById(id); if (el) grid.appendChild(el); });
+                // Mac: guess Apple Silicon or Intel from the graphics chip name (best effort; browsers may hide it).
+                if (os === 'mac') {
+                    try {
+                        var gl = document.createElement('canvas').getContext('webgl');
+                        var dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+                        var gpu = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '';
+                        var chip = /apple m\d/i.test(gpu) ? 'arm64' : /intel|amd|radeon|nvidia/i.test(gpu) ? 'x64' : null;
+                        if (chip) {
+                            var btn = document.querySelector('#mac a[href*="macos-' + chip + '"]');
+                            if (btn) btn.classList.add('is-your-mac');
+                        }
+                    } catch (e) {}
+                }
+                if (rec) {
+                    var card = document.getElementById(rec);
+                    card.classList.add('is-recommended');
+                    card.querySelector('.platform-badge').hidden = false;
+                }
+            })();
+        </script>
+        <section class="platform-compare" aria-labelledby="compare-title">
+            <div class="container">
+                <h2 id="compare-title" class="platform-compare-title">Desktop app or web app?</h2>
+                <div class="compare-table-wrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Desktop app<span>Windows, Mac, Linux</span></th><th scope="col">Web app<span>Phones &amp; browsers</span></th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">MP4 video and MP3 audio</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+                            <tr><th scope="row">YouTube, TikTok, Instagram, X, Facebook</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+                            <tr><th scope="row">Works on iPhone, iPad and Android</th><td class="no">–</td><td class="yes">✓</td></tr>
+                            <tr><th scope="row">Nothing to install</th><td class="no">–</td><td class="yes">✓</td></tr>
+                            <tr><th scope="row">Playlists and whole channels</th><td class="yes">✓</td><td class="no">–</td></tr>
+                            <tr><th scope="row">Long videos, highest quality available</th><td class="yes">✓</td><td class="part">Up to 60 min, 1080p</td></tr>
+                            <tr><th scope="row">Burned-in subtitles, queue, pause and resume</th><td class="yes">✓</td><td class="no">–</td></tr>
+                            <tr><th scope="row">1,800+ sites</th><td class="yes">✓</td><td class="part">Popular sites</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="download-alt">
+                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.5.0" target="_blank" rel="noopener">Release notes</a> |
+                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" target="_blank" rel="noopener">All releases</a> |
+                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/TROUBLESHOOTING.md" target="_blank" rel="noopener">Troubleshooting</a> |
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform" target="_blank" rel="noopener">🐞 Report a bug</a> |
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform" target="_blank" rel="noopener">📬 Get new-release emails</a>
+                </p>
+                <p class="download-alt">macOS and Linux are in beta: built and tested automatically, not yet on a real Mac. If something doesn't work, the bug form helps us fix it fast.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-legal"><a href="index.html">Home</a> &middot; <a href="https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5" target="_blank" rel="noopener noreferrer">Terms of Use</a> &middot; <a href="https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9" target="_blank" rel="noopener noreferrer">Privacy Policy</a> &middot; <a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2" target="_blank" rel="noopener noreferrer">Help Center</a></p>
+                <p>&copy; 2025&ndash;2026 Enhanced YouTube Downloader. Open-source software under MIT License.</p>
+                <p>Designed in partnership with <a href="https://www.thiinkmediagraphics.com/" target="_blank" rel="noopener noreferrer">Thiink Media Graphics</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

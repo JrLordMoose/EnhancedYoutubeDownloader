@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "JrLordMoose/EnhancedYoutubeDownloader"
-VERSION_FILES = ["Directory.Build.props", "setup.iss", "build-installer.ps1", "README.md", "docs/index.html", "docs/download.html"]
+VERSION_FILES = ["Directory.Build.props", "setup.iss", "build-installer.ps1", "README.md", "docs/index.html", "docs/downloads.html"]
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 

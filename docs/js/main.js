@@ -83,7 +83,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const downloadButtons = document.querySelectorAll('a[href*="releases/download"]');
     downloadButtons.forEach(button => {
         button.addEventListener('click', function() {
-            console.log('Download initiated:', this.href);
             // Add analytics tracking here if needed
         });
     });
@@ -105,38 +104,22 @@ document.addEventListener('DOMContentLoaded', function() {
     const navToggle = document.querySelector('.nav-toggle');
     const navMenu = document.querySelector('.nav-links');
     const nav = document.querySelector('.nav');
-
-    console.log('Hamburger menu init:', { navToggle, navMenu, nav });
-
     if (navToggle && navMenu) {
-        console.log('Attaching click handler to hamburger menu');
-
         // Toggle menu function
         let menuToggling = false;
         function toggleMenu(e) {
             if (menuToggling) return; // Prevent double-firing
             menuToggling = true;
-
-            console.log('Hamburger triggered!', e.type);
             e.preventDefault();
             e.stopPropagation();
             const isActive = navMenu.classList.toggle('active');
             navToggle.classList.toggle('active');
             navToggle.setAttribute('aria-expanded', isActive);
-            console.log('Menu active state:', isActive);
-            console.log('Menu classes:', navMenu.className);
-            console.log('Menu display:', window.getComputedStyle(navMenu).display);
-            console.log('Menu position:', window.getComputedStyle(navMenu).position);
-
             setTimeout(() => { menuToggling = false; }, 300); // Reset after animation
         }
 
-        // Use touchstart for mobile (fires first), with click as fallback for desktop
-        if ('ontouchstart' in window) {
-            navToggle.addEventListener('touchstart', toggleMenu, { passive: false });
-        } else {
-            navToggle.addEventListener('click', toggleMenu);
-        }
+        // Click works for mouse, touch and keyboard (touch-only listeners broke mouse clicks on touchscreen laptops)
+        navToggle.addEventListener('click', toggleMenu);
 
         // Close menu when clicking outside (with delay to prevent immediate close)
         document.addEventListener('click', function(e) {
@@ -246,10 +229,8 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('load', function() {
         const loadTime = window.performance.timing.domContentLoadedEventEnd -
                         window.performance.timing.navigationStart;
-        console.log('Page load time:', loadTime + 'ms');
     });
 
     // Initialize
-    console.log('Enhanced YouTube Downloader - Landing Page Initialized');
 });
 

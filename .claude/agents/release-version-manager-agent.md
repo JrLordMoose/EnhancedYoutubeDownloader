@@ -14,7 +14,7 @@ uploaded, signed or published until the owner says so in chat for THIS release (
 | Item | Value |
 |---|---|
 | Version source of truth | `Directory.Build.props` `<Version>` |
-| Other version locations | `setup.iss` (`MyAppVersion`), `build-installer.ps1` (`$Version`), `README.md` (download links), `docs/index.html` (all download buttons + JSON-LD), `docs/download.html` (Mac & Linux page). All bumped by `scripts/prepare-release.py bump`. Settings › About reads the assembly version. The analyzer also lists `CLAUDE.md`; that's only a heading ("since v0.4.16"), so never bump it. |
+| Other version locations | `setup.iss` (`MyAppVersion`), `build-installer.ps1` (`$Version`), `README.md` (download links), `docs/index.html` (all download buttons + JSON-LD), `docs/downloads.html` (Download Options page; `download.html` is a version-less redirect). All bumped by `scripts/prepare-release.py bump`. Settings › About reads the assembly version. The analyzer also lists `CLAUDE.md`; that's only a heading ("since v0.4.16"), so never bump it. |
 | Build command | `.\build-installer.ps1 -Version "X.Y.Z"` (reads `Installer Docs\terms.json`, runs `scripts/build-terms.py`, passes `/DTermsVersion` `/DTermsDate` to ISCC) |
 | Release artifacts (exact names) | `release/EnhancedYoutubeDownloader-Setup-vX.Y.Z.exe` (~85 MB) and `release/EnhancedYoutubeDownloader-X.Y.Z.zip` (~110 MB, Onova asset pattern `EnhancedYoutubeDownloader-*.zip`), plus `release/release-notes-vX.Y.Z.md` (body, not an asset) |
 | Update feed / hosting | GitHub Releases, `JrLordMoose/EnhancedYoutubeDownloader` (Onova `GithubPackageResolver`, unauthenticated GitHub API) |

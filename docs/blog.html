@@ -45,28 +45,27 @@
             });
         })();
     </script>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo" aria-label="Return to homepage">
-                <span class="logo-text">Enhanced Video Downloader</span>
-            </a>
-
-            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <div class="nav-links">
-                <a href="index.html#features" aria-label="View features of Enhanced YouTube Downloader">Features</a>
-                <a class="nav-optional" href="index.html#installation" aria-label="View installation instructions">Installation</a>
-                <a class="nav-optional" href="index.html#screenshots" aria-label="View application screenshots">Screenshots</a>
-                <a href="index.html#download" aria-label="Download Enhanced YouTube Downloader">Download</a>
-                    <a class="nav-mobile-only" href="download.html" aria-label="Download for Mac or Linux">Mac &amp; Linux</a>
-                <a class="nav-optional-sm" href="index.html#faq" aria-label="View frequently asked questions">FAQ</a>
-                <a class="nav-optional-sm" href="blog.html" class="active" aria-label="Read blog and updates" aria-current="page">Blog</a>
-                <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" target="_blank" rel="noopener noreferrer" aria-label="View source code on GitHub">GitHub</a>
+    <!-- Navigation (same as the landing page) -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <a href="index.html" class="nav-brand-link" aria-label="Back to the home page"><span class="nav-brand-title">Enhanced YouTube Downloader</span></a>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="nav-toggle-icon"></span>
+                </button>
+                <div class="nav-links">
+                    <a href="index.html#features" aria-label="View features of Enhanced YouTube Downloader">Features</a>
+                    <a class="nav-optional" href="index.html#installation" aria-label="View installation instructions">Installation</a>
+                    <a class="nav-optional" href="index.html#screenshots" aria-label="View application screenshots">Screenshots</a>
+                    <a class="nav-desktop-only" href="index.html#download" aria-label="Download Enhanced YouTube Downloader">Download</a>
+                    <a class="nav-mobile-only" href="downloads.html">Download options</a>
+                    <a class="nav-optional-sm" href="index.html#faq" aria-label="View frequently asked questions">FAQ</a>
+                    <a href="https://enhanced-youtube-downloader-web.fly.dev/" target="_blank" rel="noopener" aria-label="Open the web version on your phone">📱 Web app</a>
+                    <a class="nav-optional-sm active" href="blog.html" aria-current="page">Blog</a>
+                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" target="_blank" rel="noopener noreferrer" aria-label="View source code on GitHub">GitHub</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -84,10 +83,71 @@
     <!-- Blog Posts Grid -->
     <section class="section" style="padding: 60px 0;">
         <div class="container">
+            <!-- v0.5.0 Release -->
+            <article class="blog-post-card" id="v0-5-0">
+                <div class="blog-post-header">
+                    <span class="badge-new">NEW</span>
+                    <h2 class="blog-post-title">Version 0.5.0: macOS &amp; Linux (beta) and the web app</h2>
+                    <p class="blog-post-meta">Released: December 8, 2026</p>
+                </div>
+                <div class="blog-post-content">
+                    <p>Enhanced YouTube Downloader now runs on <strong>Windows, macOS and Linux</strong>, and there's a free <strong>web app</strong> for your phone or any browser.</p>
+                    <h3>What's New</h3>
+                    <ul>
+                        <li><strong>🍎 macOS and 🐧 Linux (beta)</strong>: a .dmg for Apple Silicon or Intel Macs, and a Linux AppImage (or .tar.gz)</li>
+                        <li><strong>📱 Web app</strong>: save videos as MP4 or MP3 from your phone or any browser, nothing to install</li>
+                        <li><strong>🔄 Updates on Mac and Linux</strong>: the update window opens the right download for your system</li>
+                        <li><strong>🧪 Built and tested automatically</strong> on Windows, macOS and Linux</li>
+                        <li><strong>📜 Terms of Use and Privacy Policy v1.3</strong>: they now cover the web app and the macOS/Linux versions; you're asked to accept once</li>
+                    </ul>
+                    <div class="blog-post-actions">
+                        <a href="downloads.html" class="btn btn-primary">See all download options</a>
+                        <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.5.0" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Release notes</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- v0.4.17 Release -->
+            <article class="blog-post-card" id="v0-4-17">
+                <div class="blog-post-header">
+                    <h2 class="blog-post-title">Version 0.4.17: Troubleshooting help</h2>
+                    <p class="blog-post-meta">Released: December 1, 2026</p>
+                </div>
+                <div class="blog-post-content">
+                    <ul>
+                        <li>New Troubleshooting buttons in the Tutorial window, plus Help Center, Troubleshooting and Report a bug links in Settings › About</li>
+                        <li>Installer blocked by Windows 11 “Smart App Control”? A step-by-step guide with screenshots (plus Edge's “isn't commonly downloaded” warning)</li>
+                        <li>Terms of Use and Privacy Policy v1.1</li>
+                    </ul>
+                    <div class="blog-post-actions">
+                        <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.4.17" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Release notes</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- v0.4.16 Release -->
+            <article class="blog-post-card" id="v0-4-16">
+                <div class="blog-post-header">
+                    <h2 class="blog-post-title">Version 0.4.16: Bulk downloads</h2>
+                    <p class="blog-post-meta">Released: December 1, 2026</p>
+                </div>
+                <div class="blog-post-content">
+                    <ul>
+                        <li><strong>Bulk downloads</strong>: paste several links at once and set quality, format and folder for each video</li>
+                        <li><strong>Duplicate downloads</strong>: choose Replace, Keep both or Rename when a file already exists</li>
+                        <li>Updates check every time the app starts and show what's new; uninstaller fixes</li>
+                    </ul>
+                    <div class="blog-post-actions">
+                        <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.4.16" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Release notes</a>
+                    </div>
+                </div>
+            </article>
+
+            <p class="blog-older-note">Versions 0.4.2 to 0.4.15 are on the <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" target="_blank" rel="noopener noreferrer">releases page</a>. Older posts:</p>
+
             <!-- v0.4.1 Release -->
             <article class="blog-post-card">
                 <div class="blog-post-header">
-                    <span class="badge-new">NEW</span>
                     <h2 class="blog-post-title">Version 0.4.1: Multi-Platform Support</h2>
                     <p class="blog-post-meta">Released: October 14, 2025</p>
                 </div>
@@ -118,7 +178,7 @@
 
                     <div class="blog-post-actions">
                         <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.4.1" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View Release Notes</a>
-                        <a href="index.html#download" class="btn btn-secondary">Download v0.4.1</a>
+                        <a href="downloads.html" class="btn btn-secondary">Get the latest version</a>
                     </div>
                 </div>
             </article>
@@ -147,7 +207,7 @@
 
                     <div class="blog-post-actions">
                         <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.4.0" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View Release Notes</a>
-                        <a href="index.html#download" class="btn btn-secondary">Download v0.4.0</a>
+                        <a href="downloads.html" class="btn btn-secondary">Get the latest version</a>
                     </div>
                 </div>
             </article>
@@ -231,60 +291,61 @@
         </div>
     </section>
 
-    <!-- Newsletter Signup (Optional Future Feature) -->
+    <!-- Stay updated -->
     <section class="section cta-section" style="padding: 80px 0;">
         <div class="container">
             <div class="cta-content" style="text-align: center; max-width: 600px; margin: 0 auto;">
                 <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Stay Updated</h2>
-                <p style="font-size: 1.125rem; margin-bottom: 2rem; opacity: 0.9;">Follow our GitHub repository to receive notifications about new releases, features, and updates.</p>
-                <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">Watch on GitHub</a>
+                <p style="font-size: 1.125rem; margin-bottom: 2rem; opacity: 0.9;">Get an email when a new version comes out, or follow the project on GitHub.</p>
+                <div class="blog-cta-buttons">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform" class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">📬 Get new-release emails</a>
+                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" class="btn btn-secondary btn-large" target="_blank" rel="noopener noreferrer">Watch on GitHub</a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-section">
-                <h4>Enhanced Video Downloader</h4>
-                <p>Professional-grade multi-platform video downloading with advanced features and exceptional user experience. Download from YouTube, TikTok, Instagram, Twitter, and 1,800+ sites.</p>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Enhanced YouTube Downloader</h4>
+                    <p>A free, open-source video downloader for Windows, Mac and Linux, plus a web app for phones. Created by Mustapha C.A Jr, designed with Thiink Media Graphics.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="downloads.html">All download options</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+                        <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+                        <li><a href="https://www.thiinkmediagraphics.com/post/enhanced-youtube-downloader-case-study" target="_blank" rel="noopener noreferrer">Case Study</a></li>
+                        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform" target="_blank" rel="noopener noreferrer">Report a Bug</a></li>
+                        <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a></li>
+                        <li><a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2" target="_blank" rel="noopener noreferrer">Help Center</a></li>
+                        <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>License & Credits</h4>
+                    <p><strong>License:</strong> MIT License</p>
+                    <p><strong>Credits:</strong></p>
+                    <ul>
+                        <li><a href="https://github.com/Tyrrrz/YoutubeDownloader" target="_blank" rel="noopener noreferrer">YoutubeDownloader (Tyrrrz)</a></li>
+                        <li><a href="https://avaloniaui.net/" target="_blank" rel="noopener noreferrer">Avalonia UI</a></li>
+                        <li><a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener noreferrer">yt-dlp</a></li>
+                        <li><a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">FFmpeg</a></li>
+                    </ul>
+                </div>
             </div>
-
-            <div class="footer-section">
-                <h4>Links</h4>
-                <ul>
-                    <li><a href="blog.html">Blog & Updates</a></li>
-                    <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-                    <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
-                    <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/issues" target="_blank" rel="noopener noreferrer">Report Issues</a></li>
-                    <li><a href="index.html#faq">FAQ</a></li>
-                </ul>
+            <div class="footer-bottom">
+                <p class="footer-legal"><a href="https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5" target="_blank" rel="noopener noreferrer">Terms of Use</a> &middot; <a href="https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9" target="_blank" rel="noopener noreferrer">Privacy Policy</a> &middot; <a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2" target="_blank" rel="noopener noreferrer">Help Center</a></p>
+                <p>&copy; 2025&ndash;2026 Enhanced YouTube Downloader. Open-source software under MIT License.</p>
+                <p>Created by <strong>Mustapha C.A Jr</strong></p>
+                <p>Designed in partnership with <a href="https://www.thiinkmediagraphics.com/" target="_blank" rel="noopener noreferrer">Thiink Media Graphics</a></p>
+                <p>Generated with <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a></p>
             </div>
-
-            <div class="footer-section">
-                <h4>Resources</h4>
-                <ul>
-                    <li><a href="index.html#features">Features</a></li>
-                    <li><a href="index.html#installation">Installation Guide</a></li>
-                    <li><a href="index.html#screenshots">Screenshots</a></li>
-                    <li><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h4>Technology</h4>
-                <ul>
-                    <li><a href="https://dotnet.microsoft.com/en-us/download/dotnet/9.0" target="_blank" rel="noopener noreferrer">.NET 9.0</a></li>
-                    <li><a href="https://avaloniaui.net/" target="_blank" rel="noopener noreferrer">Avalonia UI</a></li>
-                    <li><a href="https://github.com/Tyrrrz/YoutubeExplode" target="_blank" rel="noopener noreferrer">YoutubeExplode</a></li>
-                    <li><a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">FFmpeg</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2025 Enhanced YouTube Downloader by <a href="https://github.com/JrLordMoose" target="_blank" rel="noopener noreferrer">JrLordMoose</a>. Licensed under MIT License.</p>
-            <p>Design by <a href="https://www.thiinkmediagraphics.com/" target="_blank" rel="noopener noreferrer">Thiink Media Graphics</a></p>
         </div>
     </footer>
 
