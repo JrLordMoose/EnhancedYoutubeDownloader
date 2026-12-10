@@ -1,5 +1,7 @@
 # macOS: technical install guide (beta)
 
+**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#mac)** · [📱 Web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
+
 For macOS 12 (Monterey) or newer, Apple Silicon or Intel. Beta since v0.5.0: built and checked automatically in CI,
 not yet tested on a real Mac. Please [report anything that doesn't work](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform).
 Looking for plain, step-by-step instructions? Use the
@@ -88,3 +90,9 @@ dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r osx-ar
 
 The release .dmg files are built by [`.github/workflows/release-unix.yml`](../.github/workflows/release-unix.yml) with
 [`packaging/macos/build-dmg.sh`](../packaging/macos/build-dmg.sh) (app bundle, ad-hoc signature, `hdiutil`).
+
+---
+
+**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#mac)** · [📱 Web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
+
+<sub>More: [🐞 Report a bug](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) · [💬 Share feedback or an idea](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) · [📬 Get new-release emails](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) · [⭐ GitHub repository](https://github.com/JrLordMoose/EnhancedYoutubeDownloader)</sub>
