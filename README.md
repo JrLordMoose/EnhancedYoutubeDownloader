@@ -18,7 +18,7 @@
 
 > [!NOTE]
 > **🆕 New: the web version is here.** No computer? Download YouTube & online videos on the go, right from your phone: **[Open the web app →](https://enhanced-youtube-downloader-web.fly.dev/)**
-> Paste a link, pick MP4 or MP3, save. Works with YouTube, TikTok, Instagram, X, Facebook and 8 more sites. Free, no install, no account.
+> Paste a link, pick MP4 or MP3, save. Works with YouTube, TikTok, Instagram, X, Facebook and 8 more sites. Free, no install, no account. [Guide and limits](guides/web.md).
 >
 > **🐧🍎 macOS and Linux (beta)** desktop downloads are here since v0.5.0: see [macOS](#macos-beta) and [Linux](#linux-beta), or every option on the [Download Options page](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html).
 
@@ -89,7 +89,7 @@ The landing page has the download button, screenshots, an install walkthrough an
 
 The first time you open a new version, the app asks **where your downloads should be saved**. Pick a folder or keep the current one; change it later in Settings › Downloads › Default Download Location.
 
-Click **Tutorial** in the app any time for the full guide.
+Click **Tutorial** in the app any time for the full guide. On a phone? Use the [web app](https://enhanced-youtube-downloader-web.fly.dev/) instead ([how it works](guides/web.md)).
 
 <img width="49%" alt="Where should your downloads be saved? prompt" src="docs/images/app-folder-prompt.png" />
 <img width="49%" alt="Video link box with Copy Link and Open original video" src="docs/images/app-video-link.png" />
@@ -269,7 +269,7 @@ Pick your system on the **[Download Options page](https://jrlordmoose.github.io/
 | **Windows 10/11** | [Setup .exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-Setup-v0.5.0.exe) (~93 MB) | [Install on Windows](https://whimsical-shock-d5d.notion.site/Install-on-Windows-432eeb9638a081588b38c38b1aa934e6) | [guides/windows.md](guides/windows.md) |
 | **macOS 12+** (beta) | [.dmg](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) (Apple Silicon ~115 MB, Intel ~125 MB) | [Install on Mac](https://whimsical-shock-d5d.notion.site/Install-on-Mac-432eeb9638a0813fbe51d80f8b6d854d) | [guides/macos.md](guides/macos.md) |
 | **Linux x64** (beta) | [AppImage](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) (~150 MB) or .tar.gz (~159 MB) | [Install on Linux](https://whimsical-shock-d5d.notion.site/Install-on-Linux-432eeb9638a0815cbcf3c4499072c5d6) | [guides/linux.md](guides/linux.md) |
-| **Phone / any browser** | [Open the web app](https://enhanced-youtube-downloader-web.fly.dev/), nothing to install | [Use the web app](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) | [src/Web/README.md](src/Web/README.md) (self-hosting) |
+| **Phone / any browser** | [Open the web app](https://enhanced-youtube-downloader-web.fly.dev/), nothing to install | [Use the web app](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) | [guides/web.md](guides/web.md) |
 
 #### Windows
 
@@ -291,6 +291,13 @@ Download the .dmg for your Mac (Apple Silicon or Intel), drag the app into **App
 
 Download the AppImage, make it executable (`chmod +x EnhancedYoutubeDownloader-*.AppImage`) and run it. Ubuntu may need FUSE 2
 (`sudo apt install libfuse2`, or `libfuse2t64` on 24.04), or use the .tar.gz. Full steps: [guides/linux.md](guides/linux.md).
+
+#### Web app (phone or any browser)
+
+Open **[enhanced-youtube-downloader-web.fly.dev](https://enhanced-youtube-downloader-web.fly.dev/)**, paste a link, pick MP4 or MP3 and save. Nothing to install, no account.
+On Android, install it from the browser menu to send videos to it from the **Share** menu; on iPhone, Share › **Add to Home Screen**.
+Limits: single videos up to 60 minutes, 500 MB and 1080p, 10 downloads per hour; files are deleted from the server after 30 minutes
+([what these mean](guides/web.md#limits-explained)). Full steps: [guides/web.md](guides/web.md). Run your own copy: [src/Web/README.md](src/Web/README.md).
 
 ### Building from Source
 

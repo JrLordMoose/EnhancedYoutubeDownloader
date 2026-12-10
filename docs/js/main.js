@@ -247,8 +247,8 @@ document.addEventListener('DOMContentLoaded', function() {
                    techDesc: 'Silent install, file locations, cleanup and building from source. On GitHub.' },
         mac: { title: 'Mac guides', easy: HC + 'Install-on-Mac-432eeb9638a0813fbe51d80f8b6d854d', tech: GH + 'guides/macos.md', techDesc: TECH },
         linux: { title: 'Linux guides', easy: HC + 'Install-on-Linux-432eeb9638a0815cbcf3c4499072c5d6', tech: GH + 'guides/linux.md', techDesc: TECH },
-        web: { title: 'Web app guides', easy: HC + 'Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083', tech: GH + 'src/Web/README.md',
-               techDesc: 'Run your own copy: Docker, hosting and limits. On GitHub.' }
+        web: { title: 'Web app guides', easy: HC + 'Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083', tech: GH + 'guides/web.md',
+               techDesc: 'Supported sites, limits explained, privacy and running your own copy. On GitHub.' }
     };
     var title = dialog.querySelector('#guide-dialog-title');
     var easy = dialog.querySelector('[data-guide-link="easy"]');

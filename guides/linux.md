@@ -6,7 +6,7 @@ For x64 Linux: Ubuntu 22.04+, Debian 12+, Fedora, Mint, Arch and most other curr
 Please [report anything that doesn't work](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform).
 Looking for plain, step-by-step instructions? Use the
 [Help Center › Install on Linux](https://whimsical-shock-d5d.notion.site/Install-on-Linux-432eeb9638a0815cbcf3c4499072c5d6) instead.
-Other systems: [Windows](windows.md) · [macOS](macos.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
+Other systems: [Windows](windows.md) · [macOS](macos.md) · [Web app](web.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
 
 ## Contents
 1. [Download](#download)

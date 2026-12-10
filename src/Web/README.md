@@ -6,6 +6,8 @@ The web version of the app, for people who only have a phone. Visitors paste a l
 pick MP4 or MP3, the server downloads it with yt-dlp + FFmpeg, and the visitor saves the
 file. Files are deleted from the server after 30 minutes.
 
+> Using the web app (not running it)? See the user guide: [guides/web.md](../../guides/web.md).
+
 - **Stack:** ASP.NET Core 9 minimal API + a static mobile-first page (`wwwroot/`). Reuses
   `src/Core` (`YtDlpErrorClassifier`) and the same YoutubeDLSharp wrapper as the desktop app.
 - **Scope (v1):** single videos/posts only. No playlists, channels, profiles or live streams.

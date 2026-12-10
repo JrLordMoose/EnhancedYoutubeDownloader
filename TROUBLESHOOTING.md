@@ -17,7 +17,8 @@ Fixes for the most common install and download problems. Step-by-step install gu
 2. [macOS and Linux (beta)](#macos-and-linux-beta)
 3. [Downloads](#downloads)
 4. [Updates](#updates)
-5. [Still stuck?](#still-stuck)
+5. [Web app](#web-app)
+6. [Still stuck?](#still-stuck)
 
 ---
 
@@ -119,6 +120,21 @@ Native downloads for macOS and Linux are available since v0.5.0. Full install gu
 |---|---|
 | Update available but it doesn't install | v0.4.8 and older can't update themselves. Download the latest installer once. On newer versions, click **Update Now** and wait 10–20 seconds for the app to reopen. |
 | The update asks me to accept the terms | The Terms of Use or Privacy Policy changed in that version. Read them, tick **I accept**, then **Update Now**. |
+
+---
+
+## Web app
+
+The [web app](https://enhanced-youtube-downloader-web.fly.dev/) runs on a small shared server, so it has limits the desktop app doesn't. What each one means: [guides/web.md › Limits, explained](guides/web.md#limits-explained).
+
+| Problem | What to do |
+|---|---|
+| "This video is longer than 60 minutes" | The web app takes videos up to 60 minutes. Use the desktop app for longer ones. |
+| The file is too large (over 500 MB) | Pick a lower quality, or MP3 for audio only. |
+| "Too many requests" | Up to 10 downloads per hour per visitor. Wait a few minutes. |
+| The file is gone / the link stopped working | Files are deleted from the server about 30 minutes after they're ready. Paste the link again. |
+| "Prove it isn't a bot" or "needs a signed-in account" | The site is blocking the server for now. Try later, or use the desktop app with your own sign-in. |
+| The link isn't accepted | Only single videos or posts from the [supported sites](guides/web.md#supported-sites). |
 
 ---
 

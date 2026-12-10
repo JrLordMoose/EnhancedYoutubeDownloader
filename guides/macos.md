@@ -6,7 +6,7 @@ For macOS 12 (Monterey) or newer, Apple Silicon or Intel. Beta since v0.5.0: bui
 not yet tested on a real Mac. Please [report anything that doesn't work](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform).
 Looking for plain, step-by-step instructions? Use the
 [Help Center › Install on Mac](https://whimsical-shock-d5d.notion.site/Install-on-Mac-432eeb9638a0813fbe51d80f8b6d854d) instead.
-Other systems: [Windows](windows.md) · [Linux](linux.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
+Other systems: [Windows](windows.md) · [Linux](linux.md) · [Web app](web.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
 
 ## Contents
 1. [Download the right file](#download-the-right-file)
