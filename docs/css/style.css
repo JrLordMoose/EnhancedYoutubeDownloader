@@ -3280,7 +3280,7 @@ body.mobile-menu-open {
 
 .platform-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: var(--spacing-xl);
     align-items: stretch;
 }
@@ -3373,3 +3373,53 @@ body.mobile-menu-open {
 @media (min-width: 769px) and (max-width: 960px) {
     .nav-links a.nav-optional-sm { display: none; }
 }
+
+/* Installation steps: never wider than the screen */
+.step-content { min-width: 0; }
+.step-content img, .step-content pre, .step-content table { max-width: 100%; }
+.step-content pre { overflow-x: auto; }
+.step-content code { overflow-wrap: anywhere; }
+
+/* Phones and small tablets: number above the card, full-width card and button */
+@media (max-width: 600px) {
+    .installation-steps::before { display: none; }
+    .step {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-xl);
+    }
+    .step-number {
+        width: 44px;
+        height: 44px;
+        font-size: var(--font-lg);
+    }
+    .step-content {
+        width: 100%;
+        padding: var(--spacing-lg);
+    }
+    .step:hover .step-content { transform: none; }
+    .step-content > .btn-stacked {
+        display: flex;
+        width: 100%;
+        align-self: stretch;
+        white-space: normal;
+    }
+    .step-content > .btn-stacked .btn-subtitle { white-space: normal; }
+}
+
+/* Phones: download box padding smaller, buttons full width, long labels may wrap */
+@media (max-width: 480px) {
+    .download-card { padding: var(--spacing-lg) var(--spacing-md); }
+    .download-actions > .btn-stacked { width: 100%; }
+    .btn-stacked { white-space: normal; max-width: 100%; }
+    .btn-stacked .btn-content { flex-wrap: wrap; justify-content: center; text-align: center; max-width: 100%; }
+}
+
+/* Stacked buttons: a long label wraps instead of spilling out of a narrow button */
+.btn-stacked { white-space: normal; }
+.btn-stacked .btn-content { flex-wrap: wrap; justify-content: center; text-align: center; max-width: 100%; }
+.platform-card { min-width: 0; }
+.btn-stacked .btn-content { flex-wrap: nowrap; }
+.btn-stacked .btn-main-text { min-width: 0; }
+.btn-stacked .btn-icon { flex-shrink: 0; }
