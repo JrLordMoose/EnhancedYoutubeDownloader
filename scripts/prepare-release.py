@@ -140,7 +140,8 @@ def notes(args):
         f" (or [.tar.gz]({base}/EnhancedYoutubeDownloader-{v}-linux-x64.tar.gz))", "",
         "macOS: on first launch, open System Settings > Privacy & Security > Open Anyway. "
         "Linux: make the AppImage executable (`chmod +x`), then open it. "
-        f"[Full steps](https://github.com/{REPO}#macos-beta)", "",
+        f"Full steps: [macOS](https://github.com/{REPO}/blob/main/guides/macos.md) · [Linux](https://github.com/{REPO}/blob/main/guides/linux.md) · "
+        "[all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)", "",
         "## Links", "",
         f"- [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)",
         f"- [Report issues](https://github.com/{REPO}/issues)", "",

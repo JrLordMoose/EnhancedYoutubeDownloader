@@ -1,6 +1,6 @@
 # Troubleshooting - Enhanced YouTube Downloader
 
-Fixes for the most common install and download problems. The same guide, with more topics, is in the
+Fixes for the most common install and download problems. Step-by-step install guides per system: [Windows](guides/windows.md) · [macOS](guides/macos.md) · [Linux](guides/linux.md). The same guide, with more topics, is in the
 [Help Center › Troubleshooting & FAQ](https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703).
 
 > 💡 **Found a fix that isn't listed here?** For example, a workaround for another browser, antivirus or
@@ -22,6 +22,8 @@ Fixes for the most common install and download problems. The same guide, with mo
 ---
 
 ## Installing on Windows
+
+> 🛡️ **Is it safe?** Yes: the app is open source, with no viruses, backdoors, ads, tracking or tracking cookies. Windows warns only because the installer isn't code-signed yet. Details: [README › Is it safe to download?](README.md#is-it-safe).
 
 The installer is free and open source, but it isn't digitally signed yet (signing certificates cost money
 every year). Because of that, Windows and some browsers add extra warnings. Here's how to get past each one.
@@ -72,7 +74,7 @@ A blue screen says Microsoft Defender SmartScreen prevented an unrecognized app 
 1. Click **More info**.
 2. Click **Run anyway**.
 
-More detail, with screenshots, is in the [Installation Guide](INSTALLATION_GUIDE.md#windows-smartscreen-warning).
+More detail is in the [Windows guide](guides/windows.md#get-past-windows-warnings).
 
 ### Antivirus blocks or deletes the installer
 
@@ -87,7 +89,7 @@ Some antivirus programs are cautious with new, unsigned files.
 
 ## macOS and Linux (beta)
 
-Native downloads for macOS and Linux start with v0.5.0 ([install steps](README.md#macos-beta)).
+Native downloads for macOS and Linux are available since v0.5.0. Full install guides: [macOS](guides/macos.md) · [Linux](guides/linux.md) (Windows: [guides/windows.md](guides/windows.md)).
 
 | Problem | Fix |
 |---|---|
@@ -96,7 +98,7 @@ Native downloads for macOS and Linux start with v0.5.0 ([install steps](README.m
 | macOS: which .dmg do I need? | Apple menu › **About This Mac**. "Chip: Apple M…" → `macos-arm64`. "Processor: Intel" → `macos-x64`. |
 | Linux: double-clicking the AppImage does nothing | Make it executable first: right-click › **Properties › Permissions › Allow executing**, or `chmod +x EnhancedYoutubeDownloader-*.AppImage`. |
 | Linux: *"AppImages require FUSE to run"* / `libfuse.so.2` missing | Ubuntu 22.04: `sudo apt install libfuse2`. Ubuntu 24.04: `sudo apt install libfuse2t64`. Or run it with `--appimage-extract-and-run`, or use the `.tar.gz` instead. |
-| Linux: the download is much bigger than the Windows one | Expected: about 160 MB (AppImage) or 170 MB (.tar.gz), about 340 MB unpacked. It carries its own .NET runtime, yt-dlp and a full static FFmpeg so nothing else needs installing. If it stops partway, download it again on a steadier connection; the release page shows the exact size to compare. |
+| Linux: the download is much bigger than the Windows one | Expected: about 150 MB (AppImage) or 159 MB (.tar.gz), about 340 MB unpacked. It carries its own .NET runtime, yt-dlp and a full static FFmpeg so nothing else needs installing. If it stops partway, download it again on a steadier connection; the release page shows the exact size to compare. |
 | Linux: no "download finished" notification | Notifications use `notify-send`. Install it with `sudo apt install libnotify-bin` (Fedora: `libnotify`). |
 | Update doesn't install by itself | On macOS and Linux the app tells you about the update and opens the download; replace the old app (drag the new one into Applications, or swap the AppImage file). Settings are kept. |
 

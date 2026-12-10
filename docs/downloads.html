@@ -107,6 +107,7 @@
                                 <li>“Windows protected your PC”? Click <strong>More info › Run anyway</strong>. Edge says “isn't commonly downloaded”? Open Downloads (<strong>Ctrl + J</strong>) › ⋯ › <strong>Keep</strong>.</li>
                                 <li>Smart App Control blocked it? It has no Run anyway button: see <a href="index.html#installation">the installation steps</a> for the fix.</li>
                             </ol>
+                            <button type="button" class="guide-learn-more" data-guide="windows" aria-haspopup="dialog">Learn more about Windows <span aria-hidden="true">&rarr;</span></button>
                             </div>
                         </details>
                     </article>
@@ -148,6 +149,7 @@
                                 <li>First launch only: macOS says it “could not verify” the app (it isn't notarized by Apple yet). Click <strong>Done</strong>, then <strong>System Settings › Privacy &amp; Security › Open Anyway</strong>.</li>
                                 <li>The app tells you when a new version is out and opens the download for you.</li>
                             </ol>
+                            <button type="button" class="guide-learn-more" data-guide="mac" aria-haspopup="dialog">Learn more about Mac <span aria-hidden="true">&rarr;</span></button>
                             </div>
                         </details>
                     </article>
@@ -174,7 +176,7 @@
                             </a>
                             <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-0.5.0-linux-x64.tar.gz" class="btn btn-secondary btn-stacked" rel="nofollow" aria-label="Download v0.5.0 for Linux as a tar.gz archive">
                                 <span class="btn-main-text">.tar.gz instead</span>
-                                <span class="btn-subtitle">If the AppImage won't start | about 160 MB</span>
+                                <span class="btn-subtitle">If the AppImage won't start | about 159 MB</span>
                             </a>
                         </div>
                         <details class="platform-details">
@@ -186,6 +188,7 @@
                                 <li>Double-click it. Nothing happens on Ubuntu? Install FUSE 2: <code>sudo apt install libfuse2</code> (24.04: <code>libfuse2t64</code>), or use the .tar.gz.</li>
                                 <li>The app tells you when a new version is out and opens the download for you.</li>
                             </ol>
+                            <button type="button" class="guide-learn-more" data-guide="linux" aria-haspopup="dialog">Learn more about Linux <span aria-hidden="true">&rarr;</span></button>
                             </div>
                         </details>
                     </article>
@@ -217,6 +220,7 @@
                                 <li>Pick <strong>MP4</strong> video or <strong>MP3</strong> audio and the quality, then save. On iPhone the file goes to <strong>Files › Downloads</strong>.</li>
                                 <li>Android: add it to your Home screen and it shows up in the <strong>Share</strong> menu of other apps.</li>
                             </ol>
+                            <button type="button" class="guide-learn-more" data-guide="web" aria-haspopup="dialog">Learn more about the web app <span aria-hidden="true">&rarr;</span></button>
                             </div>
                         </details>
                     </article>
@@ -299,6 +303,25 @@
             </div>
         </section>
     </main>
+
+    <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-dialog-title">
+        <div class="guide-dialog-inner">
+            <button type="button" class="guide-dialog-close" aria-label="Close">&times;</button>
+            <p class="guide-dialog-eyebrow">Install &amp; help guides</p>
+            <h3 id="guide-dialog-title">Windows guides</h3>
+            <p class="guide-dialog-intro">Pick the guide that suits you. It opens in a new tab.</p>
+            <div class="guide-dialog-options">
+                <a class="guide-option" data-guide-link="easy" href="https://whimsical-shock-d5d.notion.site/Install-on-Windows-432eeb9638a081588b38c38b1aa934e6" target="_blank" rel="noopener">
+                    <span class="guide-option-icon" aria-hidden="true">📘</span>
+                    <span class="guide-option-text"><strong>Easy step-by-step guide</strong><span>Plain language, no tech words. In our Help Center.</span></span>
+                </a>
+                <a class="guide-option" data-guide-link="tech" href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/windows.md" target="_blank" rel="noopener">
+                    <span class="guide-option-icon" aria-hidden="true">🛠️</span>
+                    <span class="guide-option-text"><strong>Technical guide</strong><span data-guide-tech-desc>Commands, file locations, silent install and building from source. On GitHub.</span></span>
+                </a>
+            </div>
+        </div>
+    </dialog>
 
     <footer class="footer">
         <div class="container">

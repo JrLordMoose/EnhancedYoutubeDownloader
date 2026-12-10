@@ -15,12 +15,12 @@
 > **🆕 New: the web version is here.** No computer? Download YouTube & online videos on the go, right from your phone: **[Open the web app →](https://enhanced-youtube-downloader-web.fly.dev/)**
 > Paste a link, pick MP4 or MP3, save. Works with YouTube, TikTok, Instagram, X, Facebook and 8 more sites. Free, no install, no account.
 >
-> **🐧🍎 macOS and Linux (beta)** desktop downloads start with v0.5.0: see [macOS](#macos-beta) and [Linux](#linux-beta) (the Linux download is about 160 MB).
+> **🐧🍎 macOS and Linux (beta)** desktop downloads are here since v0.5.0: see [macOS](#macos-beta) and [Linux](#linux-beta), or every option on the [Download Options page](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html).
 
 | | Topic | What to know |
 |---|---|---|
 | 📱 | **Web version (new)** | No PC? [Use it in your phone's browser](https://enhanced-youtube-downloader-web.fly.dev/): YouTube & online videos as MP4 or MP3, nothing to install. |
-| 🐧 | **macOS & Linux (beta)** | From v0.5.0: [.dmg for macOS](#macos-beta) and [AppImage for Linux](#linux-beta). The Linux download is large (~160 MB) because everything is bundled. |
+| 🐧 | **macOS & Linux (beta)** | From v0.5.0: [.dmg for macOS](#macos-beta) and [AppImage for Linux](#linux-beta). The Linux download is large (~150 MB) because everything is bundled. |
 | 🎉 | **Automatic updates** | Fixed in v0.4.10 and newer. On **v0.4.8 or older**? Download the [latest installer](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once; after that the app updates itself. |
 | 🛠️ | **Installer blocked?** | Windows 11 *Smart App Control*, Edge or SmartScreen warnings: see [Troubleshooting](#troubleshooting) (steps, screenshots, each browser). |
 | 📬 | **Release emails** | [Sign up](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) for an email when a new version is out, from **Thiink Media Graphics**. [Unsubscribe any time](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7). |
@@ -135,7 +135,7 @@ The app checks for a new version **every time it starts** (and from Settings ›
 
 - **Update Now** shows the download progress and the install folder, then the app closes, installs and reopens by itself (about 10–20 seconds).
 - **Decline and close** (after a "Go back / Close app" check) closes the app. It asks again every time you open it, until you update.
-- **Terms:** if the Terms of Use or Privacy Policy changed in that version, the window shows the new terms and **Update Now** stays disabled until you tick **I accept**. If they didn't change and you accepted them before, it just says *Terms unchanged (v1.0, last updated …)* with a link and a **Download terms (.txt)** button.
+- **Terms:** if the Terms of Use or Privacy Policy changed in that version, the window shows the new terms and **Update Now** stays disabled until you tick **I accept**. If they didn't change and you accepted them before, it just says *Terms unchanged (v1.3, last updated …)* with a link and a **Download terms (.txt)** button.
 - If you're offline or the update can't download, the app keeps working and tries again next time.
 
 Updates replace the app's files in place: your settings, download folder, shortcuts and videos stay as they are.
@@ -155,6 +155,18 @@ Updates replace the app's files in place: your settings, download folder, shortc
 
 👉 Full how-to (email option, "still getting emails?" and privacy): **[Help Center › Get Help & Contact](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7)**
 
+<a id="is-it-safe"></a>
+
+## 🛡️ Is it safe to download?
+
+**Yes.** Enhanced YouTube Downloader is free and fully **open source**: every line of code is in this repository for anyone to read, check or [build themselves](guides/windows.md#build-from-source).
+
+- **No viruses, no malware, no backdoors.**
+- **No ads, no tracking, no telemetry.** It never sells or collects your data ([Privacy Policy](https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9)).
+- **No tracking cookies.** The only cookies it ever touches are a sign-in cookies file *you* choose to add for sites that need a login ([Cookies Guide](COOKIES_GUIDE.md)), and that file never leaves your computer.
+
+Windows may still show a warning because the installer isn't code-signed yet (signing certificates cost money every year). That's a missing paid certificate, not a sign of a problem. Want to check for yourself? Scan the installer on [VirusTotal](https://www.virustotal.com/) or read the code.
+
 <a id="troubleshooting"></a>
 
 ## 🛠️ Troubleshooting
@@ -168,6 +180,7 @@ Installer blocked, download failing or update not installing? Quick fixes are be
 | Browser says the file **"isn't commonly downloaded"** or blocks it | Choose **Keep** / **Keep anyway** in your browser's downloads | [Each browser](#browser-download-warnings) |
 | Antivirus blocks or deletes the installer | Restore it from quarantine, or re-download | [TROUBLESHOOTING.md](TROUBLESHOOTING.md#antivirus-blocks-or-deletes-the-installer) |
 | **"Sign in to confirm you're not a bot"** | Add a cookies.txt in Settings › Advanced | [Cookies Guide](COOKIES_GUIDE.md) |
+| Mac or Linux won't open the app | macOS: **Privacy & Security › Open Anyway**. Linux: make the AppImage executable | [macOS](guides/macos.md#troubleshooting) · [Linux](guides/linux.md#troubleshooting) |
 | Update available but it doesn't install | v0.4.8 and older: install the [latest version](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once | [TROUBLESHOOTING.md](TROUBLESHOOTING.md#updates) |
 
 ### Smart App Control (Windows 11)
@@ -189,7 +202,7 @@ There's no "Run anyway" button here; clicking **Okay** just closes the installer
 
 <img width="420" alt="Windows protected your PC" src="https://github.com/user-attachments/assets/3ad1fcbf-4f86-4520-afa6-2285c0baaa95" />
 
-Click **More info**, then **Run anyway**. More detail: [Installation Guide](INSTALLATION_GUIDE.md#windows-smartscreen-warning).
+Click **More info**, then **Run anyway**. More detail: [Windows guide](guides/windows.md#get-past-windows-warnings).
 
 ### Browser download warnings
 
@@ -244,105 +257,35 @@ Both are based on Chrome: open Downloads (Ctrl + J) and choose **Keep** on the w
 
 ### Installation (End Users)
 
+Pick your system on the **[Download Options page](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)**, or use the guides:
+
+| System | Download | Easy guide (Help Center) | Technical guide |
+|---|---|---|---|
+| **Windows 10/11** | [Setup .exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-Setup-v0.5.0.exe) (~93 MB) | [Install on Windows](https://whimsical-shock-d5d.notion.site/Install-on-Windows-432eeb9638a081588b38c38b1aa934e6) | [guides/windows.md](guides/windows.md) |
+| **macOS 12+** (beta) | [.dmg](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) (Apple Silicon ~115 MB, Intel ~125 MB) | [Install on Mac](https://whimsical-shock-d5d.notion.site/Install-on-Mac-432eeb9638a0813fbe51d80f8b6d854d) | [guides/macos.md](guides/macos.md) |
+| **Linux x64** (beta) | [AppImage](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) (~150 MB) or .tar.gz (~159 MB) | [Install on Linux](https://whimsical-shock-d5d.notion.site/Install-on-Linux-432eeb9638a0815cbcf3c4499072c5d6) | [guides/linux.md](guides/linux.md) |
+| **Phone / any browser** | [Open the web app](https://enhanced-youtube-downloader-web.fly.dev/), nothing to install | [Use the web app](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) | [src/Web/README.md](src/Web/README.md) (self-hosting) |
+
 #### Windows
-Download and run the installer:
-1. **[Download EnhancedYoutubeDownloader-Setup-v0.5.0.exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.0/EnhancedYoutubeDownloader-Setup-v0.5.0.exe)** (~93 MB)
-2. Run the installer and follow the setup wizard
 
-**⚠️ Windows SmartScreen Warning**
-
-You may see a red warning screen saying "Windows protected your PC".
-
-<br>
-<p>&nbsp;</p>
-
-<img width="530" height="494" alt="ytscreenshot23" src="https://github.com/user-attachments/assets/3ad1fcbf-4f86-4520-afa6-2285c0baaa95" />
-
-<br>
-<p>&nbsp;</p>
-
-**This is normal and safe!** The warning appears because the installer isn't digitally signed (signing costs $200-500/year).
-**To proceed:**
-1. Click **"More info"** on the warning screen
-2. Click **"Run anyway"** button that appears
-3. The installer is safe - all code is open-source and can be reviewed on GitHub
-
-**🛡️ "Smart App Control blocked an app that may be unsafe" (Windows 11)**
-
-<img width="460" alt="Smart App Control blocked an app that may be unsafe" src="docs/images/smart-app-control-blocked.png" />
-
-Smart App Control has **no "Run anyway" button**. To install:
-1. Type **Smart App Control** in the Windows search bar and click **Smart App Control settings** (Windows Security › App & browser control › Smart App Control settings).
-2. Choose **Off**, then run the installer again.
-
-<img width="520" alt="Smart App Control settings with Off selected" src="docs/images/smart-app-control-off.png" />
-
-> ⚠️ On many PCs it can't be turned back on without resetting Windows; Defender and SmartScreen still protect you. Edge may also say the file *"isn't commonly downloaded"*: open Downloads (Ctrl + J) › **⋯ › Keep**. More fixes: [Troubleshooting](TROUBLESHOOTING.md).
-
-
-3. **Terms of Use and Privacy Policy:** read them, choose **I accept**, then **Next** (you can't continue without accepting; with **I do not accept** a note explains that **Cancel** exits and nothing is installed). **Save as text file** keeps a copy. You accept once: the app won't ask again unless the terms change.
-
-   <img width="420" alt="Installer Terms of Use and Privacy Policy page" src="docs/images/installer-terms-page.png" />
-4. Choose installation options:
-   - ✅ Create desktop shortcut (default: checked)
-   - ✅ Launch after installation (default: checked)
-5. **Uninstall shortcut (optional, first install only):** *No uninstall shortcut* is selected by default. You can instead put an "Uninstall Enhanced YouTube Downloader" shortcut **on the Desktop**, **in the Start menu folder**, or **in a folder you choose**.
-6. Click Install and you're ready to download!
-
-**Features:**
-- Per-user install (no admin needed) to `%LocalAppData%\Programs\Enhanced YouTube Downloader`
-- Terms of Use and Privacy Policy page (current version 1.3, accept once, save as .txt)
-- Desktop and Start menu shortcuts, plus an optional uninstall shortcut where you choose
-- Listed in Windows **Settings › Apps › Installed apps** with the current version, publisher (Thiink Media Graphics), size and a working Uninstall button
-- Automatic updates keep shortcuts, settings and videos as they are
-- FFmpeg + yt-dlp bundled for video download and conversion (no extra installs)
-- Dependency validation on startup with download links
+Run `EnhancedYoutubeDownloader-Setup-vX.Y.Z.exe`, accept the Terms of Use and Privacy Policy, and click Install (no admin rights needed).
+Windows may warn you because the installer isn't code-signed yet: see [Troubleshooting](#troubleshooting) above.
+Silent installs, install locations and full cleanup: [guides/windows.md](guides/windows.md).
 
 #### Uninstalling (Windows)
 
-Use any of these: **Settings › Apps › Installed apps › Enhanced YouTube Downloader › Uninstall**, the app's **Settings › Advanced › Uninstall**, or your uninstall shortcut if you created one.
-
-- You're asked whether to also remove your **settings and saved app data** (settings, video-info cache and unfinished download progress in `%AppData%\EnhancedYoutubeDownloader`). Choose **No** to keep them for a reinstall.
-- **Your downloaded videos are never deleted.**
-- Every shortcut the installer made is removed (Desktop, Start menu, your uninstall shortcut wherever you put it), plus shortcuts pinned to the taskbar or Start. Windows doesn't let apps unpin themselves, so a pinned taskbar button can stay visible until Explorer refreshes or you sign out; it no longer opens anything and you can right-click › Unpin it.
-- FFmpeg + yt-dlp bundled for video download and conversion (no extra installs)
-- Dependency validation on startup with download links
+**Settings › Apps › Installed apps › Enhanced YouTube Downloader › Uninstall** (or the app's **Settings › Advanced › Uninstall**).
+You choose whether to keep your settings; **your downloaded videos are never deleted.** Details: [guides/windows.md](guides/windows.md#uninstall-and-full-cleanup).
 
 #### macOS (beta)
 
-> 🆕 **Native macOS and Linux downloads start with the next release (v0.5.0).** They're marked **beta**: they're built and checked automatically, but we haven't tested them on a real Mac yet. Please [report anything that doesn't work](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform).
-
-1. On the [latest release](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest), download the file for your Mac:
-   - **Apple Silicon (M1, M2, M3, M4):** `EnhancedYoutubeDownloader-X.Y.Z-macos-arm64.dmg`
-   - **Intel:** `EnhancedYoutubeDownloader-X.Y.Z-macos-x64.dmg`
-   - Not sure? Apple menu › **About This Mac**: "Chip: Apple M…" means Apple Silicon.
-2. Open the .dmg and drag **Enhanced YouTube Downloader** into **Applications**.
-3. **First launch only:** the app isn't notarized by Apple yet, so macOS says it *"could not verify"* the app. Click **Done**, then open **System Settings › Privacy & Security**, scroll to *"Enhanced YouTube Downloader was blocked"* and click **Open Anyway** (enter your password). After that it opens normally.
-4. Everything is bundled (yt-dlp, FFmpeg, the JavaScript runtime): no Homebrew or .NET needed. macOS 12 or newer.
-
-**Updates:** the app tells you when a new version is out and opens the new .dmg for you; drag it into Applications again to replace the old copy. Your settings (in `~/Library/Application Support/EnhancedYoutubeDownloader`) are kept.
+Download the .dmg for your Mac (Apple Silicon or Intel), drag the app into **Applications**, and on the first launch allow it once in
+**System Settings › Privacy & Security › Open Anyway** (it isn't notarized by Apple yet). Full steps: [guides/macos.md](guides/macos.md).
 
 #### Linux (beta)
 
-> 📦 **Heads-up: the Linux download is large, about 160 MB** (AppImage; the .tar.gz is about 170 MB and unpacks to about 340 MB), compared with about 93 MB for the Windows installer. It bundles its own .NET runtime, yt-dlp and a full static FFmpeg so it runs on any distribution without installing anything. Use a good connection, and keep about 400 MB free.
-
-1. On the [latest release](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest), download `EnhancedYoutubeDownloader-X.Y.Z-linux-x64.AppImage` (one file that runs on most distributions: Ubuntu 22.04+, Debian 12+, Fedora, Mint, Arch, …).
-2. Make it executable: right-click › **Properties › Permissions › Allow executing file as program**, or:
-   ```bash
-   chmod +x EnhancedYoutubeDownloader-*-linux-x64.AppImage
-   ```
-3. Double-click it (or run `./EnhancedYoutubeDownloader-*-linux-x64.AppImage`).
-4. **Doesn't open?** Ubuntu 22.04 and newer need FUSE 2 for AppImages: `sudo apt install libfuse2` (Ubuntu 24.04: `libfuse2t64`). Or run it with `--appimage-extract-and-run`, or use the `.tar.gz` (extract and run `EnhancedYoutubeDownloader`).
-5. Everything is bundled (yt-dlp, FFmpeg, the JavaScript runtime): no .NET or other installs needed. x64 only for now.
-
-**Updates:** the app tells you when a new version is out and opens the new AppImage download; replace the old file with it. Settings live in `~/.config/EnhancedYoutubeDownloader`. Finished-download notifications use `notify-send` (installed on most desktops).
-
-| | Windows | macOS (beta) | Linux (beta) |
-|---|---|---|---|
-| Download | Setup .exe (~93 MB) | .dmg (Apple Silicon / Intel) | .AppImage (~160 MB) or .tar.gz (~170 MB) |
-| Updates | Automatic, in place | Notified, opens the download | Notified, opens the download |
-| Notifications | Windows notification center | Notification Center | notify-send |
-| First-launch warning | SmartScreen / Smart App Control | "Open Anyway" in Privacy & Security | none (make it executable) |
+Download the AppImage, make it executable (`chmod +x EnhancedYoutubeDownloader-*.AppImage`) and run it. Ubuntu may need FUSE 2
+(`sudo apt install libfuse2`, or `libfuse2t64` on 24.04), or use the .tar.gz. Full steps: [guides/linux.md](guides/linux.md).
 
 ### Building from Source
 

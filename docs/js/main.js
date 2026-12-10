@@ -234,3 +234,52 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize
 });
 
+
+// "Learn more about [system]" pop-up: one dialog, two guides (Help Center for everyone, GitHub for technical users)
+(function () {
+    var dialog = document.getElementById('guide-dialog');
+    if (!dialog) return;
+    var HC = 'https://whimsical-shock-d5d.notion.site/';
+    var GH = 'https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/';
+    var TECH = 'Commands, file locations and building from source. On GitHub.';
+    var guides = {
+        windows: { title: 'Windows guides', easy: HC + 'Install-on-Windows-432eeb9638a081588b38c38b1aa934e6', tech: GH + 'guides/windows.md',
+                   techDesc: 'Silent install, file locations, cleanup and building from source. On GitHub.' },
+        mac: { title: 'Mac guides', easy: HC + 'Install-on-Mac-432eeb9638a0813fbe51d80f8b6d854d', tech: GH + 'guides/macos.md', techDesc: TECH },
+        linux: { title: 'Linux guides', easy: HC + 'Install-on-Linux-432eeb9638a0815cbcf3c4499072c5d6', tech: GH + 'guides/linux.md', techDesc: TECH },
+        web: { title: 'Web app guides', easy: HC + 'Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083', tech: GH + 'src/Web/README.md',
+               techDesc: 'Run your own copy: Docker, hosting and limits. On GitHub.' }
+    };
+    var title = dialog.querySelector('#guide-dialog-title');
+    var easy = dialog.querySelector('[data-guide-link="easy"]');
+    var tech = dialog.querySelector('[data-guide-link="tech"]');
+    var techDesc = dialog.querySelector('[data-guide-tech-desc]');
+    var opener = null;
+
+    function close() {
+        if (dialog.open) dialog.close();
+    }
+    document.querySelectorAll('[data-guide]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var g = guides[btn.getAttribute('data-guide')];
+            if (!g) return;
+            title.textContent = g.title;
+            easy.href = g.easy;
+            tech.href = g.tech;
+            techDesc.textContent = g.techDesc;
+            opener = btn;
+            if (typeof dialog.showModal === 'function') dialog.showModal();
+            else window.open(g.easy, '_blank', 'noopener');
+        });
+    });
+    dialog.querySelector('.guide-dialog-close').addEventListener('click', close);
+    // A tap on the dimmed backdrop (outside the inner panel) closes it
+    dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) close();
+    });
+    // Choosing a guide opens it in a new tab and closes the pop-up
+    [easy, tech].forEach(function (a) { a.addEventListener('click', function () { setTimeout(close, 0); }); });
+    dialog.addEventListener('close', function () {
+        if (opener) opener.focus();
+    });
+})();
