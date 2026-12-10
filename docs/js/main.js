@@ -252,3 +252,4 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize
     console.log('Enhanced YouTube Downloader - Landing Page Initialized');
 });
+

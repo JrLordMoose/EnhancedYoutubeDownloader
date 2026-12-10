@@ -24,6 +24,27 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
+    <!-- Web app announcement (dismissible, remembered in localStorage) -->
+    <div class="promo-bar" id="promo-bar" role="region" aria-label="Announcement">
+        <div class="promo-bar-inner">
+            <span class="promo-badge">New</span>
+            <p class="promo-text"><strong>The web app is here.</strong><span class="promo-long"> Save videos as MP4 or MP3 right from your phone's browser, nothing to install.</span></p>
+            <a class="promo-link" href="https://enhanced-youtube-downloader-web.fly.dev/" target="_blank" rel="noopener">Try it free <span aria-hidden="true">→</span></a>
+            <button type="button" class="promo-close" aria-label="Dismiss announcement">&times;</button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var bar = document.getElementById('promo-bar');
+            if (!bar) return;
+            try { if (localStorage.getItem('eyd-promo-webapp') === 'dismissed') { bar.remove(); return; } } catch (e) {}
+            bar.querySelector('.promo-close').addEventListener('click', function () {
+                try { localStorage.setItem('eyd-promo-webapp', 'dismissed'); } catch (e) {}
+                bar.classList.add('is-closing');
+                setTimeout(function () { bar.remove(); }, 300);
+            });
+        })();
+    </script>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">

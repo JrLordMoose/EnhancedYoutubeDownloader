@@ -315,6 +315,27 @@
     </script>
 </head>
 <body>
+    <!-- Web app announcement (dismissible, remembered in localStorage) -->
+    <div class="promo-bar" id="promo-bar" role="region" aria-label="Announcement">
+        <div class="promo-bar-inner">
+            <span class="promo-badge">New</span>
+            <p class="promo-text"><strong>The web app is here.</strong><span class="promo-long"> Save videos as MP4 or MP3 right from your phone's browser, nothing to install.</span></p>
+            <a class="promo-link" href="https://enhanced-youtube-downloader-web.fly.dev/" target="_blank" rel="noopener">Try it free <span aria-hidden="true">→</span></a>
+            <button type="button" class="promo-close" aria-label="Dismiss announcement">&times;</button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var bar = document.getElementById('promo-bar');
+            if (!bar) return;
+            try { if (localStorage.getItem('eyd-promo-webapp') === 'dismissed') { bar.remove(); return; } } catch (e) {}
+            bar.querySelector('.promo-close').addEventListener('click', function () {
+                try { localStorage.setItem('eyd-promo-webapp', 'dismissed'); } catch (e) {}
+                bar.classList.add('is-closing');
+                setTimeout(function () { bar.remove(); }, 300);
+            });
+        })();
+    </script>
     <!-- Navigation -->
     <nav class="nav">
         <div class="container">
@@ -1016,6 +1037,47 @@
                     </button>
                     <div class="faq-answer">
                         <p>Use <strong>Windows Settings › Apps › Installed apps › Enhanced YouTube Downloader › Uninstall</strong>, the app's <strong>Settings › Advanced › Uninstall</strong>, or the optional uninstall shortcut you chose during setup. You're asked whether to also remove your settings and saved app data (choose No to keep them for a reinstall). <strong>Your downloaded videos are never deleted.</strong> Every shortcut the installer made is removed, including pinned ones; Windows doesn't let apps unpin themselves, so a pinned taskbar button may linger until you sign out or right-click › Unpin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web app banner -->
+    <section class="webapp-banner" aria-labelledby="webapp-banner-title">
+        <div class="container">
+            <div class="webapp-banner-card">
+                <div class="webapp-banner-copy">
+                    <span class="platform-eyebrow">📱 New · Web app</span>
+                    <h2 id="webapp-banner-title">Download on the go. Nothing to install.</h2>
+                    <p class="webapp-banner-lead">No computer nearby? The free web version runs in your phone's browser: paste a link, pick MP4 or MP3, and save it.</p>
+                    <ul class="webapp-features">
+                        <li><span class="webapp-feature-icon" aria-hidden="true">▶</span><span><strong>YouTube, TikTok, X and more</strong> from one box</span></li>
+                        <li><span class="webapp-feature-icon" aria-hidden="true">♪</span><span><strong>MP4 video or MP3 audio</strong>, you choose the quality</span></li>
+                        <li><span class="webapp-feature-icon" aria-hidden="true">↗</span><span><strong>iPhone, iPad and Android</strong>: share a link straight from an app</span></li>
+                        <li><span class="webapp-feature-icon" aria-hidden="true">✓</span><span><strong>Free, no account</strong>, works in any browser</span></li>
+                    </ul>
+                    <div class="webapp-banner-actions">
+                        <a href="https://enhanced-youtube-downloader-web.fly.dev/" class="btn btn-primary btn-large btn-stacked" target="_blank" rel="noopener" aria-label="Open the web app">
+                            <span class="btn-content">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z" />
+                                </svg>
+                                <span class="btn-main-text">OPEN THE WEB APP</span>
+                            </span>
+                            <span class="btn-subtitle">Free | Any phone or browser | No install</span>
+                        </a>
+                        <a href="#download" class="btn btn-secondary">Get the desktop app</a>
+                    </div>
+                </div>
+                <div class="webapp-banner-visual" aria-hidden="true">
+                    <div class="webapp-phone">
+                        <div class="webapp-phone-notch"></div>
+                        <div class="webapp-phone-title">Enhanced YouTube Downloader</div>
+                        <div class="webapp-phone-input">youtube.com/watch?v=…</div>
+                        <div class="webapp-phone-chips"><span class="is-on">MP4</span><span>MP3</span><span>1080p</span></div>
+                        <div class="webapp-phone-progress"><span></span></div>
+                        <div class="webapp-phone-save">Save video</div>
                     </div>
                 </div>
             </div>
