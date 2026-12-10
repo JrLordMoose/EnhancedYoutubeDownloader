@@ -3786,7 +3786,7 @@ body.mobile-menu-open {
 .platform-grid { align-items: start; }
 .platform-details { margin-top: 0; }
 
-/* "Learn more about [system]" link and its guide pop-up (downloads.html, index.html) */
+/* "Learn more for [system]" link and its guide pop-up (downloads.html, index.html) */
 .guide-learn-more {
     align-self: flex-start;
     background: none; border: 0; padding: 4px 0; cursor: pointer;

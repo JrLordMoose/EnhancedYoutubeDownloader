@@ -235,7 +235,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-// "Learn more about [system]" pop-up: one dialog, two guides (Help Center for everyone, GitHub for technical users)
+// "Learn more for [system]" pop-up: one dialog, two guides (Help Center for everyone, GitHub for technical users)
 (function () {
     var dialog = document.getElementById('guide-dialog');
     if (!dialog) return;
