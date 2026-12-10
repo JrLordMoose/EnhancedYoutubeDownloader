@@ -4,9 +4,14 @@
   <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JrLordMoose/EnhancedYoutubeDownloader?label=latest&color=F9A825"></a>
   <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/JrLordMoose/EnhancedYoutubeDownloader/total?color=2b2e2e"></a>
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white">
-  <img alt="macOS and Linux beta" src="https://img.shields.io/badge/macOS%20%7C%20Linux-beta-6b7273">
+  <a href="guides/macos.md"><img alt="macOS 12+ beta" src="https://img.shields.io/badge/macOS-12%2B%20beta-000000?logo=apple&logoColor=white"></a>
+  <a href="guides/linux.md"><img alt="Linux x64 beta" src="https://img.shields.io/badge/Linux-x64%20beta-FCC624?logo=linux&logoColor=black"></a>
+  <a href="https://enhanced-youtube-downloader-web.fly.dev/"><img alt="Web app" src="https://img.shields.io/badge/Web%20app-iPhone%20%7C%20Android-7c3aed"></a>
   <img alt=".NET 9" src="https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet&logoColor=white">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader"><img alt="Open source" src="https://img.shields.io/badge/open%20source-yes-brightgreen?logo=github"></a>
+  <a href="#is-it-safe"><img alt="No malware, no ads, no tracking" src="https://img.shields.io/badge/no%20ads%20%C2%B7%20no%20tracking-%E2%9C%93-brightgreen"></a>
+  <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/actions/workflows/ci.yml"><img alt="CI build" src="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/JrLordMoose/EnhancedYoutubeDownloader"></a>
   <a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2"><img alt="Help Center" src="https://img.shields.io/badge/Help%20Center-Notion-000000?logo=notion&logoColor=white"></a>
 </p>

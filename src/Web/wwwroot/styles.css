@@ -172,3 +172,11 @@ input[type="url"]:focus, select:focus { outline: 2px solid var(--primary); outli
 }
 
 [hidden] { display: none !important; }
+
+/* Trust badges in the footer: self-hosted, no third-party requests */
+.trust-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px auto 10px; max-width: 640px; }
+.trust-badge { display: inline-flex; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-weight: 600; line-height: 1; text-decoration: none; }
+.trust-badge:hover, .trust-badge:focus-visible { border-color: var(--primary); outline: none; }
+.trust-badge-label { display: inline-flex; align-items: center; gap: 5px; padding: 6px 7px; background: var(--surface-2); color: var(--text); }
+.trust-badge-label svg { width: 13px; height: 13px; fill: var(--primary); flex-shrink: 0; }
+.trust-badge-value { display: inline-flex; align-items: center; padding: 6px 7px; background: rgba(249, 168, 37, 0.14); color: var(--primary-light); }

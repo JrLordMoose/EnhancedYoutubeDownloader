@@ -3831,3 +3831,28 @@ body.mobile-menu-open {
     .guide-dialog-inner { padding: 24px 16px 16px; }
     .guide-option { padding: 14px 12px; gap: 10px; }
 }
+
+/* FAQ answers with several paragraphs: space them apart; allow longer answers */
+.faq-answer p + p { margin-top: var(--spacing-md, 16px); }
+.faq-answer.active { max-height: 2400px; }
+
+/* Trust badges (footers): self-hosted, each links to its evidence */
+.trust-badges {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    max-width: 960px; margin: 0 auto var(--spacing-xl); padding: 0 var(--spacing-lg);
+}
+.trust-badge {
+    display: inline-flex; align-items: stretch; overflow: hidden;
+    border: 1px solid var(--glass-border); border-radius: 6px;
+    font-size: 0.78rem; font-weight: 600; line-height: 1; text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.trust-badge:hover, .trust-badge:focus-visible { border-color: var(--primary); transform: translateY(-1px); outline: none; }
+.trust-badge-label {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px;
+    background: var(--bg-surface); color: var(--text-primary);
+}
+.trust-badge-label svg { width: 14px; height: 14px; fill: var(--primary); flex-shrink: 0; }
+.trust-badge-value { display: inline-flex; align-items: center; padding: 6px 8px; background: rgba(249, 168, 37, 0.14); color: var(--primary-light); }
+.trust-badge--img { border: 0; border-radius: 4px; align-items: center; }
+.trust-badge--img img { display: block; height: 20px; width: auto; }
