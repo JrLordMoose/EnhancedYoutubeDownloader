@@ -1,6 +1,6 @@
 # Context Learning Index
 
-**Last Updated**: 2026-12-10 · **Total**: 13 · **Critical**: 6
+**Last Updated**: 2026-12-11 · **Total**: 14 · **Critical**: 6
 
 ---
 
@@ -22,6 +22,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-11 | [Web App Failures Are Server-Side Blocks](December%202026/2026-12-11_Context_Session_45.md) | api | Read `fly logs` and test the URL from the server (`fly ssh console`); TikTok sensitive posts need a signed-in adult; never route via ssstik/app API or accept cookies on the web; null vcodec = video. |
 | 2026-12-10 | [Responsive Checks Must Look Past overflow: clip](December%202026/2026-12-10_Context_Session_44.md) | ui | `section { overflow-x: clip }` hides cut-off content from scrollWidth checks. Run the element/clip-parent check at 320–1440 px on every docs page; `min-width: 0` on flex children; buttons must be able to wrap. |
 | 2026-12-08 | [Cross-Platform Builds (Linux/macOS) and WSL Testing](December%202026/2026-12-08_Context_Session_43.md) | build | Tool names via `$(ToolExt)`/`ToolPaths` (yt-dlp.exe is in git); never migrate a non-JSON legacy settings file; bundle libICE/libSM; no Unix .zip on releases; installer test builds = 99.0.0 only. |
 | 2026-12-08 | [GitHub Actions for the 3-OS Build and Release](December%202026/2026-12-08_Context_Session_43b.md) | build | PowerShell `switch` needs `; break`; no `Expand-Archive` under Actions (use ZipFile); `chmod +x` via git + `bash` in workflows; `macos-latest` not `macos-14`; test download scripts in an empty folder. |
