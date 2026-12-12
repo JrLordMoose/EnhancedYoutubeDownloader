@@ -2,6 +2,13 @@
 
 User-facing changes per release. The app's update dialog shows the "What's New" bullets from each GitHub release.
 
+## v0.5.2 - 2026-12-12 - Loading indicators so downloads never look stuck
+
+- Downloads never look stuck: a small spinner shows next to each running download, and the progress bar keeps moving while a download starts, waits for a free slot or finishes up
+- The web version shows the same spinner and moving bar, plus a "Still working" note when a long or high-quality video takes a while before progress appears
+
+Terms: v1.4 (last updated 2026-12-11) - unchanged
+
 ## v0.5.1 - 2026-12-11 - Welcome animations, sign-in guide and terms v1.4
 
 - New: a short welcome animation plays when you start your very first download, and a celebration animation when an update finishes installing (you can skip either one, and they respect your system's reduced-motion setting)

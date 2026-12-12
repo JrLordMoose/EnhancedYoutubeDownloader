@@ -20,19 +20,19 @@
 > **🆕 New: the web version is here.** No computer? Download YouTube & online videos on the go, right from your phone: **[Open the web app →](https://enhanced-youtube-downloader-web.fly.dev/)**
 > Paste a link, pick MP4 or MP3, save. Works with YouTube, TikTok, Instagram, X, Facebook and 8 more sites. Free, no install, no account. [Guide and limits](guides/web.md).
 >
-> **🐧🍎 macOS and Linux (beta)** desktop downloads are here since v0.5.1: see [macOS](#macos-beta) and [Linux](#linux-beta), or every option on the [Download Options page](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html).
+> **🐧🍎 macOS and Linux (beta)** desktop downloads are here since v0.5.2: see [macOS](#macos-beta) and [Linux](#linux-beta), or every option on the [Download Options page](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html).
 
 | | Topic | What to know |
 |---|---|---|
 | 📱 | **Web version (new)** | No PC? [Use it in your phone's browser](https://enhanced-youtube-downloader-web.fly.dev/): YouTube & online videos as MP4 or MP3, nothing to install. |
-| 🐧 | **macOS & Linux (beta)** | From v0.5.1: [.dmg for macOS](#macos-beta) and [AppImage for Linux](#linux-beta). The Linux download is large (~150 MB) because everything is bundled. |
+| 🐧 | **macOS & Linux (beta)** | From v0.5.2: [.dmg for macOS](#macos-beta) and [AppImage for Linux](#linux-beta). The Linux download is large (~150 MB) because everything is bundled. |
 | 🎉 | **Automatic updates** | Fixed in v0.4.10 and newer. On **v0.4.8 or older**? Download the [latest installer](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once; after that the app updates itself. |
 | 🛠️ | **Installer blocked?** | Windows 11 *Smart App Control*, Edge or SmartScreen warnings: see [Troubleshooting](#troubleshooting) (steps, screenshots, each browser). |
 | 📬 | **Release emails** | [Sign up](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) for an email when a new version is out, from **Thiink Media Graphics**. [Unsubscribe any time](https://whimsical-shock-d5d.notion.site/6-Get-Help-Contact-429eeb9638a081d8b55ac50a65e134d7). |
 | 🐞 | **Bug or idea?** | Tell us on the [Bug Report & Suggestion Form](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform). Your reports shape the next release. |
 | 📖 | **New to the app?** | The [Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2) has tutorials, every setting explained, a glossary and an FAQ. |
 
-A free, open-source app for Windows (macOS and Linux in beta from v0.5.1) for downloading videos and audio from YouTube, TikTok, X / Twitter, Facebook and 1,800+ other sites, with a clean queue, subtitles, MP3 export and automatic updates.
+A free, open-source app for Windows (macOS and Linux in beta from v0.5.2) for downloading videos and audio from YouTube, TikTok, X / Twitter, Facebook and 1,800+ other sites, with a clean queue, subtitles, MP3 export and automatic updates.
 
 **Created by Mustapha C.A Jr** · designed in partnership with **[Thiink Media Graphics](https://www.thiinkmediagraphics.com/)**
 
@@ -55,7 +55,7 @@ The landing page has the download button, screenshots, an install walkthrough an
 <br>
 
 ### Core Features
-- ✅ Windows 10/11 (installer with automatic updates), plus macOS and Linux (beta) from v0.5.1
+- ✅ Windows 10/11 (installer with automatic updates), plus macOS and Linux (beta) from v0.5.2
 - ✅ Download single videos, playlists, and channels
 - ✅ MP4, WebM and MP3 (with selectable MP3 bitrate)
 - ✅ Subtitles in your language: embedded, burned-in, or a separate .srt file
@@ -266,7 +266,7 @@ Pick your system on the **[Download Options page](https://jrlordmoose.github.io/
 
 | System | Download | Easy guide (Help Center) | Technical guide |
 |---|---|---|---|
-| **Windows 10/11** | [Setup .exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.1/EnhancedYoutubeDownloader-Setup-v0.5.1.exe) (~93 MB) | [Install on Windows](https://whimsical-shock-d5d.notion.site/Install-on-Windows-432eeb9638a081588b38c38b1aa934e6) | [guides/windows.md](guides/windows.md) |
+| **Windows 10/11** | [Setup .exe](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v0.5.2/EnhancedYoutubeDownloader-Setup-v0.5.2.exe) (~93 MB) | [Install on Windows](https://whimsical-shock-d5d.notion.site/Install-on-Windows-432eeb9638a081588b38c38b1aa934e6) | [guides/windows.md](guides/windows.md) |
 | **macOS 12+** (beta) | [.dmg](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) (Apple Silicon ~115 MB, Intel ~125 MB) | [Install on Mac](https://whimsical-shock-d5d.notion.site/Install-on-Mac-432eeb9638a0813fbe51d80f8b6d854d) | [guides/macos.md](guides/macos.md) |
 | **Linux x64** (beta) | [AppImage](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) (~150 MB) or .tar.gz (~159 MB) | [Install on Linux](https://whimsical-shock-d5d.notion.site/Install-on-Linux-432eeb9638a0815cbcf3c4499072c5d6) | [guides/linux.md](guides/linux.md) |
 | **Phone / any browser** | [Open the web app](https://enhanced-youtube-downloader-web.fly.dev/), nothing to install | [Use the web app](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) | [guides/web.md](guides/web.md) |
@@ -358,7 +358,7 @@ dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r win-x6
 # 2. Build installer with Inno Setup
 "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
 
-# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.5.1.exe
+# Installer output: release/EnhancedYoutubeDownloader-Setup-v0.5.2.exe
 ```
 
 **Installer Features:**

@@ -3,7 +3,7 @@
 
 param(
     [string]$Configuration = "Release",
-    [string]$Version = "0.5.1"
+    [string]$Version = "0.5.2"
 )
 
 $ErrorActionPreference = "Stop"
