@@ -181,35 +181,47 @@ EnhancedYoutubeDownloader-X.X.X.zip
 
 ---
 
-## ✅ Pending Deploy / Approvals (scheduled tasks)
+## ✅ Pending Deploy / Approvals (cloud scheduled tasks)
 
-**No release ships without the owner's approval.** The scheduled tasks `eyd-monthly-health-check` and `eyd-feedback-and-updates` prepare fixes on a LOCAL branch `fix/YYYY-MM-DD` and record them in
-`C:\Users\leore\.claude\scheduled-tasks\eyd-feedback-and-updates\state.json` → `pendingDeploy {version, branch, threadId, createdAt}`.
+**The scheduled jobs run in the cloud** (since 2026-12-12, claude.ai/code/routines, PC can be off): "EYD feedback & release
+emails" (daily 10:00 and 22:00 ET) and "EYD monthly health check" (last day of the month, 09:00 ET). Their instructions are
+`automation/feedback-and-updates.md` and `automation/monthly-health-check.md` (edit + push to change them); see
+`automation/README.md`. The old local tasks and their `state.json` are gone.
 
-When the owner says **"deploy"** or **"approve"** in Claude (or replies `deploy`/`Deploy`/`approve`/`Approve` to the approval email, which the task checks):
-1. Read `pendingDeploy` from that state file. If it's empty, say there's nothing pending.
-2. Merge the branch into `main`, then run the full release checklist above:
-   - version bump in every location;
+**State** lives in the private Google Sheet "EYD Audience & Feedback Ledger", tab `State` (Key | Value as JSON), with a run
+log in tab `TaskLog`. The sheet ID is in the cloud task prompts and the local Claude memory, never in this public repo.
+
+**No release ships without the owner's approval.** The tasks prepare fixes on a pushed branch `fix/YYYY-MM-DD` and record
+`pendingDeploy {version, branch, threadId, createdAt, approvedAt?}` in the State tab. The cloud can't build the Windows
+installer, so when the owner approves by email, the task replies "say deploy in Claude on your PC".
+
+When the owner says **"deploy"** or **"approve"** in Claude:
+1. Read `pendingDeploy` from the State tab. If it's empty, say there's nothing pending.
+2. `git fetch origin <branch>`, merge it into `main`, then run the full release checklist above:
+   - version bump in every location (`prepare-release.py bump`);
+   - run the pseudo-update test first if the fix touches update code or UI;
    - `build-installer.ps1`;
-   - push and `gh release create` with BOTH the EXE and the ZIP, as JrLordMoose;
+   - push and `gh release create` with BOTH the EXE and the ZIP, as JrLordMoose; run `release-unix.yml`;
    - verify, then switch gh back to ThiinkMG.
-3. Clear `pendingDeploy` in the state file, and add a line to the session log and `Scheduled Logs/INDEX.md`.
+3. Set `pendingDeploy` to `null` in the State tab, add a TaskLog row and a line to the session log and `Scheduled Logs/INDEX.md`.
 
-**Release emails** (`eyd-feedback-and-updates`, daily check-ins at 10:00 and 22:00):
-- Drafts use the branded template next to its SKILL.md (hero = newest `ytd-main-app-screenshot(N)`, Useful links footer).
-- A draft auto-sends 24 hours after it's created unless the owner sent it manually (detected in Gmail Sent) or deleted it.
-- A draft or sent email that names an older version than the latest release is re-drafted for the latest one.
-- Every release email has a web-version block: state.json `webAppUrl` null → "Coming soon"; set → "Open the web version" button + footer link. Set `webAppUrl` when the web app (`src/Web`) goes live.
+**Release emails** (cloud feedback task):
+- Drafts use `automation/release-email-template.html` (hero = newest `ytd-main-app-screenshot(N)`, Useful links footer).
+- A draft auto-sends 24 hours after it's created, or at `pendingDraft.sendAt` if the owner set one, unless the owner sent it
+  manually (detected in Gmail Sent) or deleted it.
+- A draft or sent email that names an older version than the latest release is re-drafted for the latest one. So publish a
+  release BEFORE its email goes out, never after.
+- Every release email has a web-version block from the State tab's `webAppUrl` (set → "Open the web version" button).
 - **Web app is live** (2026-12-08): https://enhanced-youtube-downloader-web.fly.dev/ — Fly.io app `enhanced-youtube-downloader-web`, org slug `personal`. Redeploy from the repo root every week or two: `fly deploy --config src/Web/fly.toml --dockerfile src/Web/Dockerfile --ha=false --remote-only` (one machine only: jobs are in memory).
 
-When the owner says **"send the release email now"**: read `pendingDraft` in the same state file. If it's empty, say so. Otherwise, first check Gmail Sent so nothing is sent twice. Then send it with the Gmail connector's `send_message(draftId)` and record it the way the task does (notifiedRows, ledger Sends/Contacts, clear `pendingDraft`). Never send release drafts from Gmail's compose window: the inline screenshot is lost. Hosted image links (Imgur etc.) are stripped by the connector too.
+When the owner says **"send the release email now"**: read `pendingDraft` in the State tab. If it's empty, say so. Otherwise, first check Gmail Sent so nothing is sent twice. Then send it with the Gmail connector's `send_message(draftId)` and record it the way the task does (ledger Sends/Contacts, `lastNotifiedVersion`, `pendingDraft` → null, TaskLog row). Never send release drafts from Gmail's compose window: the inline screenshot is lost. Hosted image links (Imgur etc.) are stripped by the connector too.
 
 When the owner says **"replace main image"** or **"skip main image"** in Claude:
-1. Read `pendingImageUpdate` in the same state file. If it's empty, say there's nothing pending.
+1. Read `pendingImageUpdate` in the State tab. If it's empty, say there's nothing pending.
 2. **Check first.** If the newest screenshot is already shown on GitHub (README), the landing page (`docs/index.html` and the live site) and Notion (only where a main screenshot appears), report that and change nothing.
 3. **replace:** update every place listed in `docs/images/README.md`, commit, push as JrLordMoose (switch back after), log the session and report.
 4. **skip:** change nothing.
-5. Either way, clear `pendingImageUpdate`.
+5. Either way, set `pendingImageUpdate` to `null`.
 
 Test updates ("pseudo updates") are local-only with version **99.0.0** and are never published (see learning 39c).
 

@@ -1,12 +1,14 @@
 # 🗓️ Scheduled Logs
 
-Findings from the **monthly health check**, an automated Claude task that runs on the **last day of
-every month at 9:00 AM** (task `eyd-monthly-health-check`, under **Scheduled** in the Claude app).
+Findings from the **monthly health check**, a **cloud scheduled task** on claude.ai that runs on the **last day of
+every month at 9:00 AM ET**, even with the PC off (instructions: [`automation/monthly-health-check.md`](../automation/monthly-health-check.md);
+since 2026-12-12, before that a local Claude app task). Cloud runs use Linux and no cookies: YouTube may show as
+CLOUD-LIMITED, and the pseudo-update test is left for the PC before a release.
 
 **Start here:** [INDEX.md](INDEX.md) has one line per run, newest first.
 
 ## What each run does
-1. Updates the bundled yt-dlp if a newer one is out, builds the app and runs every unit test.
+1. Notes the newest yt-dlp (the installer build on the PC bundles it), builds the app and runs every unit test.
 2. Runs [`tools/HealthCheck`](../tools/HealthCheck/README.md): real MP4 and MP3 downloads on every supported platform, each file checked with ffmpeg.
 3. Audits every setting: shown in the dialog, actually used, restored by Cancel, cleared by Reset All.
 4. Checks the release channel: the latest GitHub release has both the installer EXE and the auto-update ZIP, and the landing-page download links work.

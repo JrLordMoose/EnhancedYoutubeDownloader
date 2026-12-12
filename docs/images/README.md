@@ -25,7 +25,7 @@ Rules:
 
 When a new number is added, update the places that show it: `docs/index.html` (hero image, screenshot
 card, JSON-LD `image`/`screenshot`/`logo`), `docs/js/main.js` (preload), `docs/sitemap.xml` and
-`README.md` (top image). The release-email task (`eyd-feedback-and-updates`) finds the newest file by
+`README.md` (top image). The cloud release-email task (`automation/feedback-and-updates.md`) finds the newest file by
 itself.
 
 To find the current one:

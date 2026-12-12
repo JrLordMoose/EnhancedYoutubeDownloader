@@ -1,0 +1,117 @@
+<!--
+  Release email template for the cloud feedback-and-updates task (Step 4.2). Fill every {{PLACEHOLDER}}:
+  {{VERSION}}       e.g. 0.4.17
+  {{TITLE}}         release title after "vX.Y.Z - " (e.g. Troubleshooting help and terms v1.1)
+  Hero image: src="cid:att0" = the FIRST attachment, sent inline (see feedback-and-updates.md Step 4.2). The Gmail connector
+  REMOVES every <img> that isn't an inline cid attachment, so never use a URL here.
+  {{WHATS_NEW}}     3-6 <li style="margin:0 0 8px 0;">…</li> items, paraphrased from the release notes
+  {{UNSUBSCRIBE}}    if State tab unsubscribeFormUrl is set:
+                    <a href="URL" style="color:#9aa0a1;">Unsubscribe</a> · or <a href="mailto:team@thiinkmediagraphics.com?subject=Unsubscribe%20EYD%20updates" style="color:#9aa0a1;">email us to unsubscribe</a>
+                    otherwise: <a href="mailto:team@thiinkmediagraphics.com?subject=Unsubscribe%20EYD%20updates" style="color:#9aa0a1;">Unsubscribe</a>
+  {{WEB_APP}}       web version announcement, from the State tab webAppUrl:
+                    - webAppUrl set (site is live):
+                      <tr><td style="padding:0 28px 16px 28px;"><table bgcolor="#2b2e2e" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#2b2e2e;border-radius:8px;"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.55;color:#e8e8e8;"><strong style="color:#F9A825;">📱 New: use it on your phone.</strong> No computer? Download YouTube &amp; online videos on the go, right in your phone's browser. Paste a link, pick MP4 or MP3, save. Free, no install, no account.<br><a href="WEB_APP_URL" style="display:inline-block;margin-top:10px;background-color:#F9A825;color:#1f2324;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:6px;">Open the web version</a></td></tr></table></td></tr>
+                    - webAppUrl null (not deployed yet):
+                      <tr><td style="padding:0 28px 16px 28px;"><table bgcolor="#2b2e2e" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#2b2e2e;border-radius:8px;"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.55;color:#e8e8e8;"><strong style="color:#F9A825;">📱 Coming soon: the web version.</strong> No computer? You'll soon be able to download YouTube &amp; online videos on the go, right in your phone's browser. Free, no install, no account. We'll email you the link when it's live.</td></tr></table></td></tr>
+  {{WEB_LINK}}      webAppUrl set: <a href="WEB_APP_URL" style="color:#ffffff;text-decoration:none;">📱 Web version (phone)</a><br>   otherwise empty
+  {{TERMS_NOTE}}    if the release changed the terms: <p style="…">The Terms of Use and Privacy Policy were updated to version X; the app asks you to accept them once when you update.</p>  otherwise empty
+  Email-safe: tables + inline styles only, 600px wide, no scripts, no external CSS, no web fonts.
+  Colours: ALWAYS background-color (+ bgcolor attribute on td/table). The connector strips the `background:` shorthand.
+  Brand: dark #343838 / #2b2e2e, accent #F9A825, text #1f2324, muted #6b7273.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enhanced YouTube Downloader v{{VERSION}}</title></head>
+<body bgcolor="#f2f2f0" style="margin:0;padding:0;background-color:#f2f2f0;">
+<div style="display:none;max-height:0;overflow:hidden;">Enhanced YouTube Downloader v{{VERSION}} is out: {{TITLE}}.</div>
+<table bgcolor="#f2f2f0" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f2f2f0;">
+<tr><td align="center" style="padding:24px 12px;">
+<table bgcolor="#ffffff" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:12px;overflow:hidden;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1f2324;">
+
+  <!-- Header -->
+  <tr><td bgcolor="#2b2e2e" style="background-color:#2b2e2e;padding:22px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="font-size:20px;font-weight:700;color:#ffffff;">Enhanced <span style="color:#F9A825;">YouTube</span> Downloader</td>
+      <td align="right"><span style="display:inline-block;background-color:#F9A825;color:#1f2324;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;">NEW · v{{VERSION}}</span></td>
+    </tr></table>
+  </td></tr>
+
+  <!-- Hero screenshot -->
+  <tr><td bgcolor="#2b2e2e" style="background-color:#2b2e2e;padding:0 28px 24px 28px;">
+    <a href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/" style="text-decoration:none;">
+      <img src="cid:att0" width="544" alt="Enhanced YouTube Downloader main window with finished downloads" style="display:block;width:100%;max-width:544px;height:auto;border:0;border-radius:8px;">
+    </a>
+  </td></tr>
+
+  <!-- Intro -->
+  <tr><td style="padding:28px 28px 8px 28px;">
+    <h1 style="margin:0 0 8px 0;font-size:24px;line-height:1.3;color:#1f2324;">Version {{VERSION}} is here</h1>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#454b4c;">Hi there! A new version of Enhanced YouTube Downloader is ready: <strong>{{TITLE}}</strong>.</p>
+  </td></tr>
+
+  <!-- What's new -->
+  <tr><td style="padding:16px 28px 4px 28px;">
+    <h2 style="margin:0 0 10px 0;font-size:16px;color:#1f2324;border-left:4px solid #F9A825;padding-left:10px;">What's new</h2>
+    <ul style="margin:0;padding:0 0 0 20px;font-size:15px;line-height:1.55;color:#1f2324;">{{WHATS_NEW}}</ul>
+    {{TERMS_NOTE}}
+  </td></tr>
+
+  <!-- CTA -->
+  <tr><td align="center" style="padding:24px 28px 8px 28px;">
+    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/download/v{{VERSION}}/EnhancedYoutubeDownloader-Setup-v{{VERSION}}.exe" style="display:inline-block;background-color:#F9A825;color:#1f2324;font-size:16px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:8px;">⬇ Download v{{VERSION}} for Windows</a>
+    <p style="margin:10px 0 0 0;font-size:13px;color:#6b7273;">Free · Windows 10/11 · <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v{{VERSION}}" style="color:#6b7273;">Release notes</a></p>
+  </td></tr>
+
+  <!-- How to update -->
+  <tr><td style="padding:16px 28px;">
+    <table bgcolor="#fff8e1" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#fff8e1;border-radius:8px;"><tr><td style="padding:14px 16px;font-size:14px;line-height:1.55;color:#454b4c;">
+      <strong style="color:#1f2324;">Already on v0.4.10 or newer?</strong> Just open the app and click <strong>Update Now</strong>.<br>
+      <strong style="color:#1f2324;">On v0.4.8 or older?</strong> Download the installer above once; it updates in place and keeps your settings.<br>
+      <strong style="color:#1f2324;">Installer blocked by Windows?</strong> See the <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/TROUBLESHOOTING.md" style="color:#b37400;">troubleshooting guide</a> (Smart App Control, SmartScreen, Edge).
+    </td></tr></table>
+  </td></tr>
+
+  <!-- Web version announcement -->
+  {{WEB_APP}}
+
+  <!-- Feedback CTA -->
+  <tr><td style="padding:8px 28px 24px 28px;">
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#454b4c;"><strong style="color:#1f2324;">Help shape the next version.</strong> Found a bug, a workaround or have an idea? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform" style="color:#b37400;font-weight:600;">Report a bug or request a feature</a>. Your reports decide what we fix next.</p>
+  </td></tr>
+
+  <!-- Links footer -->
+  <tr><td bgcolor="#2b2e2e" style="background-color:#2b2e2e;padding:24px 28px;">
+    <p style="margin:0 0 12px 0;font-size:13px;font-weight:700;color:#F9A825;letter-spacing:.5px;">USEFUL LINKS</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:13px;line-height:1.9;">
+      <tr>
+        <td width="50%" valign="top">
+          <a href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/" style="color:#ffffff;text-decoration:none;">🌐 Website</a><br>
+          {{WEB_LINK}}
+          <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader" style="color:#ffffff;text-decoration:none;">💻 GitHub (source code)</a><br>
+          <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" style="color:#ffffff;text-decoration:none;">📦 All releases</a><br>
+          <a href="https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2" style="color:#ffffff;text-decoration:none;">📖 Help Center &amp; Wiki</a><br>
+          <a href="https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703" style="color:#ffffff;text-decoration:none;">🛠️ Troubleshooting &amp; FAQ</a>
+        </td>
+        <td width="50%" valign="top">
+          <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/COOKIES_GUIDE.md" style="color:#ffffff;text-decoration:none;">🍪 Cookies guide (sign-in sites)</a><br>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform" style="color:#ffffff;text-decoration:none;">🐞 Report a bug / suggest</a><br>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform" style="color:#ffffff;text-decoration:none;">📬 Release-email sign-up</a><br>
+          <a href="https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5" style="color:#ffffff;text-decoration:none;">📜 Terms of Use</a><br>
+          <a href="https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9" style="color:#ffffff;text-decoration:none;">🔒 Privacy Policy</a>
+        </td>
+      </tr>
+    </table>
+  </td></tr>
+
+  <!-- Legal footer -->
+  <tr><td bgcolor="#232525" style="background-color:#232525;padding:16px 28px;font-size:12px;line-height:1.6;color:#9aa0a1;">
+    Created by Mustapha C.A Jr · in partnership with <a href="https://www.thiinkmediagraphics.com/" style="color:#F9A825;text-decoration:none;">Thiink Media Graphics</a><br>
+    This is an automated message from Thiink Media Graphics. This mailbox isn't monitored; please use the form above.
+    You're receiving this because you signed up for release emails. {{UNSUBSCRIBE}}
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

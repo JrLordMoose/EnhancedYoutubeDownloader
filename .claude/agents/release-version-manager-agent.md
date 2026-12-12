@@ -175,9 +175,9 @@ for Linux or macOS**: Onova would pick it up as a Windows update. If the workflo
 Windows release is still fine: report it and leave the Unix files out (the app on macOS/Linux
 only offers updates when its own file is on the latest release). Then switch the gh
 account back (`gh auth switch --user ThiinkMG`), add a line to the session log and to
-`Scheduled Logs/INDEX.md`, and clear `pendingDeploy` in
-`C:\Users\leore\.claude\scheduled-tasks\eyd-feedback-and-updates\state.json` if this release
-came from it.
+`Scheduled Logs/INDEX.md`, and set `pendingDeploy` to `null` in the
+ledger sheet's `State` tab (see `automation/README.md`) if this release came from it. Publish the
+release BEFORE its email goes out: the cloud email task re-drafts emails that name an older version.
 
 ## Owner's checklist after publishing
 

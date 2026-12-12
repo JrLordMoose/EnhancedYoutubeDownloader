@@ -17,12 +17,15 @@ var cookies = GetArg("--cookies") ?? string.Empty;
 var only = GetArg("--only");
 var timeout = TimeSpan.FromMinutes(int.TryParse(GetArg("--timeout-minutes"), out var t) ? t : 5);
 var baseDir = AppContext.BaseDirectory;
-var ffmpeg = Path.Combine(baseDir, "ffmpeg.exe");
-var ytdlp = Path.Combine(baseDir, "yt-dlp.exe");
+// Tool names per OS (yt-dlp.exe on Windows, yt-dlp on Linux/macOS), same as the app
+var ffmpeg = Path.Combine(baseDir, EnhancedYoutubeDownloader.Core.Utils.ToolPaths.FileName("ffmpeg"));
+var ytdlp = Path.Combine(baseDir, EnhancedYoutubeDownloader.Core.Utils.ToolPaths.FileName("yt-dlp"));
 
 if (!File.Exists(ffmpeg) || !File.Exists(ytdlp))
 {
-    Console.Error.WriteLine("yt-dlp.exe / ffmpeg.exe missing next to the harness. Build from the repo so they are copied.");
+    Console.Error.WriteLine(
+        $"{Path.GetFileName(ytdlp)} / {Path.GetFileName(ffmpeg)} missing next to the harness. On Windows, build from the repo so they are copied; on Linux, put them in {baseDir}."
+    );
     return 2;
 }
 
