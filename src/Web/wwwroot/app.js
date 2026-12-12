@@ -3,12 +3,12 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const el = {
-    form: $('lookup'), url: $('url'), paste: $('paste'), lookupBtn: $('lookup-btn'), lookupError: $('lookup-error'),
+    form: $('lookup'), url: $('url'), paste: $('paste'), lookupBtn: $('lookup-btn'), lookupError: $('lookup-error'), lookupDesktop: $('lookup-desktop'),
     video: $('video'), thumb: $('thumb'), title: $('title'), meta: $('meta'),
     options: $('options'), qualityWrap: $('quality-wrap'), quality: $('quality'), start: $('start'),
     progress: $('progress'), statusText: $('status-text'), percent: $('percent'), bar: document.querySelector('.bar'), barFill: $('bar-fill'), cancel: $('cancel'),
     ready: $('ready'), save: $('save'), readyNote: $('ready-note'), iosTip: $('ios-tip'),
-    jobError: $('job-error'), again: $('again'), limits: $('limits'), sites: $('sites'),
+    jobError: $('job-error'), jobDesktop: $('job-desktop'), again: $('again'), limits: $('limits'), sites: $('sites'),
   };
 
   let current = null;   // video info
@@ -31,7 +31,13 @@
   }
 
   function show(node, visible) { node.hidden = !visible; }
-  function setError(node, message) { node.textContent = message || ''; show(node, !!message); }
+  function setError(node, message) {
+    node.textContent = message || '';
+    show(node, !!message);
+    // Errors that recommend the desktop app (sensitive TikTok posts, blocked sites…) get a button.
+    const cta = node === el.lookupError ? el.lookupDesktop : node === el.jobError ? el.jobDesktop : null;
+    if (cta) show(cta, !!message && /desktop app/i.test(message));
+  }
 
   function formatDuration(s) {
     if (!s && s !== 0) return '';

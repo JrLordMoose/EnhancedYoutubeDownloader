@@ -133,7 +133,10 @@ The [web app](https://enhanced-youtube-downloader-web.fly.dev/) runs on a small 
 | The file is too large (over 500 MB) | Pick a lower quality, or MP3 for audio only. |
 | "Too many requests" | Up to 10 downloads per hour per visitor. Wait a few minutes. |
 | The file is gone / the link stopped working | Files are deleted from the server about 30 minutes after they're ready. Paste the link again. |
+| "TikTok marked this post as sensitive" | TikTok shows these posts only to signed-in adults, and the web app's server can't use your sign-in (being logged in on your phone doesn't help). Use the desktop app with a cookies.txt ([Cookies Guide](COOKIES_GUIDE.md)). Details: [guides/web.md › Sensitive TikTok posts](guides/web.md#sensitive-tiktok-posts). |
 | "Prove it isn't a bot" or "needs a signed-in account" | The site is blocking the server for now. Try later, or use the desktop app with your own sign-in. |
+| "…is limiting requests from our server" | Usually Instagram. Wait a few minutes and try again. |
+| Bilibili or Rumble links are refused | They block the web app's server. Use the desktop app. |
 | The link isn't accepted | Only single videos or posts from the [supported sites](guides/web.md#supported-sites). |
 
 ---

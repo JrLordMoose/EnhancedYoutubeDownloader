@@ -13,6 +13,7 @@ You need it when a download fails with **"Sign-in required"** (the app also asks
 | YouTube says **"Sign in to confirm you're not a bot"** | YouTube is suspicious of your network (VPN, shared/office Wi-Fi, lots of downloads). This often comes and goes. |
 | **Private**, members-only or **age-restricted** videos | Only a signed-in account can watch them. |
 | **Instagram**, **Reddit**, **Vimeo** | These sites now require an account for most videos. |
+| **TikTok** posts marked *"may not be comfortable for some audiences"* | TikTok only shows them to signed-in adults. Export the cookies while signed in to tiktok.com. (The web app can't open these: it never uses your sign-in.) |
 
 ## What is a cookies.txt file?
 

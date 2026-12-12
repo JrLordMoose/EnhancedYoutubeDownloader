@@ -131,6 +131,8 @@ input[type="url"]:focus, select:focus { outline: 2px solid var(--primary); outli
 .btn + .btn, .btn-block + p, #progress .btn { margin-top: 10px; }
 
 .error { color: var(--error); margin: 12px 0 0; font-size: 15px; }
+.desktop-cta { margin-top: 12px; }
+.desktop-cta p { margin: 8px 0 0; text-align: center; }
 .muted { color: var(--text-2); }
 .small { font-size: 13px; }
 .sites { margin: 12px 0 0; }

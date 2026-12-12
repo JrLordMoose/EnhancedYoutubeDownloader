@@ -93,6 +93,10 @@
       </div>
       <button type="submit" id="lookup-btn" class="btn btn-primary btn-block">Get video</button>
       <p id="lookup-error" class="error" role="alert" hidden></p>
+      <div id="lookup-desktop" class="desktop-cta" hidden>
+        <a class="btn btn-ghost btn-block" href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html" target="_blank" rel="noopener">Get the free Desktop app</a>
+        <p class="muted small"><a href="#howto-errors" class="open-howto">Why can't the web version get this?</a></p>
+      </div>
       <p id="sites" class="muted small sites"></p>
     </form>
 
@@ -137,6 +141,9 @@
       </div>
 
       <p id="job-error" class="error" role="alert" hidden></p>
+      <div id="job-desktop" class="desktop-cta" hidden>
+        <a class="btn btn-ghost btn-block" href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html" target="_blank" rel="noopener">Get the free Desktop app</a>
+      </div>
       <button type="button" id="again" class="btn btn-ghost btn-block" hidden>Download another video</button>
     </section>
 
@@ -238,6 +245,8 @@
         <summary>When a download fails</summary>
         <ul>
           <li><strong>"Prove it isn't a bot" / "signed-in account":</strong> the site is blocking our server for now. Try again later, or use the desktop app, which can use your own sign-in (<a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/COOKIES_GUIDE.md" target="_blank" rel="noopener noreferrer">guide</a>).</li>
+          <li><strong>"TikTok marked this post as sensitive":</strong> TikTok shows these posts only to signed-in adults. The web version downloads through our server, which can't use your sign-in, so being logged in to TikTok on this device doesn't help, and we never ask for your login. Use the <a href="https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html" target="_blank" rel="noopener">free desktop app</a> with your own sign-in (<a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/web.md#sensitive-tiktok-posts" target="_blank" rel="noopener noreferrer">details</a>).</li>
+          <li><strong>"Limiting requests from our server":</strong> usually Instagram. Try again in a few minutes.</li>
           <li><strong>Too long or too large:</strong> pick a lower quality or MP3.</li>
           <li><strong>Private, age-restricted or members-only:</strong> these can't be downloaded on the web version.</li>
           <li><strong>"Too many requests":</strong> wait a few minutes. Each visitor can start a limited number of downloads per hour.</li>
