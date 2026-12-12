@@ -4,7 +4,7 @@ User-facing changes per release. The app's update dialog shows the "What's New" 
 
 ## v0.5.1 - 2026-12-11 - Welcome animations, sign-in guide and terms v1.4
 
-- New: a short welcome animation plays before your very first download, and a celebration animation when an update finishes installing (you can skip either one, and they respect your system's reduced-motion setting)
+- New: a short welcome animation plays when you start your very first download, and a celebration animation when an update finishes installing (you can skip either one, and they respect your system's reduced-motion setting)
 - Easier sign-in for videos that need it: a new step-by-step guide with pictures shows how to export a cookies.txt with the free Get cookies.txt LOCALLY extension (we're not affiliated with it), for posts marked sensitive or age-restricted, private videos, Instagram, Reddit and more
 - The web version now explains clearly when a site needs a signed-in adult, and links straight to the desktop app, which can use your own sign-in
 - Terms of Use and Privacy Policy updated to version 1.4: they now say we're not affiliated with browser extensions our guides mention, and that the web version never uses your sign-in. You'll be asked to accept once
