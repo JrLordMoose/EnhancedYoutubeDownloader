@@ -1,0 +1,309 @@
+﻿ENHANCED YOUTUBE DOWNLOADER - TERMS OF USE AND PRIVACY POLICY
+Terms version: 1.4
+Last updated: 2026-12-11
+Online: https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5
+        https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9
+
+Please read these terms. You must accept them to install and use the app.
+
+TERMS OF USE
+============
+
+Terms version: 1.4
+Last updated: 2026-12-11
+
+Terms version 1.4 · Last updated December 11, 2026 · Effective date: December 11, 2026 · Applies to Enhanced YouTube Downloader version 0.4.13 and later on Windows, and version 0.5.0 and later on macOS and Linux, and to the web version
+
+Versions: you accept these terms once, in the installer or the first time you open the app (from v0.4.16). Updates only ask again when the version number changes, and every version is kept in the app's Installer Docs folder on GitHub (https://github.com/JrLordMoose/EnhancedYoutubeDownloader/tree/main/Installer%20Docs). Both the installer and the app can save the terms as a text file. On the web version, the current terms are linked next to the Download button and in the menu.
+
+Summary (not a substitute for the full terms): the app is free and open source. Use it only for videos you have the right to download, follow the rules of each site, keep your cookies.txt private, and understand the app comes "as is" without warranties. The web version downloads a file to our server only because you asked for it, keeps it for about 30 minutes so you can save it, then deletes it. It has limits and can be unavailable or blocked at any time.
+
+
+1. Who we are and what these terms cover
+----------------------------------------
+
+Enhanced YouTube Downloader (the "App") is created by Mustapha C.A Jr and published in partnership with Thiink Media Graphics, LLC ("we", "us"). These Terms of Use ("Terms") apply to your use of the App, its installer and automatic updates, the macOS and Linux versions of the App (offered as a beta), the web version of the App (the "Web App"), its landing page and this Help Center, and the optional feedback and release-email forms (together, the "Services").
+
+By installing or using the App, or by using the Web App, you agree to these Terms. If you don't agree, don't use the Services.
+
+You must be at least 13 years old to use the Services. If you're under the age of majority where you live, you may use them only with the permission of a parent or guardian, who agrees to these Terms for you.
+
+The macOS and Linux versions are offered as a beta. They may have bugs or missing features that the Windows version doesn't, and the macOS version isn't notarized by Apple, so macOS asks you to confirm before opening it the first time.
+
+
+2. Open-source license
+----------------------
+
+The App's source code is released under the MIT License (Copyright © 2025 LordMoose), available in the LICENSE file (https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/LICENSE). The MIT License governs your rights to copy, modify and redistribute the code. These Terms add rules about how the App may be used; if they conflict with the MIT License on the use of the source code itself, the MIT License wins.
+
+The App includes third-party open-source components (including yt-dlp, FFmpeg, Whisper/whisper.cpp, Whisper.net, YoutubeExplode, Avalonia UI, .NET and DesktopNotifications), each under its own license.
+
+
+3. Your responsibilities: lawful use only
+-----------------------------------------
+
+The App and the Web App are tools. You decide what to download and are responsible for how you use them and for what you do with the files. This section applies to both. You agree that you will:
+
+- Download only content that you own, that is licensed for download (for example public domain or Creative Commons), or that you have the rights holder's permission to download, or where your local law clearly permits it (for example personal backup or fair use where applicable).
+- Respect the terms of service of every website you download from. Some sites, including YouTube, restrict downloading in their own terms; following them is your responsibility.
+- Not use the App to infringe copyright or other rights, to redistribute or sell content you don't have rights to, or to break any law.
+- Not use the App to bypass DRM, paywalls or other technical protection measures. The App is not designed to do this.
+- Not use the App to harass anyone, collect personal data about others, or overload or attack any website (for example by mass automated downloading).
+- Not use the Web App with automated tools, scripts or bots, try to get around its limits or security, or use it to run or supply another service.
+
+
+4. Sign-in cookies (cookies.txt)
+--------------------------------
+
+If you give the App a cookies.txt file or turn on browser cookies, the App sends those cookies only to the matching website to download content your account can already access. You are responsible for:
+
+- Keeping cookies.txt private (it can act like your password),
+- Making sure your use complies with that site's terms, and
+- Any consequences for your account on that site.
+
+We never ask for or see your passwords or cookies.
+
+Browser extensions. Our guides suggest a free third-party browser extension, such as "Get cookies.txt LOCALLY", to create a cookies.txt file. We are not affiliated with, endorsed by, or sponsored by these extensions or their developers. We don't make, control or review them or their updates, and you install and use them by your own choice and at your own risk, under their own terms and privacy policies. Export only the cookies for the site you need, keep the file private, and remove the extension when you no longer need it.
+
+The Web App never uses your sign-in. It doesn't ask for, accept or use your passwords, cookies or cookies.txt, so content a site shows only to signed-in users (for example TikTok posts marked as sensitive) can't be downloaded there. Use the App for that content.
+
+
+5. AI subtitles
+---------------
+
+AI-generated subtitles are produced automatically on your computer by OpenAI's Whisper model and may contain mistakes. Don't rely on them where accuracy matters (for example legal, medical or accessibility compliance) without checking them.
+
+
+6. The web version
+------------------
+
+The Web App lets you paste a link to a single video or post from a supported site and save it as MP4 or MP3, from a phone or any browser. When you start a download:
+
+- You direct the download. Our server fetches the file from the site you chose only because you asked for it, converts it if needed, and makes it available only to you through a private, hard-to-guess link. We don't choose, review, curate, index or promote any content, and we don't keep a library of videos.
+- Files are temporary. A finished file is deleted from our server about 30 minutes after it's ready, and sooner if the download fails or the server restarts. Save it to your device straight away; we can't recover deleted files.
+- Limits apply. To keep the Web App free and fair, we limit video length, file size, quality and how many downloads each visitor can start. We may change these limits at any time.
+- No guarantees. Websites may block our server or change how they work, so a download may fail or the Web App may be unavailable. We may refuse, cancel or limit any download, block any link, site, device or network, and suspend or shut down the Web App at any time, with or without notice.
+- Acceptable use. You won't share links to files on our server publicly, and you won't use the Web App for content that is illegal, that sexually exploits minors, or that you know infringes someone else's rights.
+
+
+7. Third-party sites and services
+---------------------------------
+
+The App and the Web App connect to websites you choose and to services such as GitHub (updates), Hugging Face (AI model download), Google Forms (optional feedback and emails) and, for the Web App, our hosting provider. We don't control those services, their content or their availability, and your use of them is governed by their own terms and privacy policies. Websites can change at any time, so some downloads may stop working until the App is updated.
+
+The App and the Web App are not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, X, Meta, Instagram, Facebook, Reddit, Vimeo, Dailymotion, Twitch, SoundCloud, Bilibili, Streamable, Pinterest, Bluesky, Rumble or any other site, or with any browser extension or other tool our guides mention (such as Get cookies.txt LOCALLY). All trademarks belong to their owners.
+
+
+8. Updates
+----------
+
+The App checks GitHub for a new version every time it starts. New versions are required: the App shows what's new and asks you to update, and if you decline, the App closes and asks again the next time you open it. On Windows the update installs itself. On macOS and Linux, Update Now opens the download for your system and you replace the App yourself. If the App can't reach GitHub (for example when you're offline), it keeps working and checks again later. Updates may add, change or remove features.
+
+
+9. Feedback
+-----------
+
+If you send bug reports, ideas or suggestions, you allow us to use them to improve the App without any obligation to you. Please don't include personal or confidential information.
+
+
+10. No warranty
+---------------
+
+THE APP, THE WEB APP AND THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND THAT THE APP OR WEB APP WILL BE AVAILABLE, ERROR-FREE, SECURE OR UNINTERRUPTED, OR THAT ANY DOWNLOAD WILL SUCCEED. WE ARE NOT RESPONSIBLE FOR ANY CONTENT YOU DOWNLOAD OR FOR HOW YOU USE IT.
+
+
+11. Limitation of liability
+---------------------------
+
+TO THE FULLEST EXTENT PERMITTED BY LAW, MUSTAPHA C.A JR, THIINK MEDIA GRAPHICS, LLC AND CONTRIBUTORS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR LOSS OF DATA, FILES, PROFITS, ACCOUNTS OR GOODWILL, ARISING FROM YOUR USE OF (OR INABILITY TO USE) THE APP, THE WEB APP OR THE SERVICES, OR FROM ANY CONTENT YOU DOWNLOAD. BECAUSE THE APP AND THE WEB APP ARE FREE, OUR TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO US $0, OR THE LOWEST AMOUNT YOUR LAW ALLOWS. Some places don't allow these limits, so they may not fully apply to you.
+
+
+12. Indemnity
+-------------
+
+You agree to defend and hold harmless Mustapha C.A Jr, Thiink Media Graphics, LLC and contributors from claims, damages and costs (including reasonable legal fees) arising from your misuse of the App or the Web App, your downloads and what you do with them, or your breach of these Terms or of any law or third-party right.
+
+
+13. Copyright concerns and takedown notices
+-------------------------------------------
+
+The App does not host, store or distribute any videos; files are downloaded directly from the source website to the user's computer. The Web App stores a file only temporarily, at the request of the person who asked for it, and deletes it automatically (see section 6). Neither makes content available to the public. Because the content stays on the original website, the quickest way to have it removed is to contact the website that hosts it.
+
+We respect intellectual property rights and respond to valid notices under the U.S. Digital Millennium Copyright Act (DMCA) and similar laws. If you believe the Web App is being used to infringe your copyright, email Team@thiinkmediagraphics.com with the subject "Copyright notice" and include: (a) your physical or electronic signature; (b) the work you believe is infringed; (c) the link(s) to the material, such as the video's address on the source site; (d) your name, address, phone number and email; (e) a statement that you believe in good faith that the use isn't authorized by the owner, its agent or the law; and (f) a statement, under penalty of perjury, that the information in your notice is accurate and that you are the owner or authorized to act for the owner.
+
+When we receive a valid notice, we may block the listed links in the Web App, and we block access for people who repeatedly infringe. If you believe a link was blocked by mistake, you can send a counter-notice to the same address with the information the law requires.
+
+
+14. Ending use
+--------------
+
+You can stop using the App at any time by uninstalling it, and stop using the Web App at any time. We may stop providing updates or the Services at any time, and we may suspend or end your access to the Web App at any time, including if we believe you've broken these Terms.
+
+
+15. Changes to these Terms
+--------------------------
+
+We may update these Terms and the Privacy Policy. Each version has a version number and a "last updated" date shown at the top, and every version is kept. When a new version is published, the App shows it to you (in the installer, the update window or when you open the App) and asks you to accept it before you install the update or keep using the App. You can save a copy as a text file. If you don't accept a new version, don't install the update or keep using the App; you can uninstall it at any time. The version you accepted earlier continues to apply to your use of the App before the change. On the Web App, the current version is linked next to the Download button and in the menu, and starting a download means you accept the version in effect at that time; if you don't agree, don't use the Web App. Material changes are also noted in the release notes.
+
+
+16. Governing law
+-----------------
+
+These Terms are governed by the laws of the United States and of the state in which Thiink Media Graphics, LLC is organized, without regard to conflict-of-law rules, unless the law where you live requires otherwise.
+
+
+17. Contact
+-----------
+
+Questions about these Terms: Team@thiinkmediagraphics.com · thiinkmediagraphics.com
+
+See also the Privacy Policy.
+
+
+
+PRIVACY POLICY
+==============
+
+Terms version: 1.4
+Last updated: 2026-12-11
+
+Terms version 1.4 · Last updated December 11, 2026 · Effective date: December 11, 2026 · Applies to Enhanced YouTube Downloader version 0.4.13 and later on Windows, and version 0.5.0 and later on macOS and Linux, and to the web version
+
+The short version: we don't collect personal data through the app. No accounts, no ads, no analytics, no tracking, no telemetry. Your downloads, settings and cookies stay on your computer. The only time we receive information from you is if you choose to fill in our feedback form or sign up for release emails.
+
+The web version works differently by necessity: to download a video for you, our server receives the link you paste and your IP address. We use them only to complete your download and prevent abuse, delete the file about 30 minutes after it's ready, and never build profiles or sell anything. See section 4.
+
+
+1. Who we are
+-------------
+
+Enhanced YouTube Downloader (the "App") is created by Mustapha C.A Jr and published in partnership with Thiink Media Graphics, LLC ("we", "us"). This policy explains what information the App, the web version of the App (the "Web App") and its related services handle, where it goes, and your choices.
+
+
+2. Information the App stores on your computer only
+---------------------------------------------------
+
+The App keeps these files in its data folder on your own computer. They are never sent to us. The data folder is:
+
+- Windows: %AppData%\EnhancedYoutubeDownloader
+- macOS: ~/Library/Application Support/EnhancedYoutubeDownloader
+- Linux: ~/.config/EnhancedYoutubeDownloader
+
+ - What | Where | Why
+ - Settings (theme, quality, folders, notification choice, cookies file path) | settings.json in the data folder | Remember your preferences
+ - Video info cache (titles, thumbnail links) | cache.db in the data folder | Load links faster; clear it in Settings
+ - Download list and progress | download_state.db in the data folder | Show and manage your queue
+ - AI subtitle model (if you use AI subtitles) | WhisperModels in the data folder | Transcribe audio offline
+ - Your downloaded files and subtitles | The folder you choose | Your content
+
+The App also remembers which terms version you accepted and when (in settings.json and, if you accepted in the Windows installer, in HKCU\Software\ThiinkMG\EnhancedYoutubeDownloader), so it doesn't ask again. This never leaves your PC.
+
+The App does not copy your cookies.txt anywhere; it only remembers the file's location. Browser extensions you may use to create a cookies.txt (such as Get cookies.txt LOCALLY, suggested in our guides) are separate products we don't make or control: they run in your browser under their own privacy policies, and we never receive what they create. Uninstalling with the data clean-up option (Windows), or deleting the data folder above, removes these files.
+
+
+3. Connections the App makes
+----------------------------
+
+To work, the App connects directly from your computer to these services. Each one can see your IP address and the request, as with any website visit, under its own privacy policy:
+
+ - Service | When | What it receives
+ - The website you download from (YouTube, TikTok, etc.) | When you paste a link, search or download | The link or search words, and your cookies for that site if you provided a cookies.txt or turned on browser cookies
+ - GitHub (github.com) | Update checks every time the App starts and when you click Check for updates; downloading updates; reading the release notes and, when they change, the new terms | A request for the latest version information and update files
+ - Hugging Face (huggingface.co) | Once, the first time you use AI subtitles | A download request for the Whisper model file
+
+AI subtitles run entirely on your computer. Audio is never uploaded for transcription.
+
+Notifications (if you turn them on) are shown by your operating system: the Windows notification center, macOS Notification Center, or your Linux desktop's notifications (through notify-send). The notification text (the video title) is handled by your system and is not sent to us.
+
+
+4. The web version
+------------------
+
+When you use the Web App, your browser connects to our server, which runs at a cloud hosting provider (currently Fly.io). Here is what it handles:
+
+ - What | Why | How long
+ - The link you paste and the format and quality you choose | To look up and download the video you asked for | Video details (title, thumbnail link, length) are cached for about 15 minutes; the link can appear in server logs
+ - The downloaded file | So you can save it to your device | Deleted about 30 minutes after it's ready, or sooner if the download fails or the server restarts
+ - Your IP address | To apply per-visitor limits and stop abuse | Kept only in the server's memory, for up to about an hour; never written to a database
+ - Server logs (time, the link, a random download ID, errors) | To fix problems and keep the service secure | Normally no more than 30 days
+
+Our hosting provider carries your connection and may keep standard network logs (such as IP address) under its own privacy policy. When you look up a video, your browser loads its thumbnail directly from the source website's image server, which can see your IP address like any website.
+
+The Web App has no accounts, cookies, analytics or ads, and it never asks for or accepts your sign-in, passwords or cookies.txt. It saves one small setting in your browser's local storage (whether you closed the "Subscribe for updates" banner), which never leaves your device. We don't use the links you paste or the files you download for anything except completing your download, and we don't look at, share or sell them. We may disclose information if the law requires it, or when needed to respond to a valid legal request, enforce our Terms, or protect our users, the public or ourselves.
+
+If you're in the EU or UK, we handle this information to provide the service you ask for and for our legitimate interest in keeping it secure and preventing abuse.
+
+
+5. Information you choose to send us
+------------------------------------
+
+- Bug reports and suggestions through our Google Form (https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) or GitHub Issues: we receive whatever you type (for example app version, the link, error text, and an email if you give one). We use it only to fix problems and improve the App.
+- Release emails through our sign-up form (https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform): we receive the email address (and any name) you enter. We use it only to tell you about new versions. We don't sell, rent or share it, and you can unsubscribe at any time by replying to an email or contacting us.
+- Emails to us: we use your message and address only to reply.
+
+These forms are hosted by Google and GitHub, who process the data under their own privacy policies.
+
+
+6. Our websites
+---------------
+
+The landing page is hosted on GitHub Pages and the Help Center on Notion. We don't add analytics or advertising cookies to the landing page. GitHub and Notion may keep standard server logs (such as IP address and browser type) under their own privacy policies.
+
+
+7. What we don't do
+-------------------
+
+- No user accounts or sign-ups in the App or the Web App
+- No advertising, ad IDs or tracking pixels
+- No analytics, crash reporting or telemetry sent to us
+- No selling or sharing of personal data
+- No access to your passwords; we never see your cookies
+
+
+8. How long we keep information
+-------------------------------
+
+- Data on your PC: until you delete it or uninstall.
+- Web App: downloaded files about 30 minutes; IP addresses in server memory up to about an hour; server logs normally no more than 30 days.
+- Bug reports: as long as needed to resolve the issue and keep a history of fixes.
+- Release-email list: until you unsubscribe or ask us to delete it.
+
+
+9. Your choices and rights
+--------------------------
+
+Depending on where you live (for example under the GDPR in the EU/UK or the CCPA/CPRA in California), you may have rights to access, correct, delete or object to the use of personal data we hold about you. Since we only hold what you sent us through forms or email, and the Web App keeps almost nothing for long, you can exercise these rights by contacting us. We'll respond within the time required by law. We don't sell or share personal information as defined by the CCPA.
+
+In the App you can: clear the cache, remove your cookies file (Settings › Advanced › Clear), and turn notifications on or off (Settings › Downloads › Notify When Done).
+
+
+10. Children
+------------
+
+The App, the Web App and the Services are not directed at children under 13, and we don't knowingly collect personal data from them. If you believe a child sent us personal information, contact us and we'll delete it.
+
+
+11. Security
+------------
+
+The App and the Web App are open source so anyone can review what they do. Downloads, updates and the Web App use encrypted HTTPS connections. Keep your cookies.txt private, since it works like a password for that site. No method of storage or transmission is 100% secure.
+
+
+12. International users
+-----------------------
+
+We're based in the United States. If you use the Web App or send us information through our forms or email, it may be processed in the United States and wherever Google, GitHub, Notion or our hosting provider operate.
+
+
+13. Changes to this policy
+--------------------------
+
+We may update this policy. Each version has a version number and a "last updated" date shown at the top, every version is kept, and the App asks you to accept a new version before you keep using it (see the Terms of Use, section 15). On the Web App, the current version is linked next to the Download button and in the menu. Material changes are also noted in the release notes.
+
+
+14. Contact
+-----------
+
+Privacy questions or requests: Team@thiinkmediagraphics.com · thiinkmediagraphics.com
+
+See also the Terms of Use.

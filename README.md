@@ -61,7 +61,7 @@ The landing page has the download button, screenshots, an install walkthrough an
 - ✅ Subtitles in your language: embedded, burned-in, or a separate .srt file
 - ✅ Optional AI-generated subtitles (Whisper) when a video has none
 - ✅ Metadata tagging and thumbnails
-- ✅ **Sign-in support (cookies)** - Choose a `cookies.txt` file (or use Firefox's cookies) in Settings → Advanced → Authentication. Needed for private/age-restricted videos, Instagram, Reddit, and YouTube's "Sign in to confirm you're not a bot" check. On Windows, Chrome/Edge/Brave cookies can't be read directly, so export a `cookies.txt` instead. **[Step-by-step cookies guide](COOKIES_GUIDE.md)** (what it is, when you need it, setup, and fixes).
+- ✅ **Sign-in support (cookies)** - Choose a `cookies.txt` file (or use Firefox's cookies) in Settings → Advanced → Authentication. Needed for private/age-restricted videos, Instagram, Reddit, and YouTube's "Sign in to confirm you're not a bot" check. On Windows, Chrome/Edge/Brave cookies can't be read directly, so export a `cookies.txt` instead. **[Step-by-step cookies guide](COOKIES_GUIDE.md)** (install and pin the free *Get cookies.txt LOCALLY* extension, click **Export**; with screenshots. We're not affiliated with the extension.) (what it is, when you need it, setup, and fixes).
 
 ### Enhanced Features
 - 🚀 **Unified Queue Management** - Single pane for all download states

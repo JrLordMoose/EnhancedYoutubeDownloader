@@ -47,3 +47,11 @@ connector can't attach files from anywhere else.
 - `smart-app-control-*.png`, `edge-downloads-not-commonly-downloaded.png`: troubleshooting steps.
 - `og-image.png`: social share card (Open Graph / Twitter).
 - Extra raw screenshots live in `guides-and-instructions/images/ytscreenshotNN.png`.
+
+## Cookies guide screenshots
+
+- `cookies-extension-export.png`: the *Get cookies.txt LOCALLY* window with **Export** highlighted (red box).
+  Used in `COOKIES_GUIDE.md`, the landing page FAQ and the Notion Help Center.
+- `cookies-extension-popup.png`: the same window without the highlight.
+- The page address (a TikTok creator's handle) is blurred, and no cookie values are visible. Keep it that way
+  in any replacement: never publish a screenshot that shows the **Value** column.
