@@ -56,6 +56,8 @@ C) **Release channel.** `curl -s https://api.github.com/repos/JrLordMoose/Enhanc
    the ZIP), exactly one `.zip`, and the Mac/Linux files (`-macos-arm64.dmg`, `-macos-x64.dmg`, `-linux-x64.AppImage`,
    `-linux-x64.tar.gz`). `curl -sIL -o /dev/null -w "%{http_code}"` every download link in `docs/index.html` and
    `docs/downloads.html`: expect 200.
+   `docs/blog.html`: its first post (`id="vX-Y-Z"`) must be the latest release; if not, the fix branch runs
+   `python3 scripts/prepare-release.py blog X.Y.Z --date <release date>` for each missing version.
 E) **Web app (live server), report only.** `python3 tools/HealthCheck/web_check.py --out <scratch>/web` (read-only, calls the
    public /api/info endpoint). **FAIL**/**DOWN** → "Action needed": recommend the owner redeploy (command in CLAUDE.md). Never
    deploy, restart or change the Fly app. **LIMITED** → report only. **CHANGED** → action item "update MediaUrl.BlockedSites /

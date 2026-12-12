@@ -25,7 +25,7 @@ uploaded, signed or published until the owner says so in chat for THIS release (
 | Update policy | Required updates (Update Now / Decline and close, every launch; offline keeps working) |
 | Local update test hooks | `EYD_UPDATE_SOURCE` (folder with ZIP + `release-notes-X.Y.Z.md` + optional `terms-<ver>.txt`), `EYD_TERMS_TEST=1` (force first-launch terms), `EYD_UPDATE_AUTOACCEPT=1` (only together with `EYD_UPDATE_SOURCE`; unattended tests) |
 | Code signing | None yet (unsigned; SmartScreen "More info › Run anyway" is documented). Options are in `Installer Docs/Research/2026-12-01 Installer and Update Best Practices.md` |
-| Docs to update each release | `CHANGELOG.md`, `README.md`, `docs/index.html` (via prepare-release.py); `Installer Docs/README.md` Versions table when terms change; session log + `Scheduled Logs/INDEX.md` |
+| Docs to update each release | `CHANGELOG.md`, `README.md`, `docs/index.html`, `docs/blog.html` post (via prepare-release.py); `Installer Docs/README.md` Versions table when terms change; session log + `Scheduled Logs/INDEX.md` |
 
 ## Step 0 - Sync (every run, before anything else)
 
@@ -106,7 +106,10 @@ python scripts/prepare-release.py bump X.Y.Z --notes release/whats-new-vX.Y.Z.md
 ```
 
 This updates Directory.Build.props (source of truth), setup.iss, build-installer.ps1,
-README.md and docs/index.html (all download buttons/JSON-LD), and adds the CHANGELOG.md entry.
+README.md and docs/index.html (all download buttons/JSON-LD), adds the CHANGELOG.md entry, and adds
+the release's post to docs/blog.html (first post, NEW badge moves to it). If a release was missed,
+`python scripts/prepare-release.py blog X.Y.Z --date YYYY-MM-DD` backfills it. Check that no
+"Starting with vX" / "from vX" sentence in docs/index.html got the new number.
 Check `git diff --stat`. Settings › About reads the assembly version, no edit needed.
 
 ## Phase 4 - Build

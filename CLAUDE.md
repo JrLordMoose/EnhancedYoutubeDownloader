@@ -66,6 +66,8 @@ The build-installer.ps1 script creates BOTH files automatically. YOU MUST UPLOAD
    ```
    - ⚠️ **MUST update BOTH buttons** or users will download old version!
    - **`docs/downloads.html`** (Download Options page: Windows, Mac, Linux, web app; since v0.5.0): every .exe/.dmg/AppImage/tar.gz link carries the version. `docs/download.html` is only a redirect to it, no version. `prepare-release.py bump` updates it.
+   - **`docs/blog.html`** (Blog & Updates page): every release gets a post, newest first, with the NEW badge. `prepare-release.py bump` adds it from the CHANGELOG entry; `prepare-release.py blog X.Y.Z [--date YYYY-MM-DD]` backfills a missed one (v0.5.1 and v0.5.2 were missed until 2026-12-12).
+   - Text that names the version a feature *started* in ("Starting with v0.5.0 …") must not use the current version number, or `bump` rewrites it.
    - Landing page is the main entry point for new users
    - Direct download links provide better UX than redirecting to releases page
 
@@ -121,6 +123,7 @@ EnhancedYoutubeDownloader-X.X.X.zip
 - [ ] **Landing page buttons updated** (`docs/index.html`):
   - [ ] Hero section download button (line ~39) points to new version
   - [ ] Download section button (line ~301) points to new version
+- [ ] **Blog post added** (`docs/blog.html`): the new version is the first post and the only one marked NEW
 - [ ] Create GitHub release: `gh release create vX.X.X`
 - [ ] **Upload BOTH files to release**:
   - [ ] `gh release upload vX.X.X release/EnhancedYoutubeDownloader-Setup-vX.X.X.exe`
@@ -168,7 +171,7 @@ EnhancedYoutubeDownloader-X.X.X.zip
   `<!-- terms-version: X | terms-updated: YYYY-MM-DD -->` is newer than the accepted version,
   the new terms with a required checkbox.
 - **Releases**: `python scripts/prepare-release.py bump X.Y.Z --notes <bullets.md>` updates every
-  version location + `CHANGELOG.md`; after `build-installer.ps1`, `prepare-release.py notes X.Y.Z`
+  version location + `CHANGELOG.md` + the `docs/blog.html` post; after `build-installer.ps1`, `prepare-release.py notes X.Y.Z`
   writes `release/release-notes-vX.Y.Z.md` (What's New + terms marker + links). Full flow and
   the approval stop: `.claude/agents/release-version-manager-agent.md`.
 - **Uninstaller** (setup.iss): optional uninstall shortcut page (first install only, location in

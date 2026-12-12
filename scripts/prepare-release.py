@@ -5,6 +5,10 @@
       - replaces the current version in every version location (Directory.Build.props, setup.iss,
         build-installer.ps1, README.md, docs/index.html)
       - adds a CHANGELOG.md entry (What's new bullets + terms version)
+      - adds the release's post to docs/blog.html (newest first, NEW badge moves to it)
+
+  python scripts/prepare-release.py blog X.Y.Z [--date YYYY-MM-DD]
+      - adds (or backfills) the docs/blog.html post from the CHANGELOG.md entry; skips if present
 
   python scripts/prepare-release.py notes X.Y.Z
       - after build-installer.ps1: writes release/release-notes-vX.Y.Z.md for `gh release create`
@@ -95,6 +99,64 @@ def bump(args):
     body = re.sub(r"^User-facing changes.*?\n\n", "", body, flags=re.S)
     CHANGELOG.write_text(head + "\n".join(entry) + "\n" + body, encoding="utf-8")
     print(f"Bumped {old} -> {new}; CHANGELOG.md updated ({terms_line})")
+    add_blog_post(new)
+
+
+def changelog_entry(version: str):
+    """(date, title, bullets) of a CHANGELOG.md entry."""
+    text = CHANGELOG.read_text(encoding="utf-8")
+    m = re.search(rf"^## v{re.escape(version)} - (\d{{4}}-\d{{2}}-\d{{2}})(?: - ([^\r\n]*))?\r?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not m:
+        sys.exit(f"No CHANGELOG.md entry for v{version}")
+    bullets = [l[2:].strip() for l in m.group(3).splitlines() if l.startswith("- ")]
+    if not bullets:
+        sys.exit(f"CHANGELOG.md entry for v{version} has no '- ' bullets")
+    return date.fromisoformat(m.group(1)), (m.group(2) or "").strip(), bullets
+
+
+def add_blog_post(version: str, released: date | None = None):
+    """Adds the release to docs/blog.html (newest first, NEW badge moves to it). Safe to re-run."""
+    import html
+    blog = ROOT / "docs" / "blog.html"
+    text = blog.read_text(encoding="utf-8")
+    anchor = "v" + version.replace(".", "-")
+    if f'id="{anchor}"' in text:
+        print(f"  docs/blog.html: v{version} already has a post")
+        return
+    day, title, bullets = changelog_entry(version)
+    day = released or day
+    items = "\n".join(f"                        <li>{html.escape(b, quote=False)}</li>" for b in bullets)
+    heading = f"Version {version}" + (f": {html.escape(title, quote=False)}" if title else "")
+    post = f"""            <!-- v{version} Release -->
+            <article class="blog-post-card" id="{anchor}">
+                <div class="blog-post-header">
+                    <span class="badge-new">NEW</span>
+                    <h2 class="blog-post-title">{heading}</h2>
+                    <p class="blog-post-meta">Released: {day.strftime('%B')} {day.day}, {day.year}</p>
+                </div>
+                <div class="blog-post-content">
+                    <h3>What's New</h3>
+                    <ul>
+{items}
+                    </ul>
+                    <div class="blog-post-actions">
+                        <a href="downloads.html" class="btn btn-primary">Download the latest version</a>
+                        <a href="https://github.com/{REPO}/releases/tag/v{version}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Release notes</a>
+                    </div>
+                </div>
+            </article>
+
+"""
+    text = re.sub(r"\n\s*<span class=\"badge-new\">NEW</span>", "", text)  # only the newest post is NEW
+    first = re.search(r"^ *<!-- v[\d.]+ Release -->", text, re.M)
+    if not first:
+        sys.exit("docs/blog.html: no '<!-- vX.Y.Z Release -->' post to insert before")
+    blog.write_text(text[:first.start()] + post + text[first.start():], encoding="utf-8")
+    print(f"  docs/blog.html: added the v{version} post")
+
+
+def blog_cmd(args):
+    add_blog_post(args.version, date.fromisoformat(args.date) if args.date else None)
 
 
 def notes(args):
@@ -157,8 +219,9 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("bump"); b.add_argument("version"); b.add_argument("--notes", required=True); b.add_argument("--title")
     n = sub.add_parser("notes"); n.add_argument("version")
+    g = sub.add_parser("blog"); g.add_argument("version"); g.add_argument("--date", help="YYYY-MM-DD, default: CHANGELOG date")
     args = p.parse_args()
-    {"bump": bump, "notes": notes}[args.cmd](args)
+    {"bump": bump, "notes": notes, "blog": blog_cmd}[args.cmd](args)
 
 
 if __name__ == "__main__":
