@@ -26,3 +26,14 @@ The web app shows a friendly message, never the raw error. The cause is in `fly 
 
 ## 🔗 Related Learnings
 - [Sign-in Walls, Settings Load Order](../November%202026/2026-11-25_Context_Session_39.md)
+
+---
+
+## Learning: Avalonia animations built in code need an explicit transform animator
+**Date**: 2026-12-12 · **Category**: ui · **Severity**: High · **Auto-Triggered**: Yes (silent failure, found via a temp log)
+
+- **Error**: `InvalidOperationException: No animator registered for the property RenderTransform`, swallowed by the overlay's catch, so nothing showed.
+- **Rule**: Always call `Animation.SetAnimator(setter, new TransformAnimator())` on RenderTransform setters in code-built `Animation`s (`InterpolatingAnimator<ITransform>` using `TransformOperations.Interpolate`; `CustomAnimatorBase` is obsolete-as-error in 11.3). XAML styles don't need this.
+- **Also**: CSharpier reformats files during `dotnet build`, so a multi-line string edit right after a build must match the reformatted text. Temporary debug lines get split too: remove them by range, not by a marker on one line.
+- **Testing tip**: a freshly launched app window takes focus, which blocks background computer-use input. `EYD_CELEBRATE=update|first` replays the animations without clicking.
+- **Files**: `src/Desktop/Controls/SvgAnimation.cs`, `src/Desktop/Views/MainView.axaml.cs`
