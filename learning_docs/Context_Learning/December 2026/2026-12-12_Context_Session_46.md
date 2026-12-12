@@ -28,3 +28,12 @@ must live somewhere the cloud can read without leaking anything into this public
 
 ## 🔗 Related Learnings
 - [Cross-Platform Builds](2026-12-08_Context_Session_43.md) (ToolPaths, now also used by tools/HealthCheck)
+
+---
+
+## Addendum: release helper and the blog
+- **Always** check that every page showing releases is updated by `prepare-release.py bump`: the blog (`docs/blog.html`) wasn't,
+  and v0.5.1/v0.5.2 never got posts. `bump` now adds the post; `prepare-release.py blog X.Y.Z --date …` backfills.
+- **Never** write the version a feature *started* in while that version is current ("Starting with v0.5.0" during v0.5.0):
+  `bump` replaces every current-version string, so the next bump rewrites history. Check `git diff` for such sentences after a bump.
+- A regex with `re.S` turns `(.*)` into "everything to the end of file": match single-line parts with `[^\r\n]*`.
