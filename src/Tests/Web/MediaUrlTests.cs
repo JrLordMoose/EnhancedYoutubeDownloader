@@ -31,11 +31,9 @@ public class MediaUrlTests
     [InlineData("https://www.dailymotion.com/video/x5kesuj", "Dailymotion")]
     [InlineData("https://www.twitch.tv/videos/6528877", "Twitch")]
     [InlineData("https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy", "SoundCloud")]
-    [InlineData("https://www.bilibili.com/video/BV13x41117TL", "Bilibili")]
     [InlineData("https://streamable.com/moo", "Streamable")]
     [InlineData("https://www.pinterest.com/pin/664281013778109217/", "Pinterest")]
     [InlineData("https://bsky.app/profile/bsky.app/post/3l3vgf77uco2g", "Bluesky")]
-    [InlineData("https://rumble.com/embed/v5pv5f", "Rumble")]
     public void Supported_sites_are_accepted(string input, string platform)
     {
         var target = MediaUrl.TryParse(input, out var error);
@@ -60,6 +58,8 @@ public class MediaUrlTests
     [InlineData("https://example.com/video.mp4")]
     [InlineData("https://www.reddit.com/r/videos/comments/6rrwyj/x/")]
     [InlineData("https://vimeo.com/76979871")]
+    [InlineData("https://www.bilibili.com/video/BV13x41117TL")]
+    [InlineData("https://rumble.com/vdmum1-moose-the-dog-helps-girls-dig-a-snow-fort.html")]
     [InlineData("https://user:pass@x.com/a/status/1")]
     [InlineData("https://x.com:8443/a/status/1")]
     [InlineData("https://notyoutube.com/watch?v=jNQXAC9IVRw")]
@@ -111,4 +111,21 @@ public class WebDownloadHelpersTests
     [InlineData("ERROR: [youtube] x: Private video", "YouTube", "private")]
     public void Failures_get_readable_messages(string raw, string platform, string expected) =>
         YtDlpRunner.DescribeFailure(raw, platform).Should().Contain(expected);
+
+    [Fact]
+    public void Tiktok_sensitive_posts_explain_why_the_web_version_cant_open_them()
+    {
+        var message = YtDlpRunner.DescribeFailure(
+            "ERROR: [TikTok] 7718127640934206733: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the authentication.",
+            "TikTok");
+
+        message.Should().Contain("sensitive").And.Contain("desktop app");
+    }
+
+    [Fact]
+    public void Rate_limits_get_a_try_again_message()
+    {
+        YtDlpRunner.DescribeFailure("ERROR: [Instagram] x: Unable to download webpage: HTTP Error 429: Too Many Requests", "Instagram")
+            .Should().Contain("try again in a few minutes");
+    }
 }

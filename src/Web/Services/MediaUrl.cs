@@ -22,8 +22,9 @@ public static partial class MediaUrl
 {
     private sealed record Site(string Name, string[] Domains, Func<string[], bool>? IsSingleVideo = null);
 
-    // Each site below was tested with public posts (December 2026). Reddit and Vimeo were
-    // left out because they now require a signed-in account; Threads has no yt-dlp extractor.
+    // Each site below was tested with public posts from the server (December 2026). Reddit and
+    // Vimeo were left out because they now require a signed-in account; Threads has no yt-dlp
+    // extractor. Bilibili (412) and Rumble (403) block the server's datacenter IP: see BlockedSites.
     private static readonly Site[] Sites =
     [
         new("TikTok", ["tiktok.com"],
@@ -43,12 +44,17 @@ public static partial class MediaUrl
             s => s.Length >= 1), // clips, VODs; live channels are refused after lookup
         new("SoundCloud", ["soundcloud.com"],
             s => s.Length == 2 && s[1] != "sets" && s[1] != "tracks"),
-        new("Bilibili", ["bilibili.com", "b23.tv"], s => s.Length >= 1),
         new("Streamable", ["streamable.com"], s => s.Length == 1),
         new("Pinterest", ["pinterest.com", "pin.it"], s => s.Length >= 1),
         new("Bluesky", ["bsky.app"],
             s => s.Length >= 4 && s[0] == "profile" && s[2] == "post"),
-        new("Rumble", ["rumble.com"], s => s.Length == 1 && s[0].StartsWith('v') || s.Length == 2 && s[0] == "embed"),
+    ];
+
+    /// <summary>Sites that work in the desktop app but refuse our server's IP address.</summary>
+    private static readonly (string Name, string[] Domains)[] BlockedSites =
+    [
+        ("Bilibili", ["bilibili.com", "b23.tv"]),
+        ("Rumble", ["rumble.com"]),
     ];
 
     private static readonly HashSet<string> YouTubeHosts = new(StringComparer.OrdinalIgnoreCase)
@@ -107,6 +113,13 @@ public static partial class MediaUrl
 
         if (YouTubeHosts.Contains(uri.Host))
             return ParseYouTube(uri, segments, out error);
+
+        var blocked = BlockedSites.FirstOrDefault(b => b.Domains.Any(d => HostMatches(uri.Host, d)));
+        if (blocked.Name is not null)
+        {
+            error = $"{blocked.Name} blocks downloads from our web server, so it isn't available on the web version. The free desktop app downloads it from your own connection.";
+            return null;
+        }
 
         var site = Sites.FirstOrDefault(s => s.Domains.Any(d => HostMatches(uri.Host, d)));
         if (site is null)

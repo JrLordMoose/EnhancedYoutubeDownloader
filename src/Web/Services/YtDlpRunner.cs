@@ -48,6 +48,24 @@ public sealed class YtDlpRunner(
         return $"{value[..colon]}:{ResolveTool(value[(colon + 1)..])}";
     }
 
+    private byte[]? DecodedCookies => _decodedCookies.Value;
+
+    private readonly Lazy<byte[]?> _decodedCookies = new(() =>
+    {
+        var value = options.Value.CookiesBase64;
+        if (string.IsNullOrWhiteSpace(value))
+            return null;
+        try
+        {
+            return Convert.FromBase64String(value.Trim());
+        }
+        catch (FormatException)
+        {
+            logger.LogWarning("Downloader:CookiesBase64 is not valid base64; ignoring it");
+            return null;
+        }
+    });
+
     private OptionSet BaseOptions(string workFolder)
     {
         var set = new OptionSet
@@ -67,6 +85,13 @@ public sealed class YtDlpRunner(
             Directory.CreateDirectory(workFolder);
             var copy = Path.Combine(workFolder, $"cookies-{Guid.NewGuid():N}.txt");
             File.Copy(cookies, copy, overwrite: true);
+            set.Cookies = copy;
+        }
+        else if (DecodedCookies is { } bytes)
+        {
+            Directory.CreateDirectory(workFolder);
+            var copy = Path.Combine(workFolder, $"cookies-{Guid.NewGuid():N}.txt");
+            File.WriteAllBytes(copy, bytes);
             set.Cookies = copy;
         }
 
@@ -93,6 +118,14 @@ public sealed class YtDlpRunner(
         {
             result = await CreateClient(scratch)
                 .RunVideoDataFetch(target.Url, timeout.Token, flat: false, overrideOptions: set);
+
+            // Instagram answers the server with 429 now and then; a second try usually works.
+            if (!result.Success && IsRateLimited(string.Join(" ", result.ErrorOutput ?? [])))
+            {
+                await Task.Delay(TimeSpan.FromSeconds(3), timeout.Token);
+                result = await CreateClient(scratch)
+                    .RunVideoDataFetch(target.Url, timeout.Token, flat: false, overrideOptions: set);
+            }
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
@@ -130,8 +163,10 @@ public sealed class YtDlpRunner(
         if (qualities.Count == 0)
             qualities.Add(Math.Min(360, _options.MaxVideoHeight));
 
+        // Only "none" means audio-only. Facebook and Rumble list formats without a codec (null),
+        // and those are videos: treating null as audio left them with MP3 as the only choice.
         var hasVideo = heights.Count > 0
-            || (data.Formats ?? []).Any(f => !string.Equals(f.VideoCodec, "none", StringComparison.OrdinalIgnoreCase) && f.VideoCodec is not null)
+            || (data.Formats ?? []).Any(f => !string.Equals(f.VideoCodec, "none", StringComparison.OrdinalIgnoreCase))
             || data.Formats is null or { Length: 0 };
 
         var thumbnail = target.YouTubeId is { } ytId
@@ -247,6 +282,17 @@ public sealed class YtDlpRunner(
 
     internal static string DescribeFailure(string raw, string platform)
     {
+        // TikTok "sensitive content" posts only open for signed-in adults, and the server
+        // has no account of the visitor's (their own sign-in stays in their browser/app).
+        if (raw.Contains("may not be comfortable for some audiences", StringComparison.OrdinalIgnoreCase)
+            || raw.Contains("age-restricted", StringComparison.OrdinalIgnoreCase) && platform == "TikTok")
+            return $"{platform} marked this post as sensitive, so it only opens for signed-in adults. "
+                + "The web version runs on our server and can't use your own sign-in, even if you're logged in on this device. "
+                + "The desktop app can use your sign-in and download it.";
+
+        if (IsRateLimited(raw))
+            return $"{platform} is limiting requests from our server right now. Please try again in a few minutes, or use the desktop app.";
+
         if (YtDlpErrorClassifier.Classify(raw) != YtDlpErrorKind.Other)
             return platform == "YouTube"
                 ? "YouTube is asking our server to prove it isn't a bot, so this video can't be fetched right now. Please try again later, or use the desktop app."
@@ -269,13 +315,18 @@ public sealed class YtDlpRunner(
         if (raw.Contains("Video unavailable", StringComparison.OrdinalIgnoreCase)
             || raw.Contains("has been removed", StringComparison.OrdinalIgnoreCase)
             || raw.Contains("HTTP Error 404", StringComparison.OrdinalIgnoreCase)
-            || raw.Contains("HTTP Error 410", StringComparison.OrdinalIgnoreCase))
+            || raw.Contains("HTTP Error 410", StringComparison.OrdinalIgnoreCase)
+            || platform == "Bluesky" && raw.Contains("HTTP Error 400", StringComparison.OrdinalIgnoreCase)) // deleted post
             return "This video is unavailable. It may have been removed.";
         if (raw.Contains("live event", StringComparison.OrdinalIgnoreCase) || raw.Contains("Premieres in", StringComparison.OrdinalIgnoreCase))
             return "This video hasn't started yet.";
 
         return "Something went wrong while fetching this video. Please try again in a minute.";
     }
+
+    private static bool IsRateLimited(string raw) =>
+        raw.Contains("HTTP Error 429", StringComparison.OrdinalIgnoreCase)
+        || raw.Contains("Too Many Requests", StringComparison.OrdinalIgnoreCase);
 
     private static string? FirstNonEmpty(params string?[] values) =>
         values.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v))?.Trim();

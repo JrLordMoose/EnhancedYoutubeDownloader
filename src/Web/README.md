@@ -12,7 +12,7 @@ file. Files are deleted from the server after 30 minutes.
   `src/Core` (`YtDlpErrorClassifier`) and the same YoutubeDLSharp wrapper as the desktop app.
 - **Scope (v1):** single videos/posts only. No playlists, channels, profiles or live streams.
 - **Sites:** YouTube, TikTok, Instagram, X (Twitter), Facebook, Dailymotion, Twitch,
-  SoundCloud, Bilibili, Streamable, Pinterest, Bluesky, Rumble — each tested with public posts
+  SoundCloud, Streamable, Pinterest, Bluesky (Bilibili and Rumble block datacenter IPs) — each tested with public posts
   in December 2026. Reddit and Vimeo were left out (they now require a signed-in account).
   The list lives in `Services/MediaUrl.cs` and the tutorial table in `wwwroot/index.html`:
   keep both in step.

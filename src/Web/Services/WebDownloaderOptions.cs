@@ -27,6 +27,14 @@ public sealed class WebDownloaderOptions
     /// </summary>
     public string? CookiesFile { get; set; }
 
+    /// <summary>
+    /// The same cookies.txt, base64-encoded, for hosts that only take secrets as environment
+    /// variables (Fly.io: <c>fly secrets set Downloader__CookiesBase64=...</c>). Used when
+    /// <see cref="CookiesFile"/> is empty. Lets a throwaway adult TikTok account open posts
+    /// TikTok marks as sensitive. Never use a personal account.
+    /// </summary>
+    public string? CookiesBase64 { get; set; }
+
     /// <summary>Where downloads are written until the user saves them. Wiped on startup.</summary>
     public string WorkFolder { get; set; } = Path.Combine(Path.GetTempPath(), "eyd-web");
 

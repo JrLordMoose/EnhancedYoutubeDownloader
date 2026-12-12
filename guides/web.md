@@ -40,10 +40,11 @@ so you can send a video straight to it. **iPhone/iPad:** Share › **Add to Home
 ## Supported sites
 
 Single videos or posts from: YouTube (videos, Shorts, youtu.be), TikTok, Instagram (Reels and video posts), X (Twitter), Facebook (public videos and Reels),
-Dailymotion, Twitch (clips and past broadcasts), SoundCloud (tracks, saved as MP3), Bilibili, Streamable, Pinterest (video pins), Bluesky and Rumble.
+Dailymotion, Twitch (clips and past broadcasts), SoundCloud (tracks, saved as MP3), Streamable, Pinterest (video pins) and Bluesky.
 
 **Not on the web app:** playlists, channels and profiles; live streams; private, age-restricted or members-only videos; anything that needs you signed in
-(Reddit and Vimeo now do). The desktop app handles these with your own sign-in ([Cookies Guide](../COOKIES_GUIDE.md)).
+(Reddit and Vimeo now do, and so do TikTok posts marked as sensitive: being logged in to TikTok on your phone doesn't help, because the
+web app downloads from our server, which can't use your sign-in). Bilibili and Rumble block our server's address. The desktop app handles these with your own sign-in ([Cookies Guide](../COOKIES_GUIDE.md)).
 
 ## Limits, explained
 
