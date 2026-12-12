@@ -42,11 +42,14 @@ public partial class DownloadItem : ObservableObject
     [NotifyPropertyChangedFor(nameof(CanOpen))]
     [NotifyPropertyChangedFor(nameof(IsCompleted))]
     [NotifyPropertyChangedFor(nameof(FormattedProgressInfo))]
+    [NotifyPropertyChangedFor(nameof(IsActive))]
+    [NotifyPropertyChangedFor(nameof(IsProgressUnknown))]
     private DownloadStatus _status = DownloadStatus.Queued;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(BytesProgress))]
     [NotifyPropertyChangedFor(nameof(FormattedProgressInfo))]
+    [NotifyPropertyChangedFor(nameof(IsProgressUnknown))]
     private double _progress;
 
     [ObservableProperty]
@@ -72,6 +75,7 @@ public partial class DownloadItem : ObservableObject
     /// <summary>True while a started download waits for a free slot (Parallel downloads limit).</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(FormattedProgressInfo))]
+    [NotifyPropertyChangedFor(nameof(IsProgressUnknown))]
     private bool _isWaitingForSlot;
 
     [ObservableProperty]
@@ -142,6 +146,16 @@ public partial class DownloadItem : ObservableObject
     public string FormattedEta => EstimatedTimeRemaining.HasValue ? FormatDuration(EstimatedTimeRemaining.Value) : "--";
     public string FormattedBytes => TotalBytes > 0 ? $"{FormatBytes(BytesDownloaded)} / {FormatBytes(TotalBytes)}" : "--";
     public string FormattedDuration => Duration.HasValue ? FormatDuration(Duration.Value) : "--";
+    /// <summary>Running now: the card shows a small spinner so it never looks frozen.</summary>
+    public bool IsActive => Status == DownloadStatus.Started;
+
+    /// <summary>
+    /// Running but with no measurable progress yet (starting, waiting for a slot, or finishing
+    /// up at 100%): the bar moves instead of sitting still.
+    /// </summary>
+    public bool IsProgressUnknown =>
+        Status == DownloadStatus.Started && (IsWaitingForSlot || Progress <= 0 || Progress >= 99.95);
+
     public string FormattedProgressInfo =>
         Status == DownloadStatus.Failed
             ? (!string.IsNullOrWhiteSpace(ErrorMessage) ? $"Failed: {TruncateErrorMessage(ErrorMessage, 100)}" : "Failed")

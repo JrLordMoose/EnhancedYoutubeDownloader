@@ -9,7 +9,7 @@
     progress: $('progress'), statusText: $('status-text'), percent: $('percent'), bar: document.querySelector('.bar'), barFill: $('bar-fill'), cancel: $('cancel'),
     ready: $('ready'), save: $('save'), readyNote: $('ready-note'), iosTip: $('ios-tip'),
     jobError: $('job-error'), jobDesktop: $('job-desktop'), again: $('again'), limits: $('limits'), sites: $('sites'),
-    readyTick: $('ready-tick'), celebrate: $('celebrate'), celebrateArt: $('celebrate-art'),
+    readyTick: $('ready-tick'), stillWorking: $('still-working'), celebrate: $('celebrate'), celebrateArt: $('celebrate-art'),
   };
 
   let current = null;   // video info
@@ -61,6 +61,8 @@
     show(el.progress, false);
     show(el.ready, false);
     show(el.again, false);
+    show(el.stillWorking, false);
+    lastChange = { key: '', at: 0 };
     el.readyTick.innerHTML = '';
     setError(el.jobError, '');
     el.start.disabled = false;
@@ -199,9 +201,22 @@
     }
   }
 
+  // No visible change for a while: reassure that it isn't frozen
+  const STILL_WORKING_MS = 12000;
+  let lastChange = { key: '', at: 0 };
+  function noteActivity(job, pct) {
+    const key = job.status + ':' + Math.floor(pct) + ':' + (job.queuePosition || 0);
+    const now = Date.now();
+    if (key !== lastChange.key) lastChange = { key, at: now };
+    const active = job.status === 'queued' || job.status === 'downloading' || job.status === 'processing';
+    show(el.stillWorking, active && now - lastChange.at >= STILL_WORKING_MS);
+  }
+
   function renderJob(job) {
     const pct = Math.max(0, Math.min(100, job.progress || 0));
-    el.bar.classList.toggle('indeterminate', job.status === 'queued' || job.status === 'processing');
+    // Until real progress arrives, a moving bar shows it's working (a still, empty bar looks frozen)
+    el.bar.classList.toggle('indeterminate', job.status === 'queued' || job.status === 'processing' || (job.status === 'downloading' && pct < 1));
+    noteActivity(job, pct);
     el.barFill.style.width = pct + '%';
     el.bar.setAttribute('aria-valuenow', String(Math.round(pct)));
 
@@ -212,7 +227,7 @@
         break;
       case 'downloading':
         el.statusText.textContent = 'Downloading to our server…';
-        el.percent.textContent = Math.round(pct) + '%';
+        el.percent.textContent = pct >= 1 ? Math.round(pct) + '%' : '';
         break;
       case 'processing':
         el.statusText.textContent = selectedFormat() === 'mp3' ? 'Converting to MP3…' : 'Finishing up…';

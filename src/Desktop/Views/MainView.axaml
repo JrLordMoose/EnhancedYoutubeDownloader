@@ -210,18 +210,34 @@
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
 
+                                            <!-- Moves while there's no measurable progress, so it never looks frozen -->
                                             <ProgressBar Grid.Row="0"
                                                         Value="{Binding Progress}"
+                                                        IsIndeterminate="{Binding IsProgressUnknown}"
                                                         Maximum="100"
                                                         Height="6"
                                                         CornerRadius="3"/>
 
-                                            <SelectableTextBlock Grid.Row="1"
-                                                      TextWrapping="Wrap"
-                                                      Text="{Binding FormattedProgressInfo}"
-                                                      FontSize="12"
-                                                      Opacity="0.8"
-                                                      Margin="0,6,0,0"/>
+                                            <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,6,0,0">
+                                                <!-- Small spinner while the download runs -->
+                                                <ProgressBar Grid.Column="0"
+                                                             IsVisible="{Binding IsActive}"
+                                                             IsIndeterminate="True"
+                                                             Width="14"
+                                                             Height="14"
+                                                             MinWidth="14"
+                                                             MinHeight="14"
+                                                             Margin="0,0,8,0"
+                                                             VerticalAlignment="Center"
+                                                             Theme="{DynamicResource MaterialCircularProgressBar}"
+                                                             Foreground="{DynamicResource SecondaryHueMidBrush}"/>
+                                                <SelectableTextBlock Grid.Column="1"
+                                                          TextWrapping="Wrap"
+                                                          Text="{Binding FormattedProgressInfo}"
+                                                          FontSize="12"
+                                                          Opacity="0.8"
+                                                          VerticalAlignment="Center"/>
+                                            </Grid>
                                         </Grid>
 
                                         <!-- Row 2: Action Buttons -->

@@ -130,8 +130,9 @@
       </div>
 
       <div id="progress" hidden>
-        <div class="progress-label"><span id="status-text">Starting…</span><span id="percent"></span></div>
+        <div class="progress-label"><span class="status"><span class="spinner" aria-hidden="true"></span><span id="status-text" aria-live="polite">Starting…</span></span><span id="percent"></span></div>
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="bar-fill"></div></div>
+        <p id="still-working" class="muted small still-working" hidden>Still working. Long or high-quality videos can take a minute or two before progress shows. Keep this page open.</p>
         <button type="button" id="cancel" class="btn btn-ghost btn-block">Cancel</button>
       </div>
 
