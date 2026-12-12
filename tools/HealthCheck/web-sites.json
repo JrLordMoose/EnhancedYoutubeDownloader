@@ -1,5 +1,5 @@
 {
-  "_comment": "Sites checked on the LIVE web app by tools/HealthCheck/web_check.py (monthly health check, Step 2E). expected: 'pass' = must open on the server; 'site-limited' = may fail from the server (rate limits), report only; 'refused' = the web app turns it away on purpose (server IP blocked, desktop app only); 'gated' = needs a signed-in adult (TikTok sensitive post), the web app must show its clear message. If a test URL is removed, swap in another public video from the same site and note it in the findings.",
+  "_comment": "Sites checked on the LIVE web app by tools/HealthCheck/web_check.py (monthly health check, Step 2E). expected: 'pass' = must open on the server; 'site-limited' = may fail from the server (rate limits), report only; 'refused' = the web app turns it away on purpose (server IP blocked, desktop app only); 'gated' = needs a signed-in adult (a post the site marks sensitive or age-restricted), the web app must show its clear message. If a test URL is removed, swap in another public video from the same site and note it in the findings.",
   "baseUrl": "https://enhanced-youtube-downloader-web.fly.dev",
   "sites": [
     { "id": "youtube", "name": "YouTube", "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "expected": "pass" },
@@ -17,6 +17,6 @@
     { "id": "instagram-reel", "name": "Instagram reel", "url": "https://www.instagram.com/reel/Chunk8-jurw/", "expected": "site-limited" },
     { "id": "bilibili", "name": "Bilibili", "url": "https://www.bilibili.com/video/BV1bK411W797", "expected": "refused" },
     { "id": "rumble", "name": "Rumble", "url": "https://rumble.com/vdmum1-moose-the-dog-helps-girls-dig-a-snow-fort.html", "expected": "refused" },
-    { "id": "tiktok-sensitive", "name": "TikTok sensitive post", "url": "https://www.tiktok.com/t/ZPFdnb36g/", "expected": "gated" }
+    { "id": "tiktok-sensitive", "name": "Sensitive post (sign-in gate)", "url": "https://www.tiktok.com/t/ZPFdnb36g/", "expected": "gated" }
   ]
 }

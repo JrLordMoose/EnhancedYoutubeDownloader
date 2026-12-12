@@ -196,7 +196,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            {"@type": "Question", "name": "The web app says a TikTok post is sensitive. Why, and how do I download it?", "acceptedAnswer": {"@type": "Answer", "text": "TikTok shows posts marked 'may not be comfortable for some audiences' only to signed-in adults. The web app downloads through our server, which can't use your TikTok sign-in, so being logged in on your phone doesn't help. Use the free desktop app with your browser's cookies or a cookies.txt file: your sign-in stays on your computer."}},
+            {"@type": "Question", "name": "The web app says a post is sensitive or age-restricted. Why, and how do I download it?", "acceptedAnswer": {"@type": "Answer", "text": "Many sites, including TikTok, YouTube, Instagram, X, Facebook and Reddit, show posts they mark as sensitive, mature or age-restricted only to signed-in adults. The web app downloads through our server, which can't use your sign-in, so being logged in on your phone doesn't help. Use the free desktop app with your browser's cookies or a cookies.txt file from that site: your sign-in stays on your computer."}},
             {"@type": "Question", "name": "Is it safe to download?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enhanced YouTube Downloader is free and fully open source: every line of code is public on GitHub for anyone to read, check or build themselves. It has no viruses, no malware, no backdoors, no ads and no tracking or telemetry, and it never sells or collects your data. It doesn't use tracking cookies either: the only cookies it ever touches are a sign-in cookies file you choose to add yourself for sites that need a login, and that file never leaves your computer. Windows may still show a warning because the installer isn't code-signed yet (signing certificates cost money every year). That's a missing paid certificate, not a sign of a problem. Want to check for yourself? Scan the installer on VirusTotal or read the code on GitHub."}},
             {
               "@type": "Question",
@@ -908,7 +908,7 @@
                         <ol>
                             <li>Install the free <strong>Get cookies.txt LOCALLY</strong> extension: <a href="https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc" target="_blank" rel="noopener noreferrer">Chrome, Brave, Edge</a> or <a href="https://addons.mozilla.org/firefox/addon/get-cookies-txt-locally/" target="_blank" rel="noopener noreferrer">Firefox</a>. Check the name ends in <strong>LOCALLY</strong>.</li>
                             <li>Pin it: click the puzzle piece 🧩 next to the address bar and click the pin 📌 (Edge: the eye icon).</li>
-                            <li>Sign in to the site (for example tiktok.com), ideally in a private window.</li>
+                            <li>Sign in to the site (for example youtube.com, instagram.com or tiktok.com), ideally in a private window.</li>
                             <li>Click the extension's icon and click <strong>Export</strong>. Not "Copy" or "Export All Cookies".</li>
                             <li>In the app: <strong>Settings › Advanced › Cookies File › Browse</strong>, pick the file, then <strong>Restart</strong> the download.</li>
                         </ol>
@@ -1049,15 +1049,16 @@
                     </div>
                 </div>
 
-                <div class="faq-item" id="faq-tiktok-sensitive">
+                <div class="faq-item" id="faq-sensitive-posts">
+                    <span id="faq-tiktok-sensitive" aria-hidden="true"></span>
                     <button class="faq-question" aria-expanded="false">
-                        <span>The web app says a TikTok post is "sensitive". Why, and how do I download it?</span>
+                        <span>The web app says a post is "sensitive or age-restricted". Why, and how do I download it?</span>
                         <svg class="faq-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <p>TikTok marks some posts <em>"may not be comfortable for some audiences"</em> and only shows them to signed-in adults. The web app downloads through our server, which can't use your TikTok sign-in, so being logged in on your phone doesn't help. We never ask for your login or cookies on the web. <strong>Use the free desktop app:</strong> when it asks for a sign-in, pick your browser's cookies or a cookies.txt file (<a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/COOKIES_GUIDE.md" target="_blank" rel="noopener noreferrer">Cookies Guide</a>). Your sign-in stays on your computer. <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/web.md#sensitive-tiktok-posts" target="_blank" rel="noopener noreferrer">More details</a>.</p>
+                        <p>Many sites hide posts they mark as sensitive, mature or age-restricted from signed-out visitors: for example TikTok (<em>"may not be comfortable for some audiences"</em>), YouTube (age-restricted), Instagram, X, Facebook and Reddit (NSFW). Only a signed-in adult account can open them. The web app downloads through our server, which can't use your sign-in, so being logged in on your phone doesn't help. We never ask for your login or cookies on the web. <strong>Use the free desktop app:</strong> when it asks for a sign-in, pick your browser's cookies or a cookies.txt file from that site (<a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/COOKIES_GUIDE.md" target="_blank" rel="noopener noreferrer">Cookies Guide</a>). Your sign-in stays on your computer. <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/web.md#sensitive-or-age-restricted-posts" target="_blank" rel="noopener noreferrer">More details</a>.</p>
                     </div>
                 </div>
 

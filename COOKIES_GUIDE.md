@@ -11,9 +11,9 @@ You need it when a download fails with **"Sign-in required"** (the app also asks
 | Situation | Why |
 |---|---|
 | YouTube says **"Sign in to confirm you're not a bot"** | YouTube is suspicious of your network (VPN, shared/office Wi-Fi, lots of downloads). This often comes and goes. |
-| **Private**, members-only or **age-restricted** videos | Only a signed-in account can watch them. |
+| **Private** or members-only videos | Only a signed-in account with access can watch them. |
 | **Instagram**, **Reddit**, **Vimeo** | These sites now require an account for most videos. |
-| **TikTok** posts marked *"may not be comfortable for some audiences"* | TikTok only shows them to signed-in adults. Export the cookies while signed in to tiktok.com. (The web app can't open these: it never uses your sign-in.) |
+| Posts marked **sensitive, mature or age-restricted** on any site | Sites such as TikTok (*"may not be comfortable for some audiences"*), YouTube (age-restricted), Instagram, X, Facebook and Reddit (NSFW) only show them to signed-in adults. Export the cookies while signed in to that site. (The web app can't open these: it never uses your sign-in.) |
 
 ## What is a cookies.txt file?
 
@@ -90,11 +90,11 @@ Click **Export** (highlighted in red above). That's the only button you need.
 
 Leave **Export Format** on **Netscape** (the default): that's the format the app reads. The table only lists the cookie names and dates so you can see it's the right site; you don't need to read or change anything in it.
 
-The file goes to your **Downloads** folder with a name like `www.tiktok.com_cookies.txt`.
+The file goes to your **Downloads** folder with a name like `www.youtube.com_cookies.txt` (the site's address + `_cookies.txt`).
 
 ### Step 6: Move the file somewhere private and close the window
 
-1. Move the file out of Downloads to a private folder, for example **Documents**, and give it a simple name such as `tiktok-cookies.txt`.
+1. Move the file out of Downloads to a private folder, for example **Documents**, and give it a simple name such as `youtube-cookies.txt`.
 2. **Close the private window without signing out.** Signing out cancels the session, and the file stops working.
 
 ### Step 7: Use it in Enhanced YouTube Downloader
@@ -107,7 +107,7 @@ Easier: when a download fails with **"Sign-in required"**, the app asks on its o
 
 ### Good to know
 
-- **One site per file.** A TikTok file only signs you in to TikTok. The app uses one cookies file at a time, so switch files in Settings when you need a different site.
+- **One site per file.** A file exported on one site only signs you in to that site. The app uses one cookies file at a time, so switch files in Settings when you need a different site.
 - **Use a secondary account if you can,** especially for sites that dislike downloads. Anything done with the file counts as your account.
 - **It expires.** Sessions end after a while (often weeks). When "Sign-in required" comes back, repeat steps 4 to 7 to export a fresh file.
 - **Keep it private.** Never email it, post it, put it in a shared or cloud folder, or paste it into a website or chat, including support requests. We'll never ask you for it.
@@ -121,7 +121,7 @@ Easier: when a download fails with **"Sign-in required"**, the app asks on its o
 | "Sign in to confirm you're not a bot" again | The cookies **went stale**: YouTube rotated your session. Export a fresh file (steps 3–6). Exporting from a **private window** makes the file last much longer, because your normal browsing no longer rotates it. |
 | "Couldn't Read Browser Cookies" | You turned on **Use Browser Cookies** with Chrome/Edge/Brave. Turn it off and use a cookies file (or Firefox). |
 | Still failing with a fresh file | Make sure you were signed in when you exported, that you clicked **Export** (not Copy) on the right site, and that the video plays in your browser while signed in. |
-| The extension's window says it can't read cookies | You opened it on a blank page or the browser's settings page. Open the site itself (e.g. tiktok.com), then click the extension icon. |
+| The extension's window says it can't read cookies | You opened it on a blank page or the browser's settings page. Open the site itself (e.g. youtube.com or instagram.com), then click the extension icon. |
 | I can't find the extension icon | It isn't pinned yet: see Step 2. |
 
 ## Remove it

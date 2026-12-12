@@ -48,7 +48,7 @@ bundled `src/Desktop/yt-dlp.exe` from this PC (no cookies) to show whether the d
 | `pass` | Must open on the server | FAIL (or DOWN: server unreachable) |
 | `site-limited` | May hit site limits (Instagram 429) | never; it's reported as LIMITED |
 | `refused` | Turned away on purpose, desktop app only (Bilibili, Rumble) | CHANGED: it opens, or the desktop-app message is gone |
-| `gated` | Needs a signed-in adult (sensitive TikTok post) | CHANGED: it opens, or the clear message is gone |
+| `gated` | Needs a signed-in adult (a post marked sensitive or age-restricted) | CHANGED: it opens, or the clear message is gone |
 
 It is read-only and stays under the server's 20 lookups/minute limit. It never sends cookies or
 sign-ins. The monthly health check runs it as Step 2E (report only, no deploys).

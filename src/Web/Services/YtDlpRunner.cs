@@ -282,11 +282,10 @@ public sealed class YtDlpRunner(
 
     internal static string DescribeFailure(string raw, string platform)
     {
-        // TikTok "sensitive content" posts only open for signed-in adults, and the server
-        // has no account of the visitor's (their own sign-in stays in their browser/app).
-        if (raw.Contains("may not be comfortable for some audiences", StringComparison.OrdinalIgnoreCase)
-            || raw.Contains("age-restricted", StringComparison.OrdinalIgnoreCase) && platform == "TikTok")
-            return $"{platform} marked this post as sensitive, so it only opens for signed-in adults. "
+        // Sensitive, mature or age-restricted posts (any site) only open for signed-in adults,
+        // and the server has no account of the visitor's (their sign-in stays on their device).
+        if (IsSignedInAdultsOnly(raw))
+            return $"{platform} marked this as sensitive or age-restricted, so it only opens for signed-in adults. "
                 + "The web version runs on our server and can't use your own sign-in, even if you're logged in on this device. "
                 + "The desktop app can use your sign-in and download it.";
 
@@ -305,8 +304,6 @@ public sealed class YtDlpRunner(
 
         if (raw.Contains("Private video", StringComparison.OrdinalIgnoreCase) || raw.Contains("private", StringComparison.OrdinalIgnoreCase) && raw.Contains("account", StringComparison.OrdinalIgnoreCase))
             return "This video is private.";
-        if (raw.Contains("age", StringComparison.OrdinalIgnoreCase) && raw.Contains("confirm", StringComparison.OrdinalIgnoreCase))
-            return "This video is age-restricted and can't be downloaded on the web version.";
         if (raw.Contains("members", StringComparison.OrdinalIgnoreCase))
             return "This video is for channel members only.";
         if (raw.Contains("not available in your country", StringComparison.OrdinalIgnoreCase)
@@ -322,6 +319,39 @@ public sealed class YtDlpRunner(
             return "This video hasn't started yet.";
 
         return "Something went wrong while fetching this video. Please try again in a minute.";
+    }
+
+    // Wording yt-dlp passes on from sites that hide a post from signed-out visitors because it is
+    // sensitive, mature or age-restricted (TikTok, YouTube, X, Instagram, Facebook, Reddit,
+    // Dailymotion, Twitch, Bluesky, Vimeo…). Only the ERROR part counts (warnings can say "logged in").
+    private static readonly string[] AdultGatePhrases =
+    [
+        "comfortable for some audiences",
+        "confirm your age",
+        "age-restricted",
+        "age restricted",
+        "age-gated",
+        "age verification",
+        "inappropriate for some users",
+        "may be inappropriate",
+        "nsfw",
+        "over 18",
+        "18 years",
+        "18+",
+        "mature content",
+        "mature audiences",
+        "adult content",
+        "sensitive content",
+        "sensitive media",
+        "marked as sensitive",
+        "content warning",
+    ];
+
+    internal static bool IsSignedInAdultsOnly(string raw)
+    {
+        var errorIndex = raw.IndexOf("ERROR:", StringComparison.Ordinal);
+        var error = errorIndex >= 0 ? raw[errorIndex..] : raw;
+        return AdultGatePhrases.Any(p => error.Contains(p, StringComparison.OrdinalIgnoreCase));
     }
 
     private static bool IsRateLimited(string raw) =>

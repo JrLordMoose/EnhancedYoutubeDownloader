@@ -34,7 +34,7 @@
   function setError(node, message) {
     node.textContent = message || '';
     show(node, !!message);
-    // Errors that recommend the desktop app (sensitive TikTok posts, blocked sites…) get a button.
+    // Errors that recommend the desktop app (sensitive or age-restricted posts, blocked sites…) get a button.
     const cta = node === el.lookupError ? el.lookupDesktop : node === el.jobError ? el.jobDesktop : null;
     if (cta) show(cta, !!message && /desktop app/i.test(message));
   }

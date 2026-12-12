@@ -66,9 +66,9 @@ def judge(site, status, data):
             else ("CHANGED", f"HTTP {status}: {msg or 'opened (block lifted? re-add the site)'}")
     if exp == "gated":
         if status == 422 and "sensitive" in msg.lower():
-            return "PASS", "sensitive-post message shown"
+            return "PASS", "sensitive/age-restricted message shown"
         if status == 200:
-            return "CHANGED", "opened without sign-in (TikTok changed?)"
+            return "CHANGED", "opened without sign-in (the site changed?)"
         return "CHANGED", f"HTTP {status}: {msg}"
     return "FAIL", f"unknown expected '{exp}'"
 

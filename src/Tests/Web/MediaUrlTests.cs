@@ -112,15 +112,25 @@ public class WebDownloadHelpersTests
     public void Failures_get_readable_messages(string raw, string platform, string expected) =>
         YtDlpRunner.DescribeFailure(raw, platform).Should().Contain(expected);
 
-    [Fact]
-    public void Tiktok_sensitive_posts_explain_why_the_web_version_cant_open_them()
+    [Theory]
+    [InlineData("ERROR: [TikTok] 7718127640934206733: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the authentication.", "TikTok")]
+    [InlineData("ERROR: [youtube] abc: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies-from-browser or --cookies for the authentication.", "YouTube")]
+    [InlineData("ERROR: [twitter] 123: NSFW tweet requires authentication. Use --cookies-from-browser or --cookies for the authentication.", "X (Twitter)")]
+    [InlineData("ERROR: [Instagram] abc: This content may be inappropriate: it was flagged as sensitive content.", "Instagram")]
+    [InlineData("ERROR: [Dailymotion] x7: This video is age restricted. Use --cookies for the authentication.", "Dailymotion")]
+    [InlineData("ERROR: [Reddit] abc: This post is marked NSFW (over 18). Account authentication is required.", "Reddit")]
+    public void Sensitive_or_age_restricted_posts_on_any_site_point_to_the_desktop_app(string raw, string platform)
     {
-        var message = YtDlpRunner.DescribeFailure(
-            "ERROR: [TikTok] 7718127640934206733: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the authentication.",
-            "TikTok");
+        var message = YtDlpRunner.DescribeFailure(raw, platform);
 
-        message.Should().Contain("sensitive").And.Contain("desktop app");
+        message.Should().StartWith(platform).And.Contain("sensitive or age-restricted").And.Contain("desktop app");
     }
+
+    [Fact]
+    public void A_logged_in_warning_alone_is_not_an_adult_gate() =>
+        YtDlpRunner.IsSignedInAdultsOnly(
+            "WARNING: [BiliBili] Subtitles are only available when logged in. Use --cookies for 18+ content\nERROR: [BiliBili] x: Unsupported URL")
+            .Should().BeFalse();
 
     [Fact]
     public void Rate_limits_get_a_try_again_message()

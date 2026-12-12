@@ -42,9 +42,9 @@ so you can send a video straight to it. **iPhone/iPad:** Share › **Add to Home
 Single videos or posts from: YouTube (videos, Shorts, youtu.be), TikTok, Instagram (Reels and video posts), X (Twitter), Facebook (public videos and Reels),
 Dailymotion, Twitch (clips and past broadcasts), SoundCloud (tracks, saved as MP3), Streamable, Pinterest (video pins) and Bluesky.
 
-**Not on the web app:** playlists, channels and profiles; live streams; private, age-restricted or members-only videos; anything that needs you signed in
-(Reddit and Vimeo now do, and so do TikTok posts marked as sensitive: being logged in to TikTok on your phone doesn't help, because the
-web app downloads from our server, which can't use your sign-in). Bilibili and Rumble block our server's address. The desktop app handles these with your own sign-in ([Cookies Guide](../COOKIES_GUIDE.md)).
+**Not on the web app:** playlists, channels and profiles; live streams; private or members-only videos; posts a site marks as sensitive,
+mature or age-restricted; anything else that needs you signed in (Reddit and Vimeo now do). Being logged in to the site on your phone doesn't help,
+because the web app downloads from our server, which can't use your sign-in ([why](#sensitive-or-age-restricted-posts)). Bilibili and Rumble block our server's address. The desktop app handles these with your own sign-in ([Cookies Guide](../COOKIES_GUIDE.md)).
 
 ## Limits, explained
 
@@ -79,29 +79,44 @@ The current numbers are always shown in the web app's footer and come from the s
 
 | Problem | Fix |
 |---|---|
-| "TikTok marked this post as sensitive" | See [Sensitive TikTok posts](#sensitive-tiktok-posts) below. Use the desktop app with your own sign-in. |
+| "…marked this as sensitive or age-restricted" | See [Sensitive or age-restricted posts](#sensitive-or-age-restricted-posts) below. Use the desktop app with your own sign-in. |
 | "Prove it isn't a bot" / "signed-in account" | The site is blocking our server for now. Try again later, or use the desktop app with your own sign-in. |
 | "…is limiting requests from our server" (often Instagram) | Wait a few minutes and try again, or use the desktop app. |
 | "Bilibili / Rumble blocks downloads from our web server" | Those sites refuse our server's address. The desktop app downloads them from your own connection. |
 | "This video is longer than 60 minutes" / too large | Pick a lower quality or MP3, or use the desktop app. |
 | "Too many requests" | Wait a few minutes (10 downloads per hour per visitor). |
-| Private, age-restricted or members-only | Can't be downloaded on the web app. |
+| Private or members-only | Can't be downloaded on the web app. If you have access, the desktop app can use your sign-in. |
 | The link isn't accepted | Only the [supported sites](#supported-sites) work, and only single videos or posts. |
 | The file is gone | Files are deleted after about 30 minutes. Paste the link again. |
 
-### Sensitive TikTok posts
+### Sensitive or age-restricted posts
 
-**What you see:** *"TikTok marked this post as sensitive, so it only opens for signed-in adults…"* with a **Get the free Desktop app** button.
+<a id="sensitive-tiktok-posts"></a>
 
-**Why:** TikTok labels some posts *"This post may not be comfortable for some audiences"* and only shows them to signed-in adults.
-The web app doesn't download in your browser: our server fetches the video and sends you the file. The server has no TikTok account,
-and it can't use yours, so being logged in to TikTok on your phone or computer doesn't help. Browsers deliberately stop websites from
-using your sign-in on other sites, and we don't ask for your TikTok login or cookies: handing a website your login session is risky,
-and the web app keeps no account data at all.
+**What you see:** *"[Site] marked this as sensitive or age-restricted, so it only opens for signed-in adults…"* with a **Get the free Desktop app** button.
+
+**Which sites:** any site that hides some posts from signed-out visitors. For example:
+
+| Site | What the site calls it |
+|---|---|
+| TikTok | *"This post may not be comfortable for some audiences"* |
+| YouTube | Age-restricted (*"Sign in to confirm your age"*) |
+| Instagram, Facebook | Sensitive content / age-restricted posts |
+| X (Twitter), Bluesky | Sensitive media / adult content warnings |
+| Reddit | NSFW / over 18 (Reddit needs a sign-in for most posts on the web app anyway) |
+| Dailymotion, Twitch, Vimeo | Age-restricted or mature content |
+
+Sites change these rules often, so a post that opened last month may need a sign-in today.
+
+**Why:** these posts only open for a signed-in adult account. The web app doesn't download in your browser: our server fetches the video
+and sends you the file. The server has no account on these sites, and it can't use yours, so being logged in on your phone or computer
+doesn't help. Browsers deliberately stop websites from using your sign-in on other sites, and we don't ask for your login or cookies:
+handing a website your login session is risky, and the web app keeps no account data at all.
 
 **Fix:** use the [desktop app](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html) (Windows, Mac, Linux). When it says the
-post needs a sign-in, choose your browser's cookies or a cookies.txt file ([Cookies Guide](../COOKIES_GUIDE.md)). Your sign-in stays on your
-computer and is never sent to us. Tested December 2026: the same post fails on the web app and downloads in the desktop app with a cookies.txt.
+post needs a sign-in, choose your browser's cookies or a cookies.txt file exported from the site while you're signed in ([Cookies Guide](../COOKIES_GUIDE.md)).
+Your sign-in stays on your computer and is never sent to us. Tested December 2026: a sensitive post fails on the web app and downloads in
+the desktop app with a cookies.txt.
 
 More help: [TROUBLESHOOTING.md › Web app](../TROUBLESHOOTING.md#web-app) · [Help Center FAQ](https://whimsical-shock-d5d.notion.site/5-Troubleshooting-FAQ-429eeb9638a081dc9f96dd426e5bc703).
 
