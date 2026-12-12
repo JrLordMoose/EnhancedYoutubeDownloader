@@ -8,7 +8,7 @@ CLOUD-LIMITED, and the pseudo-update test is left for the PC before a release.
 **Start here:** [INDEX.md](INDEX.md) has one line per run, newest first.
 
 ## What each run does
-1. Notes the newest yt-dlp (the installer build on the PC bundles it), builds the app and runs every unit test.
+1. Updates the bundled yt-dlp if a newer one is out (on a fix branch, for your approval), builds the app and runs every unit test.
 2. Runs [`tools/HealthCheck`](../tools/HealthCheck/README.md): real MP4 and MP3 downloads on every supported platform, each file checked with ffmpeg.
 3. Audits every setting: shown in the dialog, actually used, restored by Cancel, cleared by Reset All.
 4. Checks the release channel: the latest GitHub release has both the installer EXE and the auto-update ZIP, and the landing-page download links work.

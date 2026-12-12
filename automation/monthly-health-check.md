@@ -27,8 +27,12 @@ Read first: `CLAUDE.md`, `Scheduled Logs/README.md`, `Scheduled Logs/TEMPLATE_Fi
 - Read `learning_docs/Context_Learning/INDEX.md` (critical rules), the newest row of `Scheduled Logs/INDEX.md` and last
   month's `YYYY-MM-DD_results.json` / `_web-results.json` to compare.
 - Facts for the findings: app version (`Directory.Build.props`), `git rev-parse --short HEAD`, latest yt-dlp release
-  (`curl -s https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest`), and the Windows yt-dlp.exe note: the installer build
-  on the PC downloads the newest yt-dlp, so a newer yt-dlp means "next release picks it up", not a code change.
+  (`curl -s https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest`).
+- **Bundled yt-dlp (Windows).** `src/Desktop/yt-dlp.exe` is checked into git and ships in the installer as is (the build only
+  downloads one if it's missing). Download the latest `yt-dlp.exe` and `SHA2-256SUMS` from
+  `https://github.com/yt-dlp/yt-dlp/releases/latest/download/`, verify the checksum, and compare `sha256sum` with the repo file.
+  Different → copy it over `src/Desktop/yt-dlp.exe`: that's a code change that ships as a patch release (Step 5), after the
+  Linux harness (same yt-dlp version) passes in Step 4.
 - Build and test: `dotnet build EnhancedYoutubeDownloader.sln -c Release`, then
   `dotnet test src/Tests/EnhancedYoutubeDownloader.Tests.csproj -c Release`. Record the counts.
 
@@ -62,8 +66,8 @@ D) **Automatic-update (pseudo-update) test: not run in the cloud** (it needs Win
    pseudo-update test on the PC before releasing (rules: CLAUDE.md learning 39c; version 99.0.0, local only, never published).
 
 ## Step 3: Decide
-- **✅ ALL GOOD:** build and tests pass, no FAIL, settings audit clean, release channel OK, web check has no FAIL/DOWN/CHANGED.
-  No code change. Go to Step 6.
+- **✅ ALL GOOD:** build and tests pass, no FAIL, settings audit clean, release channel OK, web check has no FAIL/DOWN/CHANGED,
+  bundled yt-dlp unchanged. No code change. Go to Step 6.
 - **ISSUES:** split into (a) real app or release-channel problems and (b) site/cloud-side limits. Only (a) gets fixed.
 
 ## Step 4: Fix (real issues only)
@@ -74,7 +78,7 @@ D) **Automatic-update (pseudo-update) test: not run in the cloud** (it needs Win
 - **GUARDRAIL:** still failing after ONE fix iteration → don't commit code; `git checkout -- <files this run changed>`; outcome
   ⚠️ Needs attention with the evidence. Never weaken or delete a test.
 
-## Step 5: Prepare a patch and request approval (only when Step 4 verified everything)
+## Step 5: Prepare a patch and request approval (only when Step 4 verified everything, or the only change is a newer yt-dlp that passed the harness)
 - Commit the fix on `fix/<YYYY-MM-DD>` and `git push origin fix/<YYYY-MM-DD>`. Don't touch main's code.
 - Ledger `State` tab (`LEDGER`, `State!A:C`, Value = JSON): set `pendingDeploy = {version: "X.Y.Z" (next PATCH), branch,
   threadId, createdAt, source: "monthly-health-check", summary}`. If one exists, add to its branch only if compatible;
