@@ -35,3 +35,20 @@ Exit code `0` means every `"expected": "pass"` platform passed, `1` means at lea
 - A test URL was deleted? Swap in another public video from the same platform. Don't mark the platform failed.
 - A platform starts requiring login? Change `expected` to `site-limited` and note why in the findings.
 - It's not part of `EnhancedYoutubeDownloader.sln` on purpose, so it can't break the app build or CI.
+
+## Web app check (live server)
+
+`python tools/HealthCheck/web_check.py --out <folder>` asks the live web app
+(https://enhanced-youtube-downloader-web.fly.dev) about every site in `web-sites.json` and writes
+`web-results.json` / `web-results.md`. For a site that fails on the server, it also runs the
+bundled `src/Desktop/yt-dlp.exe` from this PC (no cookies) to show whether the desktop route still works.
+
+| expected | Meaning | A problem when |
+|---|---|---|
+| `pass` | Must open on the server | FAIL (or DOWN: server unreachable) |
+| `site-limited` | May hit site limits (Instagram 429) | never; it's reported as LIMITED |
+| `refused` | Turned away on purpose, desktop app only (Bilibili, Rumble) | CHANGED: it opens, or the desktop-app message is gone |
+| `gated` | Needs a signed-in adult (sensitive TikTok post) | CHANGED: it opens, or the clear message is gone |
+
+It is read-only and stays under the server's 20 lookups/minute limit. It never sends cookies or
+sign-ins. The monthly health check runs it as Step 2E (report only, no deploys).
