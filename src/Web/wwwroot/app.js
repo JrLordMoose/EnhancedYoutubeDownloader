@@ -9,6 +9,7 @@
     progress: $('progress'), statusText: $('status-text'), percent: $('percent'), bar: document.querySelector('.bar'), barFill: $('bar-fill'), cancel: $('cancel'),
     ready: $('ready'), save: $('save'), readyNote: $('ready-note'), iosTip: $('ios-tip'),
     jobError: $('job-error'), jobDesktop: $('job-desktop'), again: $('again'), limits: $('limits'), sites: $('sites'),
+    readyTick: $('ready-tick'), celebrate: $('celebrate'), celebrateArt: $('celebrate-art'),
   };
 
   let current = null;   // video info
@@ -60,6 +61,7 @@
     show(el.progress, false);
     show(el.ready, false);
     show(el.again, false);
+    el.readyTick.innerHTML = '';
     setError(el.jobError, '');
     el.start.disabled = false;
   }
@@ -124,11 +126,43 @@
   document.querySelectorAll('input[name="format"]').forEach((r) =>
     r.addEventListener('change', () => show(el.qualityWrap, selectedFormat() === 'mp4')));
 
+  // ---- Celebration animations (design/animations) ----
+  const FIRST_DOWNLOAD_KEY = 'eyd-first-download-celebrated';
+  const svgCache = {};
+  function loadSvg(name) {
+    if (!svgCache[name]) svgCache[name] = fetch('anim/' + name + '.svg').then((r) => (r.ok ? r.text() : '')).catch(() => '');
+    return svgCache[name];
+  }
+  let celebrateTimer = null;
+  function closeCelebration() {
+    if (el.celebrate.hidden || el.celebrate.classList.contains('closing')) return;
+    clearTimeout(celebrateTimer);
+    el.celebrate.classList.add('closing');
+    setTimeout(() => { el.celebrate.hidden = true; el.celebrate.classList.remove('closing'); el.celebrateArt.innerHTML = ''; }, 260);
+  }
+  async function celebrateFirstDownload() {
+    let seen = false;
+    try { seen = localStorage.getItem(FIRST_DOWNLOAD_KEY) === '1'; localStorage.setItem(FIRST_DOWNLOAD_KEY, '1'); } catch { seen = true; /* private mode: skip */ }
+    if (seen) return;
+    const svg = await loadSvg('first-download');
+    if (!svg) return;
+    el.celebrateArt.innerHTML = svg; // a fresh copy restarts the animation
+    el.celebrate.hidden = false;
+    celebrateTimer = setTimeout(closeCelebration, 3600);
+  }
+  el.celebrate.addEventListener('click', closeCelebration);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') closeCelebration(); });
+  async function playReadyTick() {
+    const svg = await loadSvg('download-complete');
+    el.readyTick.innerHTML = svg;
+  }
+
   // ---- Download ----
   el.start.addEventListener('click', async () => {
     if (!current) return;
     setError(el.jobError, '');
     el.start.disabled = true;
+    loadSvg('first-download'); loadSvg('download-complete'); // preload so they start on time
     try {
       const job = await api('POST', '/api/jobs', {
         url: current.url,
@@ -136,6 +170,7 @@
         quality: selectedFormat() === 'mp4' ? Number(el.quality.value) : null,
       });
       jobId = job.id;
+      celebrateFirstDownload();
       show(el.options, false);
       show(el.progress, true);
       renderJob(job);
@@ -188,6 +223,7 @@
         show(el.ready, true);
         show(el.again, true);
         show(el.iosTip, isIOS);
+        playReadyTick();
         el.save.href = job.downloadUrl;
         el.save.setAttribute('download', job.fileName || '');
         if (window.eydShowBanner) window.eydShowBanner();

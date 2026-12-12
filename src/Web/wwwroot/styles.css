@@ -225,3 +225,16 @@ input[type="url"]:focus, select:focus { outline: 2px solid var(--primary); outli
   .guide-dialog-inner { padding: 24px 16px 16px; }
   .guide-option { padding: 14px 12px; gap: 10px; }
 }
+
+/* Celebration animations (design/animations, built by tools/animations/build_web.py) */
+.celebrate { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); background: rgba(0, 0, 0, 0.62); cursor: pointer; animation: celebrate-fade 0.2s ease-out; }
+.celebrate[hidden] { display: none; }
+.celebrate.closing { opacity: 0; transition: opacity 0.25s ease-in; }
+.celebrate-art { width: min(280px, 100%); aspect-ratio: 1 / 1; }
+.celebrate-art svg, .ready-tick svg { display: block; width: 100%; height: 100%; }
+.celebrate-skip { margin: 0; color: var(--text-3); font-size: 13px; }
+.ready-tick { width: 64px; height: 64px; margin: 0 auto 6px; }
+.ready-tick:empty { display: none; }
+@media (min-width: 520px) { .celebrate-art { width: min(360px, 100%); } }
+@keyframes celebrate-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .celebrate { animation: none; } .celebrate.closing { transition: none; } }

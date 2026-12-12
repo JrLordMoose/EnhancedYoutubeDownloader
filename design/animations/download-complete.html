@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+Download complete - Enhanced YouTube Downloader
+A one-second tick for any finished download. No text; works on light and dark.
+Canvas 96x96, safe margin 8% (7.7px / 7.7px). Plays once in 1.0s, then holds the final frame.
+Theme: dark only (#1A1A1A card, white text). Page stays transparent.
+
+Only transform (translate/scale/rotate) and opacity are animated, each on a named <g>.
+Every animated <g> sits in a static wrapper <g transform="translate(x,y)"> and is drawn
+around 0,0, so its transform origin is its own centre. The un-animated markup is the
+final frame (what prefers-reduced-motion shows).
+
+KEYFRAME TIMING
+  group        start   end     easing
+  #badge       0.00s   0.45s   overshoot   (scale 0-1 with overshoot)
+  #check       0.25s   0.65s   overshoot   (scale 0-1 + rotate -35-0 with overshoot)
+  #spark-1..6  0.45s   0.95s   decelerate   (translate outward, opacity 0-1-0; hidden in the final frame)
+
+Easing names: decelerate = cubic-bezier(0.2, 0, 0, 1); standard = cubic-bezier(0.4, 0, 0.2, 1); overshoot = cubic-bezier(0.34, 1.56, 0.64, 1)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download complete</title>
+<style>
+html, body { margin: 0; background: transparent; }
+body { display: flex; justify-content: center; }
+:root { --text: #FFFFFF; --card: #1A1A1A; --edge: rgba(255,255,255,0.08); --track: rgba(255,255,255,0.16); }
+svg { display: block; width: 96px; height: 96px; }
+text { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: var(--text); }
+@keyframes spark-1-out { from { transform: translate(-7.4px,12.8px) scale(0.4); opacity: 0; } 30% { opacity: 1; } to { transform: translate(0,0) scale(1); opacity: 0; } }
+@keyframes spark-2-out { from { transform: translate(-14.8px,-0.0px) scale(0.4); opacity: 0; } 30% { opacity: 1; } to { transform: translate(0,0) scale(1); opacity: 0; } }
+@keyframes spark-3-out { from { transform: translate(-7.4px,-12.8px) scale(0.4); opacity: 0; } 30% { opacity: 1; } to { transform: translate(0,0) scale(1); opacity: 0; } }
+@keyframes spark-4-out { from { transform: translate(7.4px,-12.8px) scale(0.4); opacity: 0; } 30% { opacity: 1; } to { transform: translate(0,0) scale(1); opacity: 0; } }
+@keyframes spark-5-out { from { transform: translate(14.8px,-0.0px) scale(0.4); opacity: 0; } 30% { opacity: 1; } to { transform: translate(0,0) scale(1); opacity: 0; } }
+@keyframes spark-6-out { from { transform: translate(7.4px,12.8px) scale(0.4); opacity: 0; } 30% { opacity: 1; } to { transform: translate(0,0) scale(1); opacity: 0; } }
+@keyframes badge-in { from { transform: scale(0); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+@keyframes check-in { from { transform: scale(0) rotate(-35deg); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+#spark-1 { animation: spark-1-out 0.50s cubic-bezier(0.2, 0, 0, 1) 0.45s both; }
+#spark-2 { animation: spark-2-out 0.50s cubic-bezier(0.2, 0, 0, 1) 0.45s both; }
+#spark-3 { animation: spark-3-out 0.50s cubic-bezier(0.2, 0, 0, 1) 0.45s both; }
+#spark-4 { animation: spark-4-out 0.50s cubic-bezier(0.2, 0, 0, 1) 0.45s both; }
+#spark-5 { animation: spark-5-out 0.50s cubic-bezier(0.2, 0, 0, 1) 0.45s both; }
+#spark-6 { animation: spark-6-out 0.50s cubic-bezier(0.2, 0, 0, 1) 0.45s both; }
+#badge { animation: badge-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.00s both; }
+#check { animation: check-in 0.40s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both; }
+@media (prefers-reduced-motion: reduce) {
+  svg g { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Download complete">
+  <g transform="translate(48,48)"><g id="badge"><circle r="28" fill="#F9A825"/></g></g>
+  <g transform="translate(48,48)"><g id="check"><path d="M-12,1 L-4,9 L13,-8" fill="none" stroke="#0A0A0A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(66.5,16.0)"><g id="spark-1" fill="#F9A825" opacity="0"><circle r="2.2"/></g></g>
+  <g transform="translate(85.0,48.0)"><g id="spark-2" fill="#FFC947" opacity="0"><circle r="2.2"/></g></g>
+  <g transform="translate(66.5,80.0)"><g id="spark-3" fill="#F9A825" opacity="0"><circle r="2.2"/></g></g>
+  <g transform="translate(29.5,80.0)"><g id="spark-4" fill="#FFC947" opacity="0"><circle r="2.2"/></g></g>
+  <g transform="translate(11.0,48.0)"><g id="spark-5" fill="#F9A825" opacity="0"><circle r="2.2"/></g></g>
+  <g transform="translate(29.5,16.0)"><g id="spark-6" fill="#FFC947" opacity="0"><circle r="2.2"/></g></g>
+</svg>
+</body>
+</html>

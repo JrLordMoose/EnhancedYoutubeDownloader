@@ -148,6 +148,7 @@ public class App : Application, IDisposable
 
         // The single user-facing update flow (startup check + Settings button)
         services.AddSingleton<TermsService>();
+        services.AddSingleton<CelebrationService>();
         services.AddSingleton(sp => new UpdateCoordinator(
             sp.GetRequiredService<DialogManager>(),
             sp.GetRequiredService<TermsService>(),

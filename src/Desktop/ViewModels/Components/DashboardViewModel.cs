@@ -32,6 +32,7 @@ public partial class DashboardViewModel : ViewModelBase
     private readonly IDownloadService _downloadService;
     private readonly IQueryResolver _queryResolver;
     private readonly SystemNotificationService _systemNotifications;
+    private readonly CelebrationService _celebrations;
     private readonly DisposableCollector _eventRoot = new();
 
     public DashboardViewModel(
@@ -41,9 +42,11 @@ public partial class DashboardViewModel : ViewModelBase
         SettingsService settingsService,
         IDownloadService downloadService,
         IQueryResolver queryResolver,
-        SystemNotificationService systemNotifications
+        SystemNotificationService systemNotifications,
+        CelebrationService celebrations
     )
     {
+        _celebrations = celebrations;
         _viewModelManager = viewModelManager;
         _snackbarManager = snackbarManager;
         _dialogManager = dialogManager;
@@ -291,6 +294,19 @@ public partial class DashboardViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Plays "Your first download!" once, for the very first download of a fresh install
+    /// (existing installs are marked as celebrated at startup). Doesn't wait for it.
+    /// </summary>
+    private void CelebrateFirstDownloadOnce()
+    {
+        if (_settingsService.FirstDownloadCelebrated)
+            return;
+        _settingsService.FirstDownloadCelebrated = true;
+        _settingsService.Save();
+        _ = _celebrations.PlayAsync(Celebration.FirstDownload);
+    }
+
+    /// <summary>
     /// Asks "Turn on download notifications?" the first time the user starts a download in
     /// each new version of the app (never at startup). Not now turns notifications off.
     /// </summary>
@@ -466,6 +482,7 @@ public partial class DashboardViewModel : ViewModelBase
             TraceLog.Write($"[DEBUG] Download item created: {downloadItem.Id}");
 
             Downloads.Add(downloadItem);
+            CelebrateFirstDownloadOnce();
             TraceLog.Write("[DEBUG] Added to Downloads collection");
 
             // Start download based on settings
@@ -597,6 +614,7 @@ public partial class DashboardViewModel : ViewModelBase
                         result.Platform
                     );
                     Downloads.Add(downloadItem);
+                    CelebrateFirstDownloadOnce();
                     if (_settingsService.AutoStartDownload)
                     {
                         await _downloadService.StartDownloadAsync(downloadItem);
@@ -981,6 +999,7 @@ public partial class DashboardViewModel : ViewModelBase
                 card.Platform
             );
             Downloads.Add(item);
+            CelebrateFirstDownloadOnce();
             added++;
             if (_settingsService.AutoStartDownload)
                 await _downloadService.StartDownloadAsync(item);

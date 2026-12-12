@@ -1,0 +1,132 @@
+<!doctype html>
+<!--
+Your first download! - Enhanced YouTube Downloader
+Plays the first time someone presses Download in the desktop app.
+Canvas 480x320, safe margin 8% (38.4px / 25.6px). Plays once in 2.7s, then holds the final frame.
+Theme: follows prefers-color-scheme; force with <html data-theme="light"> or "dark".
+  light = #343838 text, #FFFFFF card; dark = #E8E8E8 text, #1A1A1A card. Page stays transparent.
+
+Only transform (translate/scale/rotate) and opacity are animated, each on a named <g>.
+Every animated <g> sits in a static wrapper <g transform="translate(x,y)"> and is drawn
+around 0,0, so its transform origin is its own centre. The un-animated markup is the
+final frame (what prefers-reduced-motion shows).
+
+KEYFRAME TIMING
+  group             start   end     easing
+  #arrow            0.15s   0.85s   standard   (translateY -62 to 0 with a small bounce; opacity 0-1 in first 20%)
+  #tray             0.55s   0.95s   standard   (translateY 0-4-0 as the arrow lands)
+  #ring-seg-01..16  0.75s   1.77s   linear   (opacity 0-1, 0.12s each, 0.06s stagger, clockwise)
+  #ring             1.75s   2.15s   overshoot   (scale 1-1.08-1 when the ring completes)
+  #spark-1..10      1.80s   2.52s   decelerate   (translate from centre + scale 0-1 + rotate -90-0, 0.60s each, 0.04s stagger)
+  #label            2.15s   2.70s   decelerate   (translateY 10-0, opacity 0-1)
+  #spark-* (stars)  3.00s   5.00s   ease-in-out   (idle twinkle: scale 1-0.7, opacity 1-0.55, loops)
+
+Easing names: decelerate = cubic-bezier(0.2, 0, 0, 1); standard = cubic-bezier(0.4, 0, 0.2, 1); overshoot = cubic-bezier(0.34, 1.56, 0.64, 1)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first download!</title>
+<style>
+html, body { margin: 0; background: transparent; }
+body { display: flex; justify-content: center; }
+:root { --text: #E8E8E8; --card: #1A1A1A; --edge: rgba(255,255,255,0.08); --track: rgba(232,232,232,0.16); }
+@media (prefers-color-scheme: light) {
+  :root { --text: #343838; --card: #FFFFFF; --edge: rgba(52,56,56,0.12); --track: rgba(52,56,56,0.14); }
+}
+:root[data-theme="dark"]  { --text: #E8E8E8; --card: #1A1A1A; --edge: rgba(255,255,255,0.08); --track: rgba(232,232,232,0.16); }
+:root[data-theme="light"] { --text: #343838; --card: #FFFFFF; --edge: rgba(52,56,56,0.12); --track: rgba(52,56,56,0.14); }
+svg { display: block; width: 480px; max-width: 100%; height: auto; }
+text { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: var(--text); }
+@keyframes seg-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arrow-drop { from { transform: translate(0,-62px); opacity: 0; } 20% { opacity: 1; } 62% { transform: translate(0,4px); } 82% { transform: translate(0,-2px); } to { transform: translate(0,0); opacity: 1; } }
+@keyframes tray-catch { from, to { transform: translate(0,0); } 40% { transform: translate(0,4px); } }
+@keyframes ring-pop { from, to { transform: scale(1); } 45% { transform: scale(1.08); } }
+@keyframes spark-1-out { from { transform: translate(62.4px,32.0px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.7); opacity: 0.55; } }
+@keyframes spark-2-out { from { transform: translate(-59.2px,38.4px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-3-out { from { transform: translate(73.6px,-11.2px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-4-out { from { transform: translate(-72.0px,-6.4px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-5-out { from { transform: translate(48.0px,-43.2px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-6-out { from { transform: translate(-51.2px,-41.6px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-7-out { from { transform: translate(32.0px,57.6px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-8-out { from { transform: translate(-27.2px,59.2px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-9-out { from { transform: translate(-89.6px,20.8px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-10-out { from { transform: translate(91.2px,12.8px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes label-in { from { transform: translate(0,10px); opacity: 0; } to { transform: translate(0,0); opacity: 1; } }
+#ring-seg-01 { animation: seg-in 0.12s linear 0.75s both; }
+#ring-seg-02 { animation: seg-in 0.12s linear 0.81s both; }
+#ring-seg-03 { animation: seg-in 0.12s linear 0.87s both; }
+#ring-seg-04 { animation: seg-in 0.12s linear 0.93s both; }
+#ring-seg-05 { animation: seg-in 0.12s linear 0.99s both; }
+#ring-seg-06 { animation: seg-in 0.12s linear 1.05s both; }
+#ring-seg-07 { animation: seg-in 0.12s linear 1.11s both; }
+#ring-seg-08 { animation: seg-in 0.12s linear 1.17s both; }
+#ring-seg-09 { animation: seg-in 0.12s linear 1.23s both; }
+#ring-seg-10 { animation: seg-in 0.12s linear 1.29s both; }
+#ring-seg-11 { animation: seg-in 0.12s linear 1.35s both; }
+#ring-seg-12 { animation: seg-in 0.12s linear 1.41s both; }
+#ring-seg-13 { animation: seg-in 0.12s linear 1.47s both; }
+#ring-seg-14 { animation: seg-in 0.12s linear 1.53s both; }
+#ring-seg-15 { animation: seg-in 0.12s linear 1.59s both; }
+#ring-seg-16 { animation: seg-in 0.12s linear 1.65s both; }
+#arrow { animation: arrow-drop 0.70s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both; }
+#tray { animation: tray-catch 0.40s cubic-bezier(0.4, 0, 0.2, 1) 0.55s both; }
+#ring { animation: ring-pop 0.40s cubic-bezier(0.34, 1.56, 0.64, 1) 1.75s both; }
+#spark-1 { animation: spark-1-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.80s both, twinkle 2.00s ease-in-out 3.00s infinite; }
+#spark-2 { animation: spark-2-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.84s both, twinkle 2.00s ease-in-out 3.30s infinite; }
+#spark-3 { animation: spark-3-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.88s both, twinkle 2.00s ease-in-out 3.60s infinite; }
+#spark-4 { animation: spark-4-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.92s both, twinkle 2.00s ease-in-out 3.00s infinite; }
+#spark-5 { animation: spark-5-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.80s both; }
+#spark-6 { animation: spark-6-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.84s both, twinkle 2.00s ease-in-out 3.60s infinite; }
+#spark-7 { animation: spark-7-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.88s both; }
+#spark-8 { animation: spark-8-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.92s both, twinkle 2.00s ease-in-out 3.30s infinite; }
+#spark-9 { animation: spark-9-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.80s both; }
+#spark-10 { animation: spark-10-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.84s both; }
+#label { animation: label-in 0.55s cubic-bezier(0.2, 0, 0, 1) 2.15s both; }
+@media (prefers-reduced-motion: reduce) {
+  svg g { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Your first download!">
+  <g id="card"><rect x="40" y="28" width="400" height="264" rx="20" fill="var(--card)" stroke="var(--edge)"/></g>
+  <g id="ring-track"><circle cx="240" cy="138" r="46" fill="none" stroke="var(--track)" stroke-width="6"/></g>
+  <g transform="translate(240,138)"><g id="ring">
+  <g fill="none" stroke="#F9A825" stroke-width="6">
+    <g id="ring-seg-01"><path d="M-0.48,-46.00 A46,46 0 0 1 18.05,-42.31"/></g>
+    <g id="ring-seg-02"><path d="M17.16,-42.68 A46,46 0 0 1 32.87,-32.18"/></g>
+    <g id="ring-seg-03"><path d="M32.18,-32.87 A46,46 0 0 1 42.68,-17.16"/></g>
+    <g id="ring-seg-04"><path d="M42.31,-18.05 A46,46 0 0 1 46.00,0.48"/></g>
+    <g id="ring-seg-05"><path d="M46.00,-0.48 A46,46 0 0 1 42.31,18.05"/></g>
+    <g id="ring-seg-06"><path d="M42.68,17.16 A46,46 0 0 1 32.18,32.87"/></g>
+    <g id="ring-seg-07"><path d="M32.87,32.18 A46,46 0 0 1 17.16,42.68"/></g>
+    <g id="ring-seg-08"><path d="M18.05,42.31 A46,46 0 0 1 -0.48,46.00"/></g>
+    <g id="ring-seg-09"><path d="M0.48,46.00 A46,46 0 0 1 -18.05,42.31"/></g>
+    <g id="ring-seg-10"><path d="M-17.16,42.68 A46,46 0 0 1 -32.87,32.18"/></g>
+    <g id="ring-seg-11"><path d="M-32.18,32.87 A46,46 0 0 1 -42.68,17.16"/></g>
+    <g id="ring-seg-12"><path d="M-42.31,18.05 A46,46 0 0 1 -46.00,-0.48"/></g>
+    <g id="ring-seg-13"><path d="M-46.00,0.48 A46,46 0 0 1 -42.31,-18.05"/></g>
+    <g id="ring-seg-14"><path d="M-42.68,-17.16 A46,46 0 0 1 -32.18,-32.87"/></g>
+    <g id="ring-seg-15"><path d="M-32.87,-32.18 A46,46 0 0 1 -17.16,-42.68"/></g>
+    <g id="ring-seg-16"><path d="M-18.05,-42.31 A46,46 0 0 1 0.48,-46.00"/></g>
+  </g>
+  </g></g>
+  <g transform="translate(240,158)"><g id="tray"><path d="M-20,-6 V4 H20 V-6" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(240,130)"><g id="arrow"><path d="M0,-20.0 V11.0 M-11.0,1.0 L0,12.0 L11.0,1.0" fill="none" stroke="#F9A825" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(162.0,98.0)"><g id="spark-1" fill="#F9A825"><path d="M0,-8.0 Q0,0 8.0,0 Q0,0 0,8.0 Q0,0 -8.0,0 Q0,0 0,-8.0 Z"/></g></g>
+  <g transform="translate(314.0,90.0)"><g id="spark-2" fill="#FFC947"><path d="M0,-7.0 Q0,0 7.0,0 Q0,0 0,7.0 Q0,0 -7.0,0 Q0,0 0,-7.0 Z"/></g></g>
+  <g transform="translate(148.0,152.0)"><g id="spark-3" fill="#FFC947"><path d="M0,-5.0 Q0,0 5.0,0 Q0,0 0,5.0 Q0,0 -5.0,0 Q0,0 0,-5.0 Z"/></g></g>
+  <g transform="translate(330.0,146.0)"><g id="spark-4" fill="#F9A825"><path d="M0,-6.0 Q0,0 6.0,0 Q0,0 0,6.0 Q0,0 -6.0,0 Q0,0 0,-6.0 Z"/></g></g>
+  <g transform="translate(180.0,192.0)"><g id="spark-5" fill="#F9A825"><circle r="3.0"/></g></g>
+  <g transform="translate(304.0,190.0)"><g id="spark-6" fill="#FFC947"><path d="M0,-5.0 Q0,0 5.0,0 Q0,0 0,5.0 Q0,0 -5.0,0 Q0,0 0,-5.0 Z"/></g></g>
+  <g transform="translate(200.0,66.0)"><g id="spark-7" fill="#FFC947"><circle r="3.0"/></g></g>
+  <g transform="translate(274.0,64.0)"><g id="spark-8" fill="#F9A825"><path d="M0,-4.0 Q0,0 4.0,0 Q0,0 0,4.0 Q0,0 -4.0,0 Q0,0 0,-4.0 Z"/></g></g>
+  <g transform="translate(352.0,112.0)"><g id="spark-9" fill="var(--text)" fill-opacity="0.55"><path d="M-4.0,-5.0 L5.0,0 L-4.0,5.0 Z"/></g></g>
+  <g transform="translate(126.0,122.0)"><g id="spark-10" fill="var(--text)" fill-opacity="0.55"><circle r="3.0"/></g></g>
+  <g transform="translate(240,250)"><g id="label"><text text-anchor="middle" font-size="22">Your first download!</text></g></g>
+</svg>
+</body>
+</html>

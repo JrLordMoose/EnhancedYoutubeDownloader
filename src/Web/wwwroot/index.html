@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.ico">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="anim/anim.css">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -135,6 +136,7 @@
       </div>
 
       <div id="ready" hidden>
+        <div id="ready-tick" class="ready-tick" aria-hidden="true"></div>
         <a id="save" class="btn btn-primary btn-block" href="#" download>Save video</a>
         <p id="ready-note" class="muted small"></p>
         <p class="muted small" id="ios-tip" hidden>On iPhone: after tapping Save, open the Files app › Downloads. To put a video in Photos, open it there and tap Share › Save Video.</p>
@@ -309,5 +311,9 @@
     <p class="muted small" id="limits"></p>
     <p class="muted small"><a href="#howto-limits-info" class="open-howto">What these limits mean</a></p>
   </footer>
+  <div id="celebrate" class="celebrate" role="status" aria-label="Your download has started" hidden>
+    <div id="celebrate-art" class="celebrate-art"></div>
+    <p class="celebrate-skip">Tap anywhere to continue</p>
+  </div>
 </body>
 </html>

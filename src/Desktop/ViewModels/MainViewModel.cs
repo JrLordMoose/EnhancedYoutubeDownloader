@@ -31,9 +31,11 @@ public partial class MainViewModel : ViewModelBase
         SettingsService settingsService,
         DialogManager dialogManager,
         UpdateCoordinator updateCoordinator,
-        TermsService termsService
+        TermsService termsService,
+        CelebrationService celebrations
     )
     {
+        Celebrations = celebrations;
         _termsService = termsService;
         _dialogManager = dialogManager;
         _viewModelManager = viewModelManager;
@@ -121,6 +123,8 @@ public partial class MainViewModel : ViewModelBase
         if (!await EnsureTermsAcceptedAsync())
             return;
 
+        await CelebrateUpdateAsync();
+
         await ShowDevelopmentBuildMessageAsync();
         await ShowFFmpegMessageAsync();
         // Required update check on every startup (an accepted update restarts into the new
@@ -128,6 +132,46 @@ public partial class MainViewModel : ViewModelBase
         if (!await CheckForUpdatesAsync())
             return;
         await AskDownloadFolderAsync();
+    }
+
+    /// <summary>Plays the animations; MainView registers itself as the player.</summary>
+    public CelebrationService Celebrations { get; }
+
+    /// <summary>
+    /// "You're up to date!" on the first launch after an update. Existing installs from before
+    /// LastLaunchedVersion existed are recognised by the folder question's version, so the
+    /// update to this version celebrates too. A fresh install (or a reset) has neither.
+    /// </summary>
+    private async Task CelebrateUpdateAsync()
+    {
+        var previous = string.IsNullOrEmpty(_settingsService.LastLaunchedVersion)
+            ? _settingsService.DownloadFolderPromptVersion
+            : _settingsService.LastLaunchedVersion;
+        var updated =
+            Version.TryParse(previous, out var before)
+            && Version.TryParse(Program.VersionString, out var now)
+            && now > before;
+
+        if (!string.IsNullOrEmpty(previous))
+            _settingsService.FirstDownloadCelebrated = true; // not a first-time user
+        _settingsService.LastLaunchedVersion = Program.VersionString;
+        _settingsService.Save();
+
+        // Test switch: EYD_CELEBRATE=update or EYD_CELEBRATE=first plays one at startup
+        var forced = Environment.GetEnvironmentVariable("EYD_CELEBRATE");
+        if (string.Equals(forced, "first", StringComparison.OrdinalIgnoreCase))
+        {
+            await Celebrations.PlayAsync(Celebration.FirstDownload);
+            return;
+        }
+        if (string.Equals(forced, "update", StringComparison.OrdinalIgnoreCase))
+            updated = true;
+
+        if (updated)
+        {
+            TraceLog.Write($"[CELEBRATE] Updated {previous} -> {Program.VersionString}");
+            await Celebrations.PlayAsync(Celebration.UpdateInstalled);
+        }
     }
 
     private async Task<bool> EnsureTermsAcceptedAsync()

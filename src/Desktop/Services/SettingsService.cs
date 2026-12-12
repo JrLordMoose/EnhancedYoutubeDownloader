@@ -277,6 +277,17 @@ public partial class SettingsService : SettingsBase, INotifyPropertyChanged
     [DefaultValue(false)]
     public bool AutoStartMigrationDone { get; set; }
 
+    /// <summary>
+    /// App version (x.y.z) of the last launch. A higher version than this at startup means an
+    /// update just installed, which plays the "You're up to date!" animation once.
+    /// </summary>
+    [DefaultValue("")]
+    public string LastLaunchedVersion { get; set; } = string.Empty;
+
+    /// <summary>The "Your first download!" animation played (or this was already an existing install).</summary>
+    [DefaultValue(false)]
+    public bool FirstDownloadCelebrated { get; set; }
+
     public SettingsService()
         : base(GetSettingsFilePath()) { }
 

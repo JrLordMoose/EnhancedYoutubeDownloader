@@ -40,6 +40,7 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
+    <Panel>
     <dialogHostAvalonia:DialogHost Identifier="RootDialog">
     <Grid>
         <Grid.RowDefinitions>
@@ -350,4 +351,18 @@
                               HorizontalAlignment="Center"/>
     </Grid>
     </dialogHostAvalonia:DialogHost>
+
+    <!-- Celebration animations (Services/CelebrationService), above dialogs. Click or Esc skips. -->
+    <Border x:Name="CelebrationLayer"
+            IsVisible="False"
+            Background="#99000000"
+            Cursor="Hand"
+            Focusable="True">
+        <Border x:Name="CelebrationFrame"
+                MaxWidth="480"
+                Margin="24"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center" />
+    </Border>
+    </Panel>
 </Window>

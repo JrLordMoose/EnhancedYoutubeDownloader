@@ -1,0 +1,127 @@
+<!doctype html>
+<!--
+Saving your video - Enhanced YouTube Downloader
+Plays the first time someone taps Download in the mobile web app. Designed at 280x280 CSS px,
+scales up to 360x360 and down to fit a 320px-wide phone.
+Canvas 280x280, safe margin 8% (22.4px / 22.4px). Plays once in 2.7s, then holds the final frame.
+Theme: dark only (#1A1A1A card, white text). Page stays transparent.
+
+Only transform (translate/scale/rotate) and opacity are animated, each on a named <g>.
+Every animated <g> sits in a static wrapper <g transform="translate(x,y)"> and is drawn
+around 0,0, so its transform origin is its own centre. The un-animated markup is the
+final frame (what prefers-reduced-motion shows).
+
+KEYFRAME TIMING
+  group             start   end     easing
+  #arrow            0.15s   0.85s   standard   (translateY -50 to 0 with a small bounce; opacity 0-1 in first 20%)
+  #tray             0.55s   0.95s   standard   (translateY 0-4-0 as the arrow lands)
+  #ring-seg-01..16  0.75s   1.77s   linear   (opacity 0-1, 0.12s each, 0.06s stagger, clockwise)
+  #ring             1.75s   2.15s   overshoot   (scale 1-1.08-1 when the ring completes)
+  #spark-1..10      1.80s   2.52s   decelerate   (translate from centre + scale 0-1 + rotate -90-0, 0.60s each, 0.04s stagger)
+  #label            2.15s   2.70s   decelerate   (translateY 10-0, opacity 0-1)
+  #spark-* (stars)  3.00s   5.00s   ease-in-out   (idle twinkle: scale 1-0.7, opacity 1-0.55, loops)
+
+Easing names: decelerate = cubic-bezier(0.2, 0, 0, 1); standard = cubic-bezier(0.4, 0, 0.2, 1); overshoot = cubic-bezier(0.34, 1.56, 0.64, 1)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving your video</title>
+<style>
+html, body { margin: 0; background: transparent; }
+body { display: flex; justify-content: center; }
+:root { --text: #FFFFFF; --card: #1A1A1A; --edge: rgba(255,255,255,0.08); --track: rgba(255,255,255,0.16); }
+svg { display: block; width: min(360px, 100%); height: auto; aspect-ratio: 1 / 1; }
+text { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: var(--text); }
+@keyframes seg-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arrow-drop { from { transform: translate(0,-50px); opacity: 0; } 20% { opacity: 1; } 62% { transform: translate(0,4px); } 82% { transform: translate(0,-2px); } to { transform: translate(0,0); opacity: 1; } }
+@keyframes tray-catch { from, to { transform: translate(0,0); } 40% { transform: translate(0,4px); } }
+@keyframes ring-pop { from, to { transform: scale(1); } 45% { transform: scale(1.08); } }
+@keyframes spark-1-out { from { transform: translate(51.2px,26.2px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.7); opacity: 0.55; } }
+@keyframes spark-2-out { from { transform: translate(-48.5px,31.5px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-3-out { from { transform: translate(60.4px,-9.2px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-4-out { from { transform: translate(-59.0px,-5.2px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-5-out { from { transform: translate(39.4px,-35.4px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-6-out { from { transform: translate(-42.0px,-34.1px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-7-out { from { transform: translate(26.2px,47.2px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-8-out { from { transform: translate(-22.3px,48.5px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-9-out { from { transform: translate(-73.5px,17.1px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes spark-10-out { from { transform: translate(74.8px,10.5px) scale(0) rotate(-90deg); opacity: 0; } 25% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes label-in { from { transform: translate(0,10px); opacity: 0; } to { transform: translate(0,0); opacity: 1; } }
+#ring-seg-01 { animation: seg-in 0.12s linear 0.75s both; }
+#ring-seg-02 { animation: seg-in 0.12s linear 0.81s both; }
+#ring-seg-03 { animation: seg-in 0.12s linear 0.87s both; }
+#ring-seg-04 { animation: seg-in 0.12s linear 0.93s both; }
+#ring-seg-05 { animation: seg-in 0.12s linear 0.99s both; }
+#ring-seg-06 { animation: seg-in 0.12s linear 1.05s both; }
+#ring-seg-07 { animation: seg-in 0.12s linear 1.11s both; }
+#ring-seg-08 { animation: seg-in 0.12s linear 1.17s both; }
+#ring-seg-09 { animation: seg-in 0.12s linear 1.23s both; }
+#ring-seg-10 { animation: seg-in 0.12s linear 1.29s both; }
+#ring-seg-11 { animation: seg-in 0.12s linear 1.35s both; }
+#ring-seg-12 { animation: seg-in 0.12s linear 1.41s both; }
+#ring-seg-13 { animation: seg-in 0.12s linear 1.47s both; }
+#ring-seg-14 { animation: seg-in 0.12s linear 1.53s both; }
+#ring-seg-15 { animation: seg-in 0.12s linear 1.59s both; }
+#ring-seg-16 { animation: seg-in 0.12s linear 1.65s both; }
+#arrow { animation: arrow-drop 0.70s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both; }
+#tray { animation: tray-catch 0.40s cubic-bezier(0.4, 0, 0.2, 1) 0.55s both; }
+#ring { animation: ring-pop 0.40s cubic-bezier(0.34, 1.56, 0.64, 1) 1.75s both; }
+#spark-1 { animation: spark-1-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.80s both, twinkle 2.00s ease-in-out 3.00s infinite; }
+#spark-2 { animation: spark-2-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.84s both, twinkle 2.00s ease-in-out 3.30s infinite; }
+#spark-3 { animation: spark-3-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.88s both, twinkle 2.00s ease-in-out 3.60s infinite; }
+#spark-4 { animation: spark-4-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.92s both, twinkle 2.00s ease-in-out 3.00s infinite; }
+#spark-5 { animation: spark-5-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.80s both; }
+#spark-6 { animation: spark-6-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.84s both, twinkle 2.00s ease-in-out 3.60s infinite; }
+#spark-7 { animation: spark-7-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.88s both; }
+#spark-8 { animation: spark-8-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.92s both, twinkle 2.00s ease-in-out 3.30s infinite; }
+#spark-9 { animation: spark-9-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.80s both; }
+#spark-10 { animation: spark-10-out 0.60s cubic-bezier(0.2, 0, 0, 1) 1.84s both; }
+#label { animation: label-in 0.55s cubic-bezier(0.2, 0, 0, 1) 2.15s both; }
+@media (prefers-reduced-motion: reduce) {
+  svg g { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" role="img" aria-label="Saving your video">
+  <g id="card"><rect x="24" y="24" width="232" height="232" rx="20" fill="var(--card)" stroke="var(--edge)"/></g>
+  <g id="ring-track"><circle cx="140" cy="116" r="40" fill="none" stroke="var(--track)" stroke-width="5.5"/></g>
+  <g transform="translate(140,116)"><g id="ring">
+  <g fill="none" stroke="#F9A825" stroke-width="5.5">
+    <g id="ring-seg-01"><path d="M-0.42,-40.00 A40,40 0 0 1 15.69,-36.79"/></g>
+    <g id="ring-seg-02"><path d="M14.92,-37.11 A40,40 0 0 1 28.58,-27.99"/></g>
+    <g id="ring-seg-03"><path d="M27.99,-28.58 A40,40 0 0 1 37.11,-14.92"/></g>
+    <g id="ring-seg-04"><path d="M36.79,-15.69 A40,40 0 0 1 40.00,0.42"/></g>
+    <g id="ring-seg-05"><path d="M40.00,-0.42 A40,40 0 0 1 36.79,15.69"/></g>
+    <g id="ring-seg-06"><path d="M37.11,14.92 A40,40 0 0 1 27.99,28.58"/></g>
+    <g id="ring-seg-07"><path d="M28.58,27.99 A40,40 0 0 1 14.92,37.11"/></g>
+    <g id="ring-seg-08"><path d="M15.69,36.79 A40,40 0 0 1 -0.42,40.00"/></g>
+    <g id="ring-seg-09"><path d="M0.42,40.00 A40,40 0 0 1 -15.69,36.79"/></g>
+    <g id="ring-seg-10"><path d="M-14.92,37.11 A40,40 0 0 1 -28.58,27.99"/></g>
+    <g id="ring-seg-11"><path d="M-27.99,28.58 A40,40 0 0 1 -37.11,14.92"/></g>
+    <g id="ring-seg-12"><path d="M-36.79,15.69 A40,40 0 0 1 -40.00,-0.42"/></g>
+    <g id="ring-seg-13"><path d="M-40.00,0.42 A40,40 0 0 1 -36.79,-15.69"/></g>
+    <g id="ring-seg-14"><path d="M-37.11,-14.92 A40,40 0 0 1 -27.99,-28.58"/></g>
+    <g id="ring-seg-15"><path d="M-28.58,-27.99 A40,40 0 0 1 -14.92,-37.11"/></g>
+    <g id="ring-seg-16"><path d="M-15.69,-36.79 A40,40 0 0 1 0.42,-40.00"/></g>
+  </g>
+  </g></g>
+  <g transform="translate(140,135)"><g id="tray"><rect x="-22.0" y="-6.0" width="44" height="12" rx="3" fill="var(--text)"/><rect x="-17.0" y="-2.5" width="5" height="5" rx="1" fill="var(--card)"/><rect x="-7.5" y="-2.5" width="5" height="5" rx="1" fill="var(--card)"/><rect x="2.0" y="-2.5" width="5" height="5" rx="1" fill="var(--card)"/><rect x="11.5" y="-2.5" width="5" height="5" rx="1" fill="var(--card)"/></g></g>
+  <g transform="translate(140,107)"><g id="arrow"><path d="M0,-17.0 V9.3 M-9.3,0.8 L0,10.2 L9.3,0.8" fill="none" stroke="#F9A825" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(76.0,83.2)"><g id="spark-1" fill="#F9A825"><path d="M0,-6.56 Q0,0 6.56,0 Q0,0 0,6.56 Q0,0 -6.56,0 Q0,0 0,-6.56 Z"/></g></g>
+  <g transform="translate(200.7,76.6)"><g id="spark-2" fill="#FFC947"><path d="M0,-5.739999999999999 Q0,0 5.739999999999999,0 Q0,0 0,5.739999999999999 Q0,0 -5.739999999999999,0 Q0,0 0,-5.739999999999999 Z"/></g></g>
+  <g transform="translate(64.6,127.5)"><g id="spark-3" fill="#FFC947"><path d="M0,-4.1 Q0,0 4.1,0 Q0,0 0,4.1 Q0,0 -4.1,0 Q0,0 0,-4.1 Z"/></g></g>
+  <g transform="translate(213.8,122.6)"><g id="spark-4" fill="#F9A825"><path d="M0,-4.92 Q0,0 4.92,0 Q0,0 0,4.92 Q0,0 -4.92,0 Q0,0 0,-4.92 Z"/></g></g>
+  <g transform="translate(90.8,160.3)"><g id="spark-5" fill="#F9A825"><circle r="2.5"/></g></g>
+  <g transform="translate(192.5,158.6)"><g id="spark-6" fill="#FFC947"><path d="M0,-4.1 Q0,0 4.1,0 Q0,0 0,4.1 Q0,0 -4.1,0 Q0,0 0,-4.1 Z"/></g></g>
+  <g transform="translate(107.2,57.0)"><g id="spark-7" fill="#FFC947"><circle r="2.5"/></g></g>
+  <g transform="translate(167.9,55.3)"><g id="spark-8" fill="#F9A825"><path d="M0,-3.28 Q0,0 3.28,0 Q0,0 0,3.28 Q0,0 -3.28,0 Q0,0 0,-3.28 Z"/></g></g>
+  <g transform="translate(231.8,94.7)"><g id="spark-9" fill="var(--text)" fill-opacity="0.55"><path d="M-3.3,-4.1 L4.1,0 L-3.3,4.1 Z"/></g></g>
+  <g transform="translate(46.5,102.9)"><g id="spark-10" fill="var(--text)" fill-opacity="0.55"><circle r="2.5"/></g></g>
+  <g transform="translate(140,222)"><g id="label"><text text-anchor="middle" font-size="17">Saving your video…</text></g></g>
+</svg>
+</body>
+</html>

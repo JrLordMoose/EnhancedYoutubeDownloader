@@ -56,6 +56,15 @@
       Include="..\..\Installer Docs\v$(TermsVersion) $(TermsDate)\v$(TermsVersion) Terms and Privacy.txt"
       LogicalName="EnhancedYoutubeDownloader.Terms.txt"
     />
+    <!-- Celebration animations from Claude Design, played natively by Controls/SvgAnimation -->
+    <EmbeddedResource
+      Include="..\..\design\animations\first-download-desktop.html"
+      LogicalName="Animations.first-download-desktop.html"
+    />
+    <EmbeddedResource
+      Include="..\..\design\animations\update-celebration-desktop.html"
+      LogicalName="Animations.update-celebration-desktop.html"
+    />
   </ItemGroup>
   <!-- Bundled tools for the target OS only (the Windows .exe files are in the repo) -->
   <ItemGroup>

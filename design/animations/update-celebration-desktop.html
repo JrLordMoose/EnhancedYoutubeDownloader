@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+You're up to date! - Enhanced YouTube Downloader
+Plays on the first launch after an update installs.
+Canvas 480x320, safe margin 8% (38.4px / 25.6px). Plays once in 2.7s, then holds the final frame.
+Theme: follows prefers-color-scheme; force with <html data-theme="light"> or "dark".
+  light = #343838 text, #FFFFFF card; dark = #E8E8E8 text, #1A1A1A card. Page stays transparent.
+
+Only transform (translate/scale/rotate) and opacity are animated, each on a named <g>.
+Every animated <g> sits in a static wrapper <g transform="translate(x,y)"> and is drawn
+around 0,0, so its transform origin is its own centre. The un-animated markup is the
+final frame (what prefers-reduced-motion shows).
+
+KEYFRAME TIMING
+  group            start   end     easing
+  #refresh         0.10s   1.50s   standard   (fades in, rotates -90 to 720deg, then scale 1-0.4 + opacity 1-0 over the last 20%)
+  #badge           1.35s   1.80s   overshoot   (scale 0-1 with overshoot, opacity 0-1)
+  #check           1.55s   1.95s   overshoot   (scale 0-1 + rotate -35-0 with overshoot)
+  #confetti-1..14  1.55s   2.37s   decelerate   (translate from centre + scale 0-1 + rotate +/-180-0, 0.70s each, 0.03s stagger)
+  #label           2.10s   2.70s   decelerate   (translateY 10-0, opacity 0-1)
+  #badge           3.00s   5.00s   ease-in-out   (idle loop, repeats)
+
+Easing names: decelerate = cubic-bezier(0.2, 0, 0, 1); standard = cubic-bezier(0.4, 0, 0.2, 1); overshoot = cubic-bezier(0.34, 1.56, 0.64, 1)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're up to date!</title>
+<style>
+html, body { margin: 0; background: transparent; }
+body { display: flex; justify-content: center; }
+:root { --text: #E8E8E8; --card: #1A1A1A; --edge: rgba(255,255,255,0.08); --track: rgba(232,232,232,0.16); }
+@media (prefers-color-scheme: light) {
+  :root { --text: #343838; --card: #FFFFFF; --edge: rgba(52,56,56,0.12); --track: rgba(52,56,56,0.14); }
+}
+:root[data-theme="dark"]  { --text: #E8E8E8; --card: #1A1A1A; --edge: rgba(255,255,255,0.08); --track: rgba(232,232,232,0.16); }
+:root[data-theme="light"] { --text: #343838; --card: #FFFFFF; --edge: rgba(52,56,56,0.12); --track: rgba(52,56,56,0.14); }
+svg { display: block; width: 480px; max-width: 100%; height: auto; }
+text { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: var(--text); }
+@keyframes confetti-1-out { from { transform: translate(80.5px,3.7px) scale(0) rotate(-180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-2-out { from { transform: translate(-81.0px,4.3px) scale(0) rotate(180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-3-out { from { transform: translate(88.4px,-5.1px) scale(0) rotate(-180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-4-out { from { transform: translate(-42.5px,73.6px) scale(0) rotate(180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-5-out { from { transform: translate(13.3px,-68.8px) scale(0) rotate(-180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-6-out { from { transform: translate(-46.5px,-56.5px) scale(0) rotate(180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-7-out { from { transform: translate(68.7px,-14.8px) scale(0) rotate(-180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-8-out { from { transform: translate(-20.9px,67.6px) scale(0) rotate(180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-9-out { from { transform: translate(-103.7px,28.9px) scale(0) rotate(-180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-10-out { from { transform: translate(67.8px,85.8px) scale(0) rotate(180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-11-out { from { transform: translate(23.8px,-57.8px) scale(0) rotate(-180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-12-out { from { transform: translate(-44.3px,-47.2px) scale(0) rotate(180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-13-out { from { transform: translate(121.7px,13.5px) scale(0) rotate(-180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes confetti-14-out { from { transform: translate(-112.1px,47.4px) scale(0) rotate(180deg); opacity: 0; } 20% { opacity: 1; } to { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } }
+@keyframes refresh-spin { from { transform: rotate(-90deg) scale(0.5); opacity: 0; } 14% { transform: rotate(-40deg) scale(1); opacity: 1; } 80% { transform: rotate(600deg) scale(1); opacity: 1; } to { transform: rotate(720deg) scale(0.4); opacity: 0; } }
+@keyframes badge-in { from { transform: scale(0); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+@keyframes check-in { from { transform: scale(0) rotate(-35deg); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+@keyframes label-in { from { transform: translate(0,10px); opacity: 0; } to { transform: translate(0,0); opacity: 1; } }
+@keyframes badge-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+#confetti-1 { animation: confetti-1-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.55s both; }
+#confetti-2 { animation: confetti-2-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.58s both; }
+#confetti-3 { animation: confetti-3-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.61s both; }
+#confetti-4 { animation: confetti-4-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.64s both; }
+#confetti-5 { animation: confetti-5-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.67s both; }
+#confetti-6 { animation: confetti-6-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.55s both; }
+#confetti-7 { animation: confetti-7-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.58s both; }
+#confetti-8 { animation: confetti-8-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.61s both; }
+#confetti-9 { animation: confetti-9-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.64s both; }
+#confetti-10 { animation: confetti-10-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.67s both; }
+#confetti-11 { animation: confetti-11-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.55s both; }
+#confetti-12 { animation: confetti-12-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.58s both; }
+#confetti-13 { animation: confetti-13-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.61s both; }
+#confetti-14 { animation: confetti-14-out 0.70s cubic-bezier(0.2, 0, 0, 1) 1.64s both; }
+#refresh { animation: refresh-spin 1.40s cubic-bezier(0.4, 0, 0.2, 1) 0.10s both; }
+#check { animation: check-in 0.40s cubic-bezier(0.34, 1.56, 0.64, 1) 1.55s both; }
+#label { animation: label-in 0.60s cubic-bezier(0.2, 0, 0, 1) 2.10s both; }
+#badge { animation: badge-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.35s both, badge-breathe 2.00s ease-in-out 3.00s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  svg g { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="You're up to date!">
+  <g id="card"><rect x="40" y="28" width="400" height="264" rx="20" fill="var(--card)" stroke="var(--edge)"/></g>
+  <g transform="translate(156,94) rotate(25)"><g id="confetti-1" fill="#F9A825"><rect x="-5" y="-2.5" width="10" height="5" rx="1.5"/></g></g>
+  <g transform="translate(320,86) rotate(-30)"><g id="confetti-2" fill="#FFC947"><rect x="-3" y="-6" width="6" height="12" rx="1.5"/></g></g>
+  <g transform="translate(136,144) rotate(0)"><g id="confetti-3" fill="#FFC947"><circle r="3.5"/></g></g>
+  <g transform="translate(340,138) rotate(60)"><g id="confetti-4" fill="#F9A825"><rect x="-5" y="-2.5" width="10" height="5" rx="1.5"/></g></g>
+  <g transform="translate(176,190) rotate(40)"><g id="confetti-5" fill="#F9A825"><rect x="-3" y="-6" width="6" height="12" rx="1.5"/></g></g>
+  <g transform="translate(310,188) rotate(-15)"><g id="confetti-6" fill="#FFC947"><rect x="-5" y="-2.5" width="10" height="5" rx="1.5"/></g></g>
+  <g transform="translate(196,68) rotate(70)"><g id="confetti-7" fill="#FFC947"><rect x="-5" y="-2.5" width="10" height="5" rx="1.5"/></g></g>
+  <g transform="translate(278,64) rotate(10)"><g id="confetti-8" fill="#F9A825"><rect x="-3" y="-6" width="6" height="12" rx="1.5"/></g></g>
+  <g transform="translate(362,104) rotate(0)"><g id="confetti-9" fill="var(--text)" fill-opacity="0.5"><circle r="3.5"/></g></g>
+  <g transform="translate(114,112) rotate(-40)"><g id="confetti-10" fill="var(--text)" fill-opacity="0.5"><rect x="-5" y="-2.5" width="10" height="5" rx="1.5"/></g></g>
+  <g transform="translate(212,206) rotate(0)"><g id="confetti-11" fill="#FFC947"><circle r="3.5"/></g></g>
+  <g transform="translate(270,208) rotate(20)"><g id="confetti-12" fill="var(--text)" fill-opacity="0.5"><rect x="-5" y="-2.5" width="10" height="5" rx="1.5"/></g></g>
+  <g transform="translate(100,172) rotate(-20)"><g id="confetti-13" fill="#F9A825"><rect x="-3" y="-6" width="6" height="12" rx="1.5"/></g></g>
+  <g transform="translate(380,168) rotate(35)"><g id="confetti-14" fill="#FFC947"><rect x="-5" y="-2.5" width="10" height="5" rx="1.5"/></g></g>
+  <g transform="translate(240,138)"><g id="refresh" opacity="0"><path d="M19.28,-22.98 A30,30 0 1 0 30,0" fill="none" stroke="#F9A825" stroke-width="7" stroke-linecap="round"/><path d="M6.28,-23.98 L20.28,-21.98 L22.28,-35.98" fill="none" stroke="#F9A825" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(240,138)"><g id="badge"><circle r="44" fill="#F9A825"/></g></g>
+  <g transform="translate(240,138)"><g id="check"><path d="M-19,1 L-6,14 L20,-13" fill="none" stroke="#0A0A0A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(240,250)"><g id="label"><text text-anchor="middle" font-size="22">You're up to date!</text></g></g>
+</svg>
+</body>
+</html>
