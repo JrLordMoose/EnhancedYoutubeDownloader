@@ -1,6 +1,6 @@
 # Context Learning Index
 
-**Last Updated**: 2026-12-12 · **Total**: 15 · **Critical**: 6
+**Last Updated**: 2026-12-14 · **Total**: 16 · **Critical**: 7
 
 ---
 
@@ -8,6 +8,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-14 | [yt-dlp Silent Failures (Progress, Subtitles) and Repo Hygiene Traps](December%202026/2026-12-14_Context_Session_47.md) | api/build/process | `--print` makes yt-dlp quiet (add `--no-quiet --newline`); subtitle 429 is only a warning under `-i` (check, retry, tell the user); keep CRLF in scripted edits; `scripts/` needs `git add -f`; never read release sizes mid-build; tests write the real download_state.db. |
 | 2026-12-08 | [Cross-Platform Builds (Linux/macOS) and WSL Testing](December%202026/2026-12-08_Context_Session_43.md) | build | Tool names via `$(ToolExt)`/`ToolPaths` (yt-dlp.exe is in git); never migrate a non-JSON legacy settings file; bundle libICE/libSM; no Unix .zip on releases; installer test builds = 99.0.0 only. |
 | 2026-12-01 | [Native Windows Notifications Change the Build Target](December%202026/2026-12-01_Context_Session_40b.md) | build | Desktop TFM is `net9.0-windows10.0.17763.0` on Windows (`net9.0` on Linux/macOS since Session 43); publish path lives in build-installer.ps1 + setup.iss. Use DesktopNotificationsNet8 (Avalonia 11). Dev builds use a "(Dev)" shortcut and share the real settings file. |
 | 2026-11-25 | [Latent Runtime Crashes + Test-Update Safety](November%202026/2026-11-25_Context_Session_39c.md) | ui/process | Fixing UI that never rendered exposed a MultiBinding+IValueConverter crash. Render every variant before release. Pseudo updates: local only, version 99.0.0, clean Onova cache, never a GitHub release. |
@@ -22,6 +23,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-14 | [yt-dlp Silent Failures (Progress, Subtitles) and Repo Hygiene Traps](December%202026/2026-12-14_Context_Session_47.md) | api/build/process | See Critical. Embedded MP4 subtitles show in VLC, not the built-in Windows player (open). |
 | 2026-12-12 | [Cloud Scheduled Tasks: connectors, public repo, state](December%202026/2026-12-12_Context_Session_46.md) | process | Name connectors explicitly; IDs in prompts not the public repo; state in ledger State tab; yt-dlp.exe is in git. Addendum: release helper must write the blog post; never name the current version as a "starting with" version. |
 | 2026-12-11 | [Web App Failures Are Server-Side Blocks](December%202026/2026-12-11_Context_Session_45.md) | api | Read `fly logs` and test the URL from the server (`fly ssh console`); TikTok sensitive posts need a signed-in adult; never route via ssstik/app API or accept cookies on the web; null vcodec = video. |
 | 2026-12-10 | [Responsive Checks Must Look Past overflow: clip](December%202026/2026-12-10_Context_Session_44.md) | ui | `section { overflow-x: clip }` hides cut-off content from scrollWidth checks. Run the element/clip-parent check at 320–1440 px on every docs page; `min-width: 0` on flex children; buttons must be able to wrap. |
