@@ -2,6 +2,20 @@
 
 User-facing changes per release. The app's update dialog shows the "What's New" bullets from each GitHub release.
 
+## v0.5.3 - 2026-12-14 - Subtitles, resume and real progress
+
+- Pause and Resume now continue where they stopped instead of starting over
+- Restart and "Replace" keep your existing file until the new download has finished
+- Cancel no longer leaves partial files in your folder
+- Real download progress, speed and time left (they never updated before)
+- MP3 downloads are faster and show "Converting to MP3..."
+- Subtitles: the app retries when YouTube refuses captions and tells you on the card if none arrived; WebM gets working embedded subtitles; MP3s get an .srt next to the file
+- AI subtitles (Whisper, on your PC) now also work for MP3 downloads
+- New Subtitles Guide: we recommend the free VLC player for embedded subtitles (the built-in Windows player may not show them), plus free and paid subtitle apps. We're actively improving subtitles
+- You can now see highlighted text when selecting it, and the Link window has Copy Title, Copy Link and Close
+
+Terms: v1.4 (last updated 2026-12-11) - unchanged
+
 ## v0.5.2 - 2026-12-12 - Loading indicators so downloads never look stuck
 
 - Downloads never look stuck: a small spinner shows next to each running download, and the progress bar keeps moving while a download starts, waits for a free slot or finishes up

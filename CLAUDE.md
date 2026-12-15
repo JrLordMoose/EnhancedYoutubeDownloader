@@ -139,6 +139,17 @@ EnhancedYoutubeDownloader-X.X.X.zip
 
 ---
 
+## 🧪 Dev version for testing fixes (since v0.5.3)
+
+- To let the owner try unreleased fixes, run `.\scripts\dev-build.ps1`: it builds Debug and adds the
+  Start-menu shortcut **"Enhanced YouTube Downloader (Dev)"**. Make a new dev version for every round of fixes.
+- Close the dev app before rebuilding (it locks the exe).
+- **It is removed automatically:** `build-installer.ps1` runs `scripts\dev-build.ps1 -Remove` after a
+  successful release build, so the dev version goes away once its fixes ship. `-Remove` alone deletes it by hand.
+- Never ship or link the dev version; it points at `src\Desktop\bin\Debug`.
+
+---
+
 ## 🐧🍎 macOS and Linux builds (beta, from v0.5.0)
 
 - One project builds for all three: `net9.0-windows10.0.17763.0` for Windows, `net9.0` elsewhere

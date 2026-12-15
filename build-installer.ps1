@@ -3,7 +3,7 @@
 
 param(
     [string]$Configuration = "Release",
-    [string]$Version = "0.5.2"
+    [string]$Version = "0.5.3"
 )
 
 $ErrorActionPreference = "Stop"
@@ -241,3 +241,8 @@ Write-Host ""
 Write-Host "Distribution files ready:" -ForegroundColor Green
 Write-Host "  - .EXE installer for new users" -ForegroundColor White
 Write-Host "  - .ZIP package for auto-updates" -ForegroundColor White
+
+# The release build ships the fixes the dev version was testing: remove the dev version
+if ($Configuration -eq "Release" -and (Test-Path $ZipFilePath)) {
+    & (Join-Path $PSScriptRoot "scripts\dev-build.ps1") -Remove
+}
