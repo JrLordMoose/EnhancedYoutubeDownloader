@@ -1,10 +1,10 @@
 # Web app: technical guide
 
-**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [📱 Open the web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
+**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [🌐 Open the web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 
-For iPhone, iPad, Android and any desktop browser. Nothing to install, no account.
+For any device with a browser: desktop (Windows, Mac, Linux, Chromebook), tablet or phone (iPhone, iPad, Android). Nothing to download or install, no account.
 Looking for plain, step-by-step instructions? Use the
-[Help Center › Use the web app on your phone](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) instead.
+[Help Center › Use the web app](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) instead.
 Other systems: [Windows](windows.md) · [macOS](macos.md) · [Linux](linux.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
 
 ## Contents
@@ -43,7 +43,7 @@ Single videos or posts from: YouTube (videos, Shorts, youtu.be), TikTok, Instagr
 Dailymotion, Twitch (clips and past broadcasts), SoundCloud (tracks, saved as MP3), Streamable, Pinterest (video pins) and Bluesky.
 
 **Not on the web app:** playlists, channels and profiles; live streams; private or members-only videos; posts a site marks as sensitive,
-mature or age-restricted; anything else that needs you signed in (Reddit and Vimeo now do). Being logged in to the site on your phone doesn't help,
+mature or age-restricted; anything else that needs you signed in (Reddit and Vimeo now do). Being logged in to the site on your device doesn't help,
 because the web app downloads from our server, which can't use your sign-in ([why](#sensitive-or-age-restricted-posts)). Bilibili and Rumble block our server's address. The desktop app handles these with your own sign-in ([Cookies Guide](../COOKIES_GUIDE.md)).
 
 ## Limits, explained
@@ -73,7 +73,7 @@ The current numbers are always shown in the web app's footer and come from the s
 - Open source, no account, no ads, no tracking, no cookies.
 - The server receives the link you paste and your IP address, uses them only to finish your download and stop abuse, keeps the IP in memory for about an hour,
   and deletes your file after about 30 minutes. Full details: [Privacy Policy](https://whimsical-shock-d5d.notion.site/Privacy-Policy-429eeb9638a08158873bd917e45e91f9), section 4.
-- Nothing is installed on your phone.
+- Nothing is installed on your device.
 
 ## Troubleshooting
 
@@ -133,6 +133,6 @@ dotnet run --project src/Web
 
 ---
 
-**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [📱 Open the web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
+**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [🌐 Open the web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 
 <sub>More: [🐞 Report a bug](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) · [💬 Share feedback or an idea](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) · [📬 Get new-release emails](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) · [⭐ GitHub repository](https://github.com/JrLordMoose/EnhancedYoutubeDownloader)</sub>
