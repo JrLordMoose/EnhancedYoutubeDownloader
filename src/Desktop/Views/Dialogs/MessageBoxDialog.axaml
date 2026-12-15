@@ -94,14 +94,27 @@
                 <StackPanel Orientation="Horizontal"
                            HorizontalAlignment="Right"
                            Spacing="12">
-                    <!-- Secondary Button (optional) -->
+                    <!-- Extra Button (optional): runs an action, dialog stays open -->
+                    <Button Content="{Binding ExtraButtonText}"
+                           Command="{Binding ClickExtraCommand}"
+                           Theme="{DynamicResource MaterialOutlineButton}"
+                           MinWidth="100"
+                           IsVisible="{Binding ExtraButtonText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+                    <!-- Secondary Button (optional), before the primary one by default -->
                     <Button x:Name="SecondaryButton"
                            Content="{Binding SecondaryButtonText}"
                            Command="{Binding ClickSecondaryCommand}"
-                           IsCancel="True"
+                           IsCancel="{Binding !IsSecondaryButtonLast}"
                            Theme="{DynamicResource MaterialOutlineButton}"
-                           MinWidth="100"
-                           IsVisible="{Binding SecondaryButtonText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                           MinWidth="100">
+                        <Button.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="SecondaryButtonText" Converter="{x:Static StringConverters.IsNotNullOrEmpty}"/>
+                                <Binding Path="!IsSecondaryButtonLast"/>
+                            </MultiBinding>
+                        </Button.IsVisible>
+                    </Button>
 
                     <!-- Primary Button -->
                     <Button x:Name="PrimaryButton"
@@ -111,6 +124,20 @@
                            Classes.danger="{Binding IsDestructive}"
                            Theme="{DynamicResource MaterialOutlineButton}"
                            MinWidth="100"/>
+
+                    <!-- Secondary Button placed last (IsSecondaryButtonLast) -->
+                    <Button Content="{Binding SecondaryButtonText}"
+                           Command="{Binding ClickSecondaryCommand}"
+                           IsCancel="{Binding IsSecondaryButtonLast}"
+                           Theme="{DynamicResource MaterialOutlineButton}"
+                           MinWidth="100">
+                        <Button.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="SecondaryButtonText" Converter="{x:Static StringConverters.IsNotNullOrEmpty}"/>
+                                <Binding Path="IsSecondaryButtonLast"/>
+                            </MultiBinding>
+                        </Button.IsVisible>
+                    </Button>
                 </StackPanel>
             </Border>
 

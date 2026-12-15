@@ -47,16 +47,17 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         TraceLog.Write($"[YTDLP] Initializing YoutubeDL with yt-dlp: {ytdlpPath}");
         TraceLog.Write($"[YTDLP] FFmpeg path: {ffmpegPath}");
 
-        _ytdl = new YoutubeDL
+        // YoutubeDLSharp runs at most 4 yt-dlp processes by default; our own slots allow up
+        // to 10 (Settings > Parallel downloads), so items 5+ sat at "Starting download..."
+        _ytdl = new YoutubeDL(10)
         {
             YoutubeDLPath = ytdlpPath,
             FFmpegPath = ffmpegPath,
             OutputFolder = Path.GetTempPath(),
-            // Pause/resume and Restart re-run yt-dlp on the same path. Without overwriting,
-            // yt-dlp saw the cut-off file from the earlier run, said "already downloaded"
-            // and the item showed Completed with a truncated video. Paths are made unique
-            // when the download is created, so this only ever replaces our own partial file.
-            OverwriteFiles = true,
+            // No --force-overwrites: each run writes into its own work folder (see
+            // GetWorkDirectory), so Resume can continue yt-dlp's .part files and an existing
+            // file is only replaced once the new download has fully succeeded.
+            OverwriteFiles = false,
         };
 
         _defaultParallelLimit = Math.Max(1, maxConcurrentDownloads);
@@ -114,6 +115,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         }
 
         TraceLog.Write($"[YTDLP] Starting download: {downloadItem.Id}");
+
+        if (downloadItem.Status == DownloadStatus.Queued)
+            NewWorkDirectory(downloadItem);
 
         downloadItem.Status = DownloadStatus.Started;
         downloadItem.StatusNote = null;
@@ -254,8 +258,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             File.Delete(downloadItem.PartialFilePath);
         }
 
-        // Remove the cut-off output and per-stream fragments of the stopped run
-        DeletePartialOutputs(downloadItem);
+        // Remove the stopped run's work folder (retried while yt-dlp releases its files;
+        // the run itself cleans up again once it has stopped)
+        _ = DeleteWorkDirectoryAsync(downloadItem);
 
         // Delete saved state
         await _stateRepository.DeleteStateAsync(downloadItem.Id);
@@ -324,12 +329,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             File.Delete(downloadItem.PartialFilePath);
         }
 
-        // Remove what an unfinished run left behind (a cut-off file, per-stream fragments).
-        // A completed download is the user's file and is never deleted here.
-        if (downloadItem.Status != DownloadStatus.Completed)
-        {
-            DeletePartialOutputs(downloadItem);
-        }
+        // Remove what an unfinished run left behind. It lives only in the run's work folder:
+        // the file in the download folder (a completed or an older one) is never touched.
+        _ = DeleteWorkDirectoryAsync(downloadItem);
 
         // Delete saved state
         await _stateRepository.DeleteStateAsync(downloadItem.Id);
@@ -413,24 +415,43 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             // For BurnedIn subtitles, we need to write .srt file but NOT embed it
             // We'll burn it in post-processing with FFmpeg
             // External keeps the .srt next to the video instead of embedding it.
-            // Audio-only downloads never carry subtitles.
-            var shouldWriteSubs = profile.IncludeSubtitles && !isAudioOnly;
+            // Audio-only (MP3) downloads can't hold a subtitle track, so they always get the
+            // .srt saved next to the file instead (previously they got no subtitles at all).
+            var shouldWriteSubs = profile.IncludeSubtitles;
             var shouldEmbedSubs =
-                shouldWriteSubs && profile.SubtitleStyle == SubtitleStyle.Embedded;
+                shouldWriteSubs
+                && !isAudioOnly
+                && profile.SubtitleStyle == SubtitleStyle.Embedded;
+
+            // WebM can only embed WebVTT: with .srt yt-dlp skipped the embed with a warning
+            // and the sidecar cleanup then deleted the .srt, leaving no subtitles at all.
+            // AI fallback embeds the .srt itself (as WebVTT for WebM), so it keeps .srt.
+            var aiSubtitlesActive = IsAiSubtitleFallbackActive(profile, isAudioOnly);
+            var subtitleFormat =
+                shouldEmbedSubs && !aiSubtitlesActive && profile.Container == "webm"
+                    ? "vtt"
+                    : "srt";
+
+            // Everything yt-dlp writes for this run goes into a hidden work folder next to the
+            // destination; the finished file is moved into place only after success.
+            var finalPath = downloadItem.FilePath;
+            var workDirectory = GetWorkDirectory(downloadItem);
+            Directory.CreateDirectory(workDirectory);
+            HideWorkFolder(workDirectory);
+            var workPath = Path.Combine(workDirectory, Path.GetFileName(finalPath));
 
             var options = new OptionSet
             {
                 Format = formatString,
-                Output = downloadItem.FilePath, // Direct output to final path
+                Output = workPath,
                 NoPlaylist = true,
-                NoPart = true, // Disable .part files to avoid path issues with non-YouTube URLs
 
                 // Subtitle options (both manual and auto-generated)
                 WriteSubs = shouldWriteSubs,
                 WriteAutoSubs = shouldWriteSubs, // Also download auto-generated captions
                 EmbedSubs = shouldEmbedSubs,
-                SubLangs = ReadSetting("SubtitleLanguage", "en"),
-                SubFormat = shouldWriteSubs ? "srt/best" : null, // Convert to SRT for compatibility
+                SubLangs = BuildSubLangs(ReadSetting("SubtitleLanguage", "en")),
+                SubFormat = shouldWriteSubs ? $"{subtitleFormat}/best" : null,
 
                 // Metadata and thumbnail embedding (not supported by WebM)
                 EmbedMetadata = profile.IncludeTags && profile.Container != "webm",
@@ -442,10 +463,22 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
             ApplyCompatibilityOptions(options);
 
+            // YoutubeDLSharp always passes --no-part; .part files are what lets a resumed run
+            // continue where the paused one stopped (the later --part wins). Its default -w
+            // (no overwrites) only applies inside this run's own work folder.
+            options.AddCustomOption("--part", true);
+
+            // YoutubeDLSharp also passes --print (to learn the output path), and in current
+            // yt-dlp --print implies --quiet: no progress lines were printed, so the app never
+            // got a percentage, speed or ETA (the bar only animated). --no-quiet brings them
+            // back; --newline puts each update on its own line for the parser.
+            options.AddCustomOption("--no-quiet", true);
+            options.AddCustomOption("--newline", true);
+
             if (shouldWriteSubs)
             {
                 // --sub-format only *prefers* srt; convert so burn-in/external always get an .srt
-                options.AddCustomOption("--convert-subs", "srt");
+                options.AddCustomOption("--convert-subs", subtitleFormat);
             }
 
             if (!isAudioOnly && profile.Container is "mp4" or "webm")
@@ -460,7 +493,6 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
             // AI subtitles need the raw .srt on disk (we embed it ourselves afterwards),
             // so let yt-dlp write subtitles but not embed them when AI fallback is active.
-            var aiSubtitlesActive = IsAiSubtitleFallbackActive(profile, isAudioOnly);
             if (aiSubtitlesActive)
             {
                 options.EmbedSubs = false;
@@ -494,13 +526,39 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             TraceLog.Write($"[YTDLP] Output path: {downloadItem.FilePath}");
 
             // Set up progress reporting
-            var progress = new Progress<DownloadProgress>(p =>
+            // Inline and in order (Progress<T> ran reports on the thread pool, out of order),
+            // and silent once this run is paused or canceled, so a late report from the old
+            // run can't rewind the item or overwrite the next run's state.
+            var progress = new InlineProgress<DownloadProgress>(p =>
             {
-                // Progress<T> callbacks run on the thread pool and can arrive late/out of
-                // order; ignore anything after the item left the Started state so a stale
-                // callback can't rewind a Completed/Paused item or re-fire its events.
                 if (downloadItem.Status != DownloadStatus.Started)
                     return;
+
+                // yt-dlp's post-processors (MP3 conversion, merging, thumbnail and
+                // metadata embedding) report progress 0. Taking that value reset the bar to
+                // 0% for the whole MP3 encode, so long audio downloads looked stuck.
+                if (p.State == YoutubeDLSharp.DownloadState.PostProcessing)
+                {
+                    if (downloadItem.Progress < 1)
+                        return; // [info]/[youtube] lines before the download starts
+                    downloadItem.Progress = 100;
+                    downloadItem.StatusNote = isAudioOnly
+                        ? PostProcessingAudioNote
+                        : PostProcessingVideoNote;
+                    _downloadStatusChanged.OnNext(downloadItem);
+                    return;
+                }
+
+                if (p.State != YoutubeDLSharp.DownloadState.Downloading)
+                    return;
+
+                // "[download] Destination: ..." and the closing "100% of X in 00:05" line come
+                // through as 0% with no size. Taking them reset a finished bar to 0%.
+                if (p.Progress <= 0 && string.IsNullOrEmpty(p.TotalDownloadSize))
+                    return;
+
+                if (downloadItem.StatusNote is PostProcessingAudioNote or PostProcessingVideoNote)
+                    downloadItem.StatusNote = null; // next stream (video, then audio)
 
                 downloadItem.Progress = p.Progress * 100;
 
@@ -562,7 +620,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                         $"[YTDLP] Progress: {downloadItem.Progress:F1}% • {downloadItem.FormattedSpeed} • ETA: {downloadItem.FormattedEta}"
                     );
                 }
-            });
+            }, cancellationToken);
 
             // Download with yt-dlp
             var result = await _ytdl.RunVideoDownload(
@@ -590,6 +648,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 );
             }
 
+            if (downloadItem.StatusNote is PostProcessingAudioNote or PostProcessingVideoNote)
+                downloadItem.StatusNote = null;
+
             if (!result.Success)
             {
                 TraceLog.Write($"[YTDLP] Download failed: {string.Join(", ", result.ErrorOutput)}");
@@ -604,57 +665,60 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 TraceLog.Write($"[YTDLP] Download completed, checking file location");
                 TraceLog.Write($"[YTDLP] Expected FilePath: {downloadItem.FilePath}");
 
-                // yt-dlp may save to various locations, search for the actual file
-                string? actualFilePath = null;
+                // yt-dlp may name the output differently (e.g. "X.mkv", "X.mp4.webm")
+                var producedFile = File.Exists(workPath)
+                    ? workPath
+                    : FindDownloadedFileCandidates(
+                            workDirectory,
+                            Path.GetFileNameWithoutExtension(workPath),
+                            DateTime.MinValue
+                        )
+                        .FirstOrDefault();
 
-                // Check expected location first
-                if (File.Exists(downloadItem.FilePath))
+                string? actualFilePath = null;
+                if (producedFile != null)
                 {
-                    actualFilePath = downloadItem.FilePath;
-                    TraceLog.Write($"[YTDLP] File found at expected location: {actualFilePath}");
+                    // YouTube often refuses caption requests (HTTP 429); yt-dlp only warns and
+                    // the download finished without subtitles and without a word. Retry them.
+                    var subtitlesRetried = false;
+                    if (shouldWriteSubs && FindSubtitleFile(producedFile, subtitleFormat) == null)
+                    {
+                        subtitlesRetried = await RetrySubtitlesAsync(
+                            downloadItem,
+                            workPath,
+                            producedFile,
+                            subtitleFormat,
+                            cancellationToken
+                        );
+                    }
+
+                    // Only now does an existing file with this name get replaced
+                    PromoteWorkFiles(workDirectory, producedFile, finalPath);
+                    actualFilePath = finalPath;
+                    TraceLog.Write($"[YTDLP] Output moved into place: {actualFilePath}");
+                    _ = DeleteWorkDirectoryAsync(downloadItem);
+
+                    // The retried track missed yt-dlp's embed step: embed it now
+                    if (
+                        subtitlesRetried
+                        && shouldEmbedSubs
+                        && !aiSubtitlesActive
+                        && FindSubtitleFile(finalPath, subtitleFormat) is { } lateSubtitle
+                    )
+                    {
+                        downloadItem.StatusNote = "Embedding subtitles...";
+                        _downloadStatusChanged.OnNext(downloadItem);
+                        await _subtitleBurnInService.EmbedSubtitlesAsync(
+                            finalPath,
+                            lateSubtitle,
+                            cancellationToken
+                        );
+                        downloadItem.StatusNote = null;
+                    }
                 }
-                // Check if yt-dlp added extension to the FilePath (e.g., .mp4.part.mp4)
                 else
                 {
-                    var searchDir = Path.GetDirectoryName(downloadItem.FilePath) ?? "";
-                    var baseFileName = Path.GetFileNameWithoutExtension(downloadItem.FilePath);
-
-                    var possibleFiles = FindDownloadedFileCandidates(
-                        searchDir,
-                        baseFileName,
-                        downloadItem.StartedAt ?? downloadItem.CreatedAt
-                    );
-
-                    TraceLog.Write($"[YTDLP] Searching directory: {searchDir}");
-                    TraceLog.Write($"[YTDLP] Base filename: {baseFileName}");
-                    TraceLog.Write($"[YTDLP] Found {possibleFiles.Count} possible files");
-
-                    if (possibleFiles.Any())
-                    {
-                        actualFilePath = possibleFiles.First();
-                        TraceLog.Write($"[YTDLP] Found actual file: {actualFilePath}");
-
-                        // If it's not at the expected location, move it
-                        if (
-                            actualFilePath != downloadItem.FilePath
-                            && !string.IsNullOrEmpty(downloadItem.FilePath)
-                        )
-                        {
-                            if (File.Exists(downloadItem.FilePath))
-                            {
-                                File.Delete(downloadItem.FilePath);
-                            }
-                            File.Move(actualFilePath, downloadItem.FilePath!);
-                            actualFilePath = downloadItem.FilePath;
-                            TraceLog.Write(
-                                $"[YTDLP] File moved to expected location: {actualFilePath}"
-                            );
-                        }
-                    }
-                    else
-                    {
-                        TraceLog.Write($"[YTDLP] ERROR: No matching files found!");
-                    }
+                    TraceLog.Write($"[YTDLP] ERROR: No output found in {workDirectory}");
                 }
 
                 // Update FilePath to actual location
@@ -683,7 +747,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 )
                 {
                     while (
-                        FindSubtitleFile(downloadItem.FilePath) is { } sidecar
+                        FindSubtitleFile(downloadItem.FilePath, subtitleFormat) is { } sidecar
                         && File.GetLastWriteTimeUtc(sidecar)
                             >= (downloadItem.StartedAt ?? downloadItem.CreatedAt).AddSeconds(-5)
                     )
@@ -707,12 +771,16 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 // Post-processing: Burn in subtitles if requested
                 if (
                     profile.IncludeSubtitles
+                    && !isAudioOnly
                     && profile.SubtitleStyle == SubtitleStyle.BurnedIn
                     && !string.IsNullOrEmpty(downloadItem.FilePath)
                 )
                 {
                     await ProcessBurnInSubtitlesAsync(downloadItem, cancellationToken);
                 }
+
+                // Paused or canceled during post-processing: don't overwrite that state
+                cancellationToken.ThrowIfCancellationRequested();
 
                 downloadItem.Status = DownloadStatus.Completed;
                 downloadItem.CompletedAt = DateTime.UtcNow;
@@ -748,7 +816,11 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         catch (OperationCanceledException)
         {
             TraceLog.Write($"[YTDLP] OperationCanceledException for {downloadItem.Id}");
-            // Download was paused or canceled - state already updated by Pause/Cancel methods
+            // Download was paused or canceled - state already updated by Pause/Cancel methods.
+            // Paused keeps its work folder so Resume continues; anything else removes it now
+            // that yt-dlp has stopped (Cancel's own cleanup can hit files still locked).
+            if (downloadItem.Status != DownloadStatus.Paused)
+                await DeleteWorkDirectoryAsync(downloadItem);
             return;
         }
         catch (Exception ex)
@@ -766,8 +838,7 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             // not delete a good download)
             if (!outputComplete)
             {
-                DeletePartialOutputs(downloadItem);
-                DeleteSidecarLeftovers(downloadItem);
+                await DeleteWorkDirectoryAsync(downloadItem);
             }
 
             downloadItem.Status = DownloadStatus.Failed;
@@ -843,6 +914,9 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
                 }
             }
 
+            // Any other language (Settings > Subtitle language), e.g. "X.es.srt"
+            subtitlePath ??= FindSubtitleFile(downloadItem.FilePath);
+
             if (subtitlePath == null)
             {
                 TraceLog.Write($"[BURN-IN] Subtitle file not found. Searched for:");
@@ -868,8 +942,11 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             );
 
             // Set up progress reporting
-            var burnInProgress = new Progress<double>(p =>
+            var burnInProgress = new InlineProgress<double>(p =>
             {
+                if (downloadItem.Status != DownloadStatus.Started)
+                    return;
+
                 // Map burn-in progress to download progress (0-100)
                 downloadItem.Progress = p * 100;
                 downloadItem.StatusNote = $"Burning in subtitles... {downloadItem.Progress:F0}%";
@@ -1032,11 +1109,14 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         // Twitter only offer combined streams, so fall back to "best" and extract audio.
         if (profile.Quality == "audio-only" || profile.Container == "mp3")
         {
+            // Prefer a stereo track: YouTube's "best" audio is often a 384 kbps 5.1 stream
+            // (format 258), three times the size, and slower to downmix, for an MP3 that
+            // keeps two channels anyway. "<=?" keeps sites that don't list channels.
             return profile.Container switch
             {
-                "m4a" => "bestaudio[ext=m4a]/bestaudio/best",
-                "webm" => "bestaudio[ext=webm]/bestaudio/best",
-                _ => "bestaudio/best",
+                "m4a" => "bestaudio[ext=m4a][audio_channels<=?2]/bestaudio[ext=m4a]/bestaudio/best",
+                "webm" => "bestaudio[ext=webm][audio_channels<=?2]/bestaudio[ext=webm]/bestaudio/best",
+                _ => "bestaudio[audio_channels<=?2]/bestaudio/best",
             };
         }
 
@@ -1116,38 +1196,179 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             .ToList();
     }
 
+    /// <summary>Card note when subtitles were asked for but YouTube never sent them.</summary>
+    internal const string SubtitlesUnavailableNote =
+        "No subtitles from the site this time (Restart later to try again)";
+
     /// <summary>
-    /// Removes files a stopped (paused/canceled/deleted) run left behind: the cut-off output
-    /// and yt-dlp's per-stream fragments ("X.f137.mp4"). Same safety rules as above.
+    /// Fetches only the subtitles again (no video), waiting a little longer before each try.
+    /// Returns true once a subtitle file is next to <paramref name="producedFile"/>; otherwise
+    /// leaves <see cref="SubtitlesUnavailableNote"/> on the card.
     /// </summary>
-    private static void DeletePartialOutputs(DownloadItem downloadItem)
+    private async Task<bool> RetrySubtitlesAsync(
+        DownloadItem downloadItem,
+        string workPath,
+        string producedFile,
+        string subtitleFormat,
+        CancellationToken cancellationToken
+    )
     {
-        if (string.IsNullOrEmpty(downloadItem.FilePath))
+        for (var attempt = 1; attempt <= 3; attempt++)
+        {
+            TraceLog.Write($"[YTDLP] No subtitles received, retry {attempt}");
+            downloadItem.StatusNote = $"Retrying subtitles ({attempt} of 3)...";
+            _downloadStatusChanged.OnNext(downloadItem);
+            await Task.Delay(TimeSpan.FromSeconds(attempt * 5), cancellationToken);
+
+            var options = new OptionSet
+            {
+                SkipDownload = true,
+                Output = workPath,
+                NoPlaylist = true,
+                WriteSubs = true,
+                WriteAutoSubs = true,
+                SubLangs = BuildSubLangs(ReadSetting("SubtitleLanguage", "en")),
+                SubFormat = $"{subtitleFormat}/best",
+            };
+            ApplyCompatibilityOptions(options);
+            ApplyCookieOptions(options);
+            options.AddCustomOption("--convert-subs", subtitleFormat);
+
+            await _ytdl.RunVideoDownload(
+                downloadItem.Video!.Url,
+                ct: cancellationToken,
+                overrideOptions: options
+            );
+
+            if (FindSubtitleFile(producedFile, subtitleFormat) != null)
+            {
+                downloadItem.StatusNote = null;
+                return true;
+            }
+        }
+
+        downloadItem.StatusNote = SubtitlesUnavailableNote;
+        _downloadStatusChanged.OnNext(downloadItem);
+        return false;
+    }
+
+    /// <summary>Hidden folder (next to the downloads) that holds unfinished runs.</summary>
+    internal const string WorkFolderName = ".eyd-partial";
+
+    private readonly ConcurrentDictionary<string, string> _workDirectories = new();
+
+    /// <summary>
+    /// The work folder of the item's current run. A new run (Start from the queue, Restart)
+    /// gets a new one, so a canceled run's cleanup can never delete the next run's files;
+    /// Pause/Resume keep it, so yt-dlp continues its .part files.
+    /// </summary>
+    private string GetWorkDirectory(DownloadItem downloadItem) =>
+        _workDirectories.GetOrAdd(downloadItem.Id, _ => CreateWorkDirectoryPath(downloadItem));
+
+    private void NewWorkDirectory(DownloadItem downloadItem) =>
+        _workDirectories[downloadItem.Id] = CreateWorkDirectoryPath(downloadItem);
+
+    private static string CreateWorkDirectoryPath(DownloadItem downloadItem)
+    {
+        var directory = Path.GetDirectoryName(downloadItem.FilePath) ?? Path.GetTempPath();
+        // Short name: the full title is used again inside, so keep the path length down
+        return Path.Combine(directory, WorkFolderName, Guid.NewGuid().ToString("N")[..8]);
+    }
+
+    /// <summary>
+    /// Moves the finished output to <paramref name="finalPath"/> (replacing an existing file
+    /// only now) and the sidecars yt-dlp kept (subtitles) next to it, under the same names.
+    /// </summary>
+    private static void HideWorkFolder(string workDirectory)
+    {
+        try
+        {
+            var parent = new DirectoryInfo(Path.GetDirectoryName(workDirectory)!);
+            if (OperatingSystem.IsWindows() && !parent.Attributes.HasFlag(FileAttributes.Hidden))
+                parent.Attributes |= FileAttributes.Hidden;
+        }
+        catch (Exception)
+        {
+            // Cosmetic only (the dot already hides it on macOS and Linux)
+        }
+    }
+
+    internal static void PromoteWorkFiles(string workDirectory, string producedFile, string finalPath)
+    {
+        var finalDirectory = Path.GetDirectoryName(finalPath) ?? string.Empty;
+        Directory.CreateDirectory(finalDirectory);
+        File.Move(producedFile, finalPath, overwrite: true);
+
+        foreach (var file in Directory.EnumerateFiles(workDirectory))
+        {
+            if (Path.GetExtension(file) is ".part" or ".ytdl" or ".temp")
+                continue;
+            if (!SidecarExtensions.Contains(Path.GetExtension(file)))
+                continue;
+
+            // yt-dlp names subtitles after the output template: "X.mp3.en.srt" for an MP3
+            // (the template's .mp3 isn't the downloaded stream's extension). Use "X.en.srt".
+            var name = Path.GetFileName(file);
+            var producedName = Path.GetFileName(producedFile);
+            if (name.StartsWith(producedName + ".", StringComparison.OrdinalIgnoreCase))
+                name = Path.GetFileNameWithoutExtension(finalPath) + name[producedName.Length..];
+
+            try
+            {
+                File.Move(file, Path.Combine(finalDirectory, name), overwrite: true);
+            }
+            catch (Exception ex)
+            {
+                TraceLog.Write($"[YTDLP] Could not move {file}: {ex.Message}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Deletes the item's work folder, retrying for a few seconds while a stopping yt-dlp or
+    /// ffmpeg still holds its files, then the shared work folder if nothing else is in it.
+    /// </summary>
+    private async Task DeleteWorkDirectoryAsync(DownloadItem downloadItem)
+    {
+        if (!_workDirectories.TryGetValue(downloadItem.Id, out var directory))
             return;
+
+        await DeleteDirectoryWithRetriesAsync(directory);
+    }
+
+    internal static async Task DeleteDirectoryWithRetriesAsync(string directory)
+    {
+        for (var attempt = 0; attempt < 20 && Directory.Exists(directory); attempt++)
+        {
+            try
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                await Task.Delay(500);
+            }
+        }
+
+        if (Directory.Exists(directory))
+            TraceLog.Write($"[YTDLP] Could not remove work folder {directory}");
 
         try
         {
-            var directory = Path.GetDirectoryName(downloadItem.FilePath) ?? string.Empty;
-            var baseFileName = Path.GetFileNameWithoutExtension(downloadItem.FilePath);
-            var candidates = FindDownloadedFileCandidates(
-                directory,
-                baseFileName,
-                downloadItem.StartedAt ?? downloadItem.CreatedAt
-            );
-
-            foreach (var file in candidates.Append(downloadItem.FilePath).Distinct())
+            var parent = Path.GetDirectoryName(directory);
+            if (
+                parent != null
+                && Path.GetFileName(parent) == WorkFolderName
+                && Directory.Exists(parent)
+                && !Directory.EnumerateFileSystemEntries(parent).Any()
+            )
             {
-                if (
-                    File.Exists(file)
-                    && File.GetLastWriteTimeUtc(file)
-                        >= (downloadItem.StartedAt ?? downloadItem.CreatedAt).AddSeconds(-5)
-                )
-                    File.Delete(file);
+                Directory.Delete(parent);
             }
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            TraceLog.Write($"[YTDLP] Could not clean partial files: {ex.Message}");
+            // Another run is using it; it goes away with the last one
         }
     }
 
@@ -1162,45 +1383,35 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         ".srt",
         ".vtt",
         ".ass",
-        ".part",
-        ".ytdl",
     };
 
     /// <summary>
-    /// After a failed download, removes the thumbnail/subtitle/.part files yt-dlp wrote for it
-    /// ("X.jpg", "X.en.srt"). Only "base." names written during this download qualify.
+    /// yt-dlp --sub-langs for the Subtitle language setting. Sites often label tracks with a
+    /// region or script ("en-US", "pt-BR", "zh-Hans"), which a bare "en"/"pt"/"zh" never
+    /// matched, so those videos came without subtitles. The variants are listed one by one:
+    /// yt-dlp matches case-insensitively, so a pattern like "en-.*" also pulls YouTube's
+    /// auto-translations ("en-de"), which are slow and often rate-limited (HTTP 429).
     /// </summary>
-    private static void DeleteSidecarLeftovers(DownloadItem downloadItem)
-    {
-        if (string.IsNullOrEmpty(downloadItem.FilePath))
-            return;
-
-        try
+    internal static string BuildSubLangs(string? language) =>
+        language switch
         {
-            var directory = Path.GetDirectoryName(downloadItem.FilePath) ?? string.Empty;
-            if (!Directory.Exists(directory))
-                return;
+            null or "" => BuildSubLangs("en"),
+            "all" => "all,-live_chat",
+            "en" => "en,en-US,en-GB,en-AU,en-IN",
+            "es" => "es,es-419,es-ES,es-MX,es-US",
+            "fr" => "fr,fr-FR",
+            "de" => "de,de-DE",
+            "it" => "it,it-IT",
+            "pt" => "pt,pt-BR,pt-PT",
+            "ja" => "ja,ja-JP",
+            "ko" => "ko,ko-KR",
+            "zh" => "zh,zh-Hans,zh-Hant,zh-CN,zh-TW,zh-HK",
+            _ => language,
+        };
 
-            var baseFileName = Path.GetFileNameWithoutExtension(downloadItem.FilePath);
-            var notBefore = (downloadItem.StartedAt ?? downloadItem.CreatedAt).AddSeconds(-5);
-            foreach (var file in Directory.EnumerateFiles(directory))
-            {
-                if (
-                    Path.GetFileName(file)
-                        .StartsWith(baseFileName + ".", StringComparison.OrdinalIgnoreCase)
-                    && SidecarExtensions.Contains(Path.GetExtension(file))
-                    && File.GetLastWriteTimeUtc(file) >= notBefore
-                )
-                {
-                    File.Delete(file);
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            TraceLog.Write($"[YTDLP] Could not clean leftover files: {ex.Message}");
-        }
-    }
+    /// <summary>Card text while yt-dlp converts or merges after the download itself.</summary>
+    internal const string PostProcessingAudioNote = "Converting to MP3...";
+    internal const string PostProcessingVideoNote = "Finishing up...";
 
     /// <summary>Maps the MP3 Quality setting index to yt-dlp's --audio-quality value.</summary>
     internal static string GetAudioQualityArgument(int index) =>
@@ -1515,29 +1726,30 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
         }
     }
 
+    // MP3s count too (since Session 47): Whisper reads any media file, and an MP3 gets the
+    // generated .srt next to it when YouTube's captions are missing or refused (HTTP 429).
     private bool IsAiSubtitleFallbackActive(FormatProfile profile, bool isAudioOnly) =>
         profile.IncludeSubtitles
-        && !isAudioOnly
         && _subtitleGenerationService != null
         && ReadSetting("EnableAISubtitles", false);
 
     /// <summary>
     /// Finds the subtitle file yt-dlp wrote next to the video (any language), if any.
     /// </summary>
-    internal static string? FindSubtitleFile(string videoPath)
+    internal static string? FindSubtitleFile(string videoPath, string extension = "srt")
     {
         var directory = Path.GetDirectoryName(videoPath);
         if (string.IsNullOrEmpty(directory) || !Directory.Exists(directory))
             return null;
 
         var nameWithoutExt = Path.GetFileNameWithoutExtension(videoPath);
-        var exact = Path.Combine(directory, $"{nameWithoutExt}.en.srt");
+        var exact = Path.Combine(directory, $"{nameWithoutExt}.en.{extension}");
         if (File.Exists(exact))
             return exact;
 
         // Match by prefix in code rather than a glob: titles can contain glob characters
         return Directory
-            .EnumerateFiles(directory, "*.srt")
+            .EnumerateFiles(directory, $"*.{extension}")
             .Where(f =>
                 Path.GetFileName(f)
                     .StartsWith(nameWithoutExt + ".", StringComparison.OrdinalIgnoreCase)
@@ -1576,8 +1788,10 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
 
                 // Service reports 0-0.2 while downloading the model (first use only),
                 // then Whisper's real percentage mapped to 0.3-0.95
-                var progress = new Progress<double>(p =>
+                var progress = new InlineProgress<double>(p =>
                 {
+                    if (downloadItem.Status != DownloadStatus.Started)
+                        return;
                     downloadItem.StatusNote =
                         p < 0.2
                             ? $"Downloading AI subtitle model (one time, ~141 MB)... {p / 0.2 * 100:F0}%"
@@ -1606,7 +1820,8 @@ public class YtDlpDownloadService : IDownloadService, IDisposable
             }
 
             // yt-dlp embedding was disabled for this download, so embed ourselves when asked
-            if (profile.SubtitleStyle == SubtitleStyle.Embedded)
+            // An MP3 can't hold a subtitle track: it keeps the .srt next to it
+            if (profile.SubtitleStyle == SubtitleStyle.Embedded && !IsAudioOnly(profile))
             {
                 downloadItem.StatusNote = "Embedding subtitles...";
                 _downloadStatusChanged.OnNext(downloadItem);

@@ -112,6 +112,8 @@ Native downloads for macOS and Linux are available since v0.5.0. Full install gu
 | "Sign in to confirm you're not a bot" | Add a cookies.txt in **Settings › Advanced › Cookies File** ([Cookies Guide](COOKIES_GUIDE.md)). Cookies expire, so export a fresh one if it stops working. |
 | Instagram, Reddit or Vimeo won't download | These sites need you signed in. Export cookies.txt while logged in to that site. |
 | "Video not available" or "private" | It may be removed, region-locked, private or members-only. If you can watch it in your browser while signed in, try a cookies.txt from that account. |
+| Subtitles don't show in my video player | With **Embedded** subtitles the track is inside the video. VLC shows it (Subtitle menu), but the built-in Windows player may not. Set **Settings › Subtitle style** to **External File (.srt)** to get a separate subtitle file instead, or use [VLC](https://www.videolan.org/vlc/) (free). More in the [Subtitles Guide](SUBTITLES_GUIDE.md). |
+| No subtitles, or "No subtitles from the site this time" | YouTube sometimes refuses caption requests for a while; the app retries 3 times. **Restart** the download later, or turn on **Settings › AI Subtitle Generation** to create them on your computer. See the [Subtitles Guide](SUBTITLES_GUIDE.md). |
 | Where did my file go? | Click **Open** on the finished download. The default is your **Videos** folder (**Settings › Downloads › Default Download Location**). |
 
 ## Updates

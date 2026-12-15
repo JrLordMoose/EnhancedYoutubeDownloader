@@ -97,6 +97,7 @@ _(none yet)_
 | `src/Desktop/Views/Dialogs/MessageBoxDialog.axaml` | Content row must stay Auto + Border; a ScrollViewer collapses inside DialogHost. |
 | `build-installer.ps1`, `setup.iss` | Hard-coded publish path tied to the Desktop TFM. |
 | `src/Desktop/ViewModels/Dialogs/DownloadMultipleSetupViewModel.cs` | Batch UI was historically scaffold-only; test full state handoff when changing playlist, channel, or search workflows. |
+| `src/Core/Services/YtDlpDownloadService.cs`, `SubtitleBurnInService.cs` | **Open (noted 2026-12-14, not fixed):** "Embedded" subtitles (mov_text track in MP4, WebVTT in WebM) show in VLC but not in the laptop's built-in Windows player (Media Player / Movies & TV). Not yet checked on macOS (QuickTime) or Linux players. Ideas when picked up: save an `.srt` next to the video too for Embedded, or set the track's language tag (it is `und` today) and disposition; test each OS's default player. |
 
 ---
 

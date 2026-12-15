@@ -261,7 +261,8 @@
                                         <StackPanel Grid.Column="0" Spacing="4">
                                             <TextBlock Text="Subtitle Style"
                                                       FontSize="14"/>
-                                            <TextBlock Text="How subtitles are displayed in videos"
+                                            <TextBlock Text="How subtitles are displayed in videos. Embedded shows in VLC (free) but may not in the built-in Windows player; .srt works almost everywhere"
+                                                      TextWrapping="Wrap"
                                                       FontSize="12"
                                                       Foreground="{DynamicResource AppSecondaryTextBrush}"/>
                                         </StackPanel>

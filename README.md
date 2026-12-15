@@ -58,8 +58,8 @@ The landing page has the download button, screenshots, an install walkthrough an
 - ✅ Windows 10/11 (installer with automatic updates), plus macOS and Linux (beta) from v0.5.2
 - ✅ Download single videos, playlists, and channels
 - ✅ MP4, WebM and MP3 (with selectable MP3 bitrate)
-- ✅ Subtitles in your language: embedded, burned-in, or a separate .srt file
-- ✅ Optional AI-generated subtitles (Whisper) when a video has none
+- ✅ Subtitles in your language: embedded, burned-in, or a separate .srt file ([💬 Subtitles Guide](SUBTITLES_GUIDE.md); for embedded subtitles we recommend the free [VLC player](https://www.videolan.org/vlc/))
+- ✅ Optional AI-generated subtitles (Whisper) when a video has none, now also for MP3s
 - ✅ Metadata tagging and thumbnails
 - ✅ **Sign-in support (cookies)** - Choose a `cookies.txt` file (or use Firefox's cookies) in Settings → Advanced → Authentication. Needed for private/age-restricted videos, Instagram, Reddit, and YouTube's "Sign in to confirm you're not a bot" check. On Windows, Chrome/Edge/Brave cookies can't be read directly, so export a `cookies.txt` instead. **[Step-by-step cookies guide](COOKIES_GUIDE.md)** (install and pin the free *Get cookies.txt LOCALLY* extension, click **Export**; with screenshots. We're not affiliated with the extension.) (what it is, when you need it, setup, and fixes).
 
@@ -119,8 +119,8 @@ Click **Tutorial** in the app any time for the full guide. On a phone? Use the [
 | | Automatic Updates | Always on: checks for a new version every time the app starts. New versions are required (**Update Now**, or **Decline and close** and be asked again next launch). To check any time, click **Check for updates now**. |
 | **Downloads** | Parallel Downloads | How many download at once (the rest wait in line) |
 | | Default Quality / Format / MP3 Quality | What the download window starts with; MP3 Quality sets the audio bitrate (Best VBR, 320, 192, 128 kbps) |
-| | Subtitles / Subtitle Language / Style | Download subtitles in your language: **Embedded** (toggle in your player), **Burned-In** (always visible) or a separate **.srt** file |
-| | AI Subtitles | Creates subtitles on your PC with OpenAI Whisper ("base" model) when a video has none. Slower than downloading; downloads a ~141 MB model once, then works offline. Shows real progress and tells you if it fails |
+| | Subtitles / Subtitle Language / Style | Download subtitles in your language: **Embedded** (toggle in your player; shows in [VLC](https://www.videolan.org/vlc/), not in the built-in Windows player), **Burned-In** (always visible) or a separate **.srt** file. If YouTube refuses the captions, the app retries 3 times and says so on the card. See the [Subtitles Guide](SUBTITLES_GUIDE.md) |
+| | AI Subtitles | Creates subtitles on your PC with OpenAI Whisper ("base" model) when a video has none. Slower than downloading; downloads a ~141 MB model once, then works offline. Shows real progress and tells you if it fails. Works for MP3s too (saves an .srt next to the file) |
 | | Tags | Adds title, artist and cover art to the file |
 | | Auto-start / Open Folder / Notify When Done | Start downloads right away, open the folder when one finishes, and get a Windows notification each time one finishes. **Send test notification** and **Windows notification settings** sit right below it |
 | | Storage | Default download folder (the app also asks once after each update), and where it keeps its cache (restart after changing) |
@@ -185,6 +185,7 @@ Installer blocked, download failing or update not installing? Quick fixes are be
 | Browser says the file **"isn't commonly downloaded"** or blocks it | Choose **Keep** / **Keep anyway** in your browser's downloads | [Each browser](#browser-download-warnings) |
 | Antivirus blocks or deletes the installer | Restore it from quarantine, or re-download | [TROUBLESHOOTING.md](TROUBLESHOOTING.md#antivirus-blocks-or-deletes-the-installer) |
 | **"Sign in to confirm you're not a bot"** | Add a cookies.txt in Settings › Advanced | [Cookies Guide](COOKIES_GUIDE.md) |
+| Subtitles missing or not showing | Play in [VLC](https://www.videolan.org/vlc/), pick **External File (.srt)**, or turn on AI Subtitles | [Subtitles Guide](SUBTITLES_GUIDE.md) |
 | Mac or Linux won't open the app | macOS: **Privacy & Security › Open Anyway**. Linux: make the AppImage executable | [macOS](guides/macos.md#troubleshooting) · [Linux](guides/linux.md#troubleshooting) |
 | Update available but it doesn't install | v0.4.8 and older: install the [latest version](https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/latest) once | [TROUBLESHOOTING.md](TROUBLESHOOTING.md#updates) |
 

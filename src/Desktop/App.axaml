@@ -44,6 +44,13 @@
             </Style>
         </Style>
 
+        <!--  Selectable text (queue cards, dialogs). Material.Avalonia has no theme for it, so
+              the selection brush was unset: text could be selected but nothing was drawn.  -->
+        <Style Selector="SelectableTextBlock">
+            <Setter Property="SelectionBrush" Value="#80F9A825" />
+            <Setter Property="Cursor" Value="IBeam" />
+        </Style>
+
         <!--  Context menu  -->
         <Style Selector="ContextMenu">
             <Setter Property="BorderBrush" Value="{DynamicResource MaterialDividerBrush}" />

@@ -160,6 +160,12 @@ public class SubtitleBurnInService : ISubtitleBurnInService
                 process?.Dispose();
             }
         }
+        catch (OperationCanceledException)
+        {
+            // Pause/Cancel must reach the caller; returning false made the download end as
+            // Completed after the user had canceled it (and its files were already deleted)
+            throw;
+        }
         catch (Exception ex)
         {
             TraceLog.Write($"[BURN-SUBS] Error: {ex.Message}");

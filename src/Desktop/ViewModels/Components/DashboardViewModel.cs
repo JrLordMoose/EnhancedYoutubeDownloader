@@ -1674,6 +1674,12 @@ public partial class DashboardViewModel : ViewModelBase
             SecondaryButtonText = "Close",
             HelpLinkText = $"Open original video on {download.PlatformDisplayName} ›",
             HelpLinkUrl = url,
+            ExtraButtonText = string.IsNullOrWhiteSpace(download.Title)
+                ? string.Empty
+                : "Copy Title",
+            IsSecondaryButtonLast = true,
+            ExtraButtonAction = async () =>
+                await TrySetClipboardTextAsync(download.Title) ? "Title copied ✓" : "Couldn't copy",
         };
 
         if (await _dialogManager.ShowDialogAsync(box) != true)
@@ -1698,6 +1704,29 @@ public partial class DashboardViewModel : ViewModelBase
         _snackbarManager.NotifyWarning(
             "Couldn't copy the link. Select it in the window and press Ctrl+C."
         );
+    }
+
+    private static async Task<bool> TrySetClipboardTextAsync(string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return false;
+
+        try
+        {
+            if (
+                AvaloniaExtensions.TryGetMainWindow(out var window)
+                && window.Clipboard is { } clipboard
+            )
+            {
+                await clipboard.SetTextAsync(text);
+                return true;
+            }
+        }
+        catch (Exception ex)
+        {
+            TraceLog.Write($"[LINK] Copy failed: {ex.Message}");
+        }
+        return false;
     }
 
     [RelayCommand]

@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EnhancedYoutubeDownloader.Framework;
@@ -37,7 +38,40 @@ public partial class MessageBoxViewModel : DialogViewModelBase
     [ObservableProperty]
     private bool _isDestructive;
 
+    /// <summary>
+    /// Optional third button (hidden when empty) that runs <see cref="ExtraButtonAction"/>
+    /// and keeps the dialog open, e.g. "Copy Title" next to "Copy Link".
+    /// </summary>
+    [ObservableProperty]
+    private string _extraButtonText = string.Empty;
+
+    /// <summary>
+    /// Puts the secondary (Close) button last, after the primary one: "Copy Title, Copy Link,
+    /// Close". Other dialogs keep the usual "Cancel, OK" order.
+    /// </summary>
+    [ObservableProperty]
+    private bool _isSecondaryButtonLast;
+
+    /// <summary>Runs on the extra button; returns the text to show briefly as feedback.</summary>
+    public Func<Task<string?>>? ExtraButtonAction { get; init; }
+
     public MessageBoxViewModel() { }
+
+    [RelayCommand]
+    private async Task ClickExtraAsync()
+    {
+        if (ExtraButtonAction is null)
+            return;
+
+        var original = ExtraButtonText;
+        var feedback = await ExtraButtonAction();
+        if (string.IsNullOrEmpty(feedback))
+            return;
+
+        ExtraButtonText = feedback;
+        await Task.Delay(1500);
+        ExtraButtonText = original;
+    }
 
     [RelayCommand]
     private void OpenHelpLink()

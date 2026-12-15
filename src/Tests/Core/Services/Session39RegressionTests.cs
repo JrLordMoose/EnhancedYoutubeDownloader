@@ -65,6 +65,22 @@ public class Session39RegressionTests
     }
 
     [Theory]
+    [InlineData("en", "en,en-US,en-GB,en-AU,en-IN")]
+    [InlineData("pt", "pt,pt-BR,pt-PT")]
+    [InlineData("zh", "zh,zh-Hans,zh-Hant,zh-CN,zh-TW,zh-HK")]
+    [InlineData("all", "all,-live_chat")]
+    [InlineData(null, "en,en-US,en-GB,en-AU,en-IN")]
+    [InlineData("nl", "nl")]
+    public void BuildSubLangs_MatchesRegionalTracksWithoutAutoTranslations(
+        string? language,
+        string expected
+    )
+    {
+        // No wildcard: yt-dlp matches case-insensitively, so "en-.*" pulled "en-de" (429s)
+        YtDlpDownloadService.BuildSubLangs(language).Should().Be(expected);
+    }
+
+    [Theory]
     [InlineData("audio-only", "mp3")]
     [InlineData("highest", "mp3")]
     public void BuildFormatString_Mp3_IsAudioWithCombinedFallback(string quality, string container)
@@ -73,7 +89,7 @@ public class Session39RegressionTests
             new FormatProfile { Quality = quality, Container = container }
         );
 
-        format.Should().Be("bestaudio/best");
+        format.Should().Be("bestaudio[audio_channels<=?2]/bestaudio/best");
     }
 
     [Theory]

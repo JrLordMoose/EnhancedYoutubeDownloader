@@ -240,7 +240,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Subtitles"/>
-                                    <TextBlock Grid.Column="1" Classes="body" Text="Download subtitles in your language as Embedded (toggle in your player), Burned-In (always visible) or a separate .srt file. AI Subtitles create them on your PC with OpenAI's Whisper when a video has none (slower; downloads a ~141 MB model once)."/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="Download subtitles in your language as Embedded (toggle in your player; we recommend the free VLC player, the built-in Windows player may not show them), Burned-In (always visible) or a separate .srt file. AI Subtitles create them on your PC with OpenAI's Whisper when a video has none, MP3s included (slower; downloads a ~141 MB model once)."/>
                                 </Grid>
                                 <Grid ColumnDefinitions="150,*">
                                     <TextBlock Classes="label" Text="Tags"/>
