@@ -171,7 +171,12 @@ EnhancedYoutubeDownloader-X.X.X.zip
   frames, contact sheets, transcript), JSON on stdout. Cache `~/.eyd/cache`, results `./_downloads/`.
 - `packaging/claude-plugin` is a local marketplace with the `eyd` plugin (skill + `EYD:` hook).
   `tools/EydCli/install.ps1` publishes eyd to `~/.eyd/bin` and installs the plugin. Docs: `tools/EydCli/README.md`.
-- ffprobe now ships with the app (installer, AppImage, dmg): eyd and burn-in progress need it.
+- eyd uses the newer of its own yt-dlp and the installed app's; `eyd update` runs `yt-dlp -U` on its own copy,
+  and a failure that looks like an outdated yt-dlp triggers one update-and-retry. Cache limit `EYD_CACHE_MAX`
+  (default 10 GB, longest unused first); `eyd cache clean`. User guide: `guides/claude-code.md` (never name a
+  file `claude.md`: on Windows it loads as CLAUDE.md instructions). Website: downloads.html#developers + FAQ.
+- ffprobe now ships with the app (installer, AppImage, dmg): eyd and burn-in progress need it. Mention it
+  (and eyd) in the next release's What's New.
 
 ---
 

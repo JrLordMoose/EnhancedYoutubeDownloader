@@ -5,7 +5,7 @@
 For any device with a browser: desktop (Windows, Mac, Linux, Chromebook), tablet or phone (iPhone, iPad, Android). Nothing to download or install, no account.
 Looking for plain, step-by-step instructions? Use the
 [Help Center › Use the web app](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) instead.
-Other systems: [Windows](windows.md) · [macOS](macos.md) · [Linux](linux.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
+Other systems: [Windows](windows.md) · [macOS](macos.md) · [Linux](linux.md) · [Claude Code (developers)](claude-code.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
 
 ## Contents
 1. [Web app or desktop app?](#web-app-or-desktop-app)

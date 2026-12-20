@@ -112,6 +112,7 @@ Easier: when a download fails with **"Sign-in required"**, the app asks on its o
 - **It expires.** Sessions end after a while (often weeks). When "Sign-in required" comes back, repeat steps 4 to 7 to export a fresh file.
 - **Keep it private.** Never email it, post it, put it in a shared or cloud folder, or paste it into a website or chat, including support requests. We'll never ask you for it.
 - **Done with it?** Delete the file, click **Clear** in Settings, and sign out of that private session. You can also remove the extension from `chrome://extensions` (or `about:addons`) if you don't need it anymore.
+- **The eyd command line uses the same setting.** If you use the [Claude Code plugin](guides/claude-code.md), it signs in with the file chosen here. It only ever reports *that* a cookies file was used, never its path or contents.
 - **Only for content your account can already see.** The cookies don't unlock anything extra: they let the app download what you can already watch while signed in.
 
 ## It stopped working

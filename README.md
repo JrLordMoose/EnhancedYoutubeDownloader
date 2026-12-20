@@ -152,6 +152,25 @@ Updates replace the app's files in place: your settings, download folder, shortc
 
 ---
 
+## 🤖 Use it with Claude Code (developers)
+
+**eyd** is a command-line version of the downloader with a [Claude Code](https://code.claude.com) plugin
+(Windows, installed from source). Ask Claude to *"get keyframes from &lt;link&gt; between 0:10 and 0:20"*
+and it restates the settings and asks before running; start a message with `EYD:` to run straight away:
+
+```text
+EYD: <link | video name | topic> | res=1080 | start=1:20 | end=1:45 | frames=keyframes | sheet | subs
+```
+
+It downloads only the part you need, pulls keyframes or every Nth frame, makes contact sheets labelled with
+frame numbers and times, gets timestamped transcripts, and returns paths plus the real fps (ffprobe),
+resolution and duration as JSON. Downloads stay in a git-ignored `_downloads/` folder, a cache makes repeat
+runs instant, and it keeps yt-dlp up to date. EYD downloads and cuts; a skill such as `watch` explains
+what's in a video.
+
+Install with `.\tools\EydCli\install.ps1`. Guide: [guides/claude-code.md](guides/claude-code.md) ·
+command reference: [tools/EydCli/README.md](tools/EydCli/README.md).
+
 ## 📬 Release emails: sign up or unsubscribe
 
 - **Sign up:** [update emails form](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform). One email per new version, nothing else.
