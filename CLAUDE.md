@@ -180,6 +180,19 @@ EnhancedYoutubeDownloader-X.X.X.zip
 
 ---
 
+## ✍️ Universal Prompt Clarity Writer (skill, since 2026-12-20)
+
+- Project skill: `.claude/skills/universal-prompt-clarity-writer/SKILL.md` (reference card: `README.md` next to it).
+- **Invoke** with "write for clarity", "rewrite for max clarity", "rewrite my prompt", "run prompt clarity (writer)",
+  "clarify / sharpen / polish this prompt", or `PCW:` + text. If it's unclear the text is a prompt, ask first:
+  "Do you want me to use the Universal Prompt Clarity Writer for this?"
+- **Levels**: regular clarity (light cleanup, keeps voice and length, no questions) and max clarity (asks role,
+  scope and format first, then a full rewrite).
+- **Workflow**: ask (max only) → rewrite → reply with "Enhanced Prompt" + "What Changed" → stop.
+- It only rewrites the prompt it's given: it never starts that task, edits files or changes this project's workflow.
+
+---
+
 ## 📜 Terms (Update B) and the release helper (since v0.4.16)
 
 - **Terms live in `Installer Docs/`**: one folder per version, `v[version] [yyyy-mm-dd]/`, with
