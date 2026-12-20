@@ -60,6 +60,9 @@ public sealed class WebDownloaderOptions
     /// <summary>Hard stop for one download, including conversion.</summary>
     public int DownloadTimeoutMinutes { get; set; } = 15;
 
+    /// <summary>How long a video lookup may take. Small free machines need longer for YouTube.</summary>
+    public int InfoTimeoutSeconds { get; set; } = 45;
+
     /// <summary>
     /// Read the visitor IP from X-Forwarded-For / Fly-Client-IP. Only turn on behind a proxy
     /// you control (Fly.io, Render, nginx): otherwise visitors can fake their IP and dodge

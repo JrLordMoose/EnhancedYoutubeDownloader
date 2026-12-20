@@ -31,3 +31,6 @@ services:
       # 0.1 CPU and 512 MB: one download at a time.
       - key: Downloader__MaxConcurrentDownloads
         value: "1"
+      # 0.1 CPU: YouTube's JavaScript check alone can take over a minute.
+      - key: Downloader__InfoTimeoutSeconds
+        value: "150"

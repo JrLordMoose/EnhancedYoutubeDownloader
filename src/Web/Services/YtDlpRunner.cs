@@ -109,7 +109,7 @@ public sealed class YtDlpRunner(
 
         var scratch = Path.Combine(_options.WorkFolder, "info");
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        timeout.CancelAfter(TimeSpan.FromSeconds(45));
+        timeout.CancelAfter(TimeSpan.FromSeconds(Math.Clamp(_options.InfoTimeoutSeconds, 10, 300)));
 
         var set = BaseOptions(scratch);
         set.AddCustomOption("--playlist-items", "1");
