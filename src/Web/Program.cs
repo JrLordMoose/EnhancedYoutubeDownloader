@@ -62,11 +62,12 @@ var app = builder.Build();
 
 if (settings.TrustForwardedHeaders)
 {
-    // Fly.io puts the visitor's address in Fly-Client-IP; use it ahead of X-Forwarded-For.
+    // The host's proxy puts the visitor's address in its own header (Fly.io: Fly-Client-IP,
+    // Render/Cloudflare: True-Client-IP); use it ahead of X-Forwarded-For, which can be faked.
     app.Use((context, next) =>
     {
-        if (context.Request.Headers.TryGetValue("Fly-Client-IP", out var flyIp)
-            && IPAddress.TryParse(flyIp.ToString(), out var address))
+        if (context.Request.Headers.TryGetValue(settings.ClientIpHeader, out var clientIp)
+            && IPAddress.TryParse(clientIp.ToString(), out var address))
         {
             context.Connection.RemoteIpAddress = address;
         }

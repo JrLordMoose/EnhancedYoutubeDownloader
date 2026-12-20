@@ -1,0 +1,33 @@
+# Render Blueprint for the web version (free plan, no card needed).
+# Render builds src/Web/Dockerfile from the repository root and redeploys on every push to main.
+# Free plan: 512 MB, sleeps after 15 minutes without visitors (about a minute to wake up),
+# 750 hours a month. Jobs live in memory, so keep exactly one instance.
+services:
+  - type: web
+    name: enhanced-youtube-downloader-web
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./src/Web/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - src/Web/**
+        - src/Core/**
+        - src/Shared/**
+        - Directory.Build.props
+        - render.yaml
+    envVars:
+      - key: PORT
+        value: "8080"
+      # Render sits behind Cloudflare, which puts the visitor's address in True-Client-IP.
+      - key: Downloader__TrustForwardedHeaders
+        value: "true"
+      - key: Downloader__ClientIpHeader
+        value: True-Client-IP
+      # 0.1 CPU and 512 MB: one download at a time.
+      - key: Downloader__MaxConcurrentDownloads
+        value: "1"

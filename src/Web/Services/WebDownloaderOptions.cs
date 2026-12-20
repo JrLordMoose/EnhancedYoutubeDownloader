@@ -66,4 +66,10 @@ public sealed class WebDownloaderOptions
     /// the rate limits.
     /// </summary>
     public bool TrustForwardedHeaders { get; set; }
+
+    /// <summary>
+    /// Header that holds the visitor's address, set by the host's own proxy (used ahead of
+    /// X-Forwarded-For). Fly.io: Fly-Client-IP. Render (behind Cloudflare): True-Client-IP.
+    /// </summary>
+    public string ClientIpHeader { get; set; } = "Fly-Client-IP";
 }
