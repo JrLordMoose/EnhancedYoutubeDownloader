@@ -100,7 +100,7 @@ function Download-FFmpeg {
         }
     }
     elseif ($platformInfo -like "linux-*") {
-        # Linux: static builds from yt-dlp's own FFmpeg-Builds (only ffmpeg is used)
+        # Linux: static builds from yt-dlp's own FFmpeg-Builds (ffmpeg + ffprobe)
         $asset = if ($platformInfo -like "*arm64") { "linuxarm64" } else { "linux64" }
         $downloadUrl = "https://github.com/yt-dlp/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-$asset-gpl.tar.xz"
         $outputFile = Join-Path $OutputPath "ffmpeg.tar.xz"
@@ -117,7 +117,7 @@ function Download-FFmpeg {
             & $tarExe -xJf $outputFile -C $extractPath
             if ($LASTEXITCODE -ne 0) { throw "tar failed to extract $outputFile" }
 
-            foreach ($tool in @("ffmpeg")) {
+            foreach ($tool in @("ffmpeg", "ffprobe")) {
                 $found = Get-ChildItem -Path $extractPath -Filter $tool -Recurse -File | Select-Object -First 1
                 if (-not $found) { throw "Could not find $tool in the downloaded archive" }
                 $target = Join-Path $OutputPath $tool
@@ -135,11 +135,11 @@ function Download-FFmpeg {
         }
     }
     elseif ($platformInfo -like "osx-*") {
-        # macOS: static builds from ffmpeg-static (Apple Silicon and Intel, ffmpeg only)
+        # macOS: static builds from ffmpeg-static (Apple Silicon and Intel, ffmpeg + ffprobe)
         $arch = if ($platformInfo -like "*arm64") { "arm64" } else { "x64" }
 
         try {
-            foreach ($tool in @("ffmpeg")) {
+            foreach ($tool in @("ffmpeg", "ffprobe")) {
                 $downloadUrl = "https://github.com/eugeneware/ffmpeg-static/releases/latest/download/$tool-darwin-$arch.gz"
                 $gzFile = Join-Path $OutputPath "$tool.gz"
                 $target = Join-Path $OutputPath $tool

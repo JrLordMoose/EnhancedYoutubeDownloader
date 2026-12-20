@@ -84,3 +84,6 @@ cookies temp/
 
 # Per-user app settings (older builds saved them in the working directory)
 /EnhancedYoutubeDownloader
+
+# Downloads from the eyd tool (never commit videos or frames)
+_downloads/

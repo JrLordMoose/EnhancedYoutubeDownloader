@@ -20,7 +20,7 @@ echo "== Publishing $RID"
 dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r "$RID" \
   --self-contained true -p:Version="$VERSION" -o "$WORK/app"
 
-for tool in yt-dlp ffmpeg qjs EnhancedYoutubeDownloader; do
+for tool in yt-dlp ffmpeg ffprobe qjs EnhancedYoutubeDownloader; do
   test -x "$WORK/app/$tool" || { echo "Missing or not executable: $tool"; exit 1; }
 done
 

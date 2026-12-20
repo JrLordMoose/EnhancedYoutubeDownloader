@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    eyd: Enhanced YouTube Downloader's command-line tool for Claude and scripts (search, info,
+    download a segment, frames, contact sheets, transcript; JSON on stdout).
+    Deliberately NOT part of EnhancedYoutubeDownloader.sln so it never affects the app build.
+    Install and usage: tools/EydCli/README.md (XML comments can't contain double dashes).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>eyd</AssemblyName>
+    <RootNamespace>Eyd</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="2.88.9" />
+  </ItemGroup>
+  <!-- The same tools the app bundles; eyd looks next to itself first -->
+  <ItemGroup>
+    <None Include="..\..\src\Desktop\yt-dlp.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\src\Desktop\yt-dlp.exe')" />
+    <None Include="..\..\src\Desktop\ffmpeg.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\src\Desktop\ffmpeg.exe')" />
+    <None Include="..\..\src\Desktop\ffprobe.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\src\Desktop\ffprobe.exe')" />
+    <None Include="..\..\src\Desktop\qjs.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\src\Desktop\qjs.exe')" />
+  </ItemGroup>
+</Project>

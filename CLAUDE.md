@@ -165,6 +165,16 @@ EnhancedYoutubeDownloader-X.X.X.zip
 
 ---
 
+## 🎬 eyd command line + Claude plugin (since 2026-12-19)
+
+- `tools/EydCli` builds `eyd.exe` (not in the .sln, like HealthCheck): search, info, get (segments,
+  frames, contact sheets, transcript), JSON on stdout. Cache `~/.eyd/cache`, results `./_downloads/`.
+- `packaging/claude-plugin` is a local marketplace with the `eyd` plugin (skill + `EYD:` hook).
+  `tools/EydCli/install.ps1` publishes eyd to `~/.eyd/bin` and installs the plugin. Docs: `tools/EydCli/README.md`.
+- ffprobe now ships with the app (installer, AppImage, dmg): eyd and burn-in progress need it.
+
+---
+
 ## 📜 Terms (Update B) and the release helper (since v0.4.16)
 
 - **Terms live in `Installer Docs/`**: one folder per version, `v[version] [yyyy-mm-dd]/`, with

@@ -73,7 +73,12 @@
       CopyToOutputDirectory="PreserveNewest"
       Condition="Exists('ffmpeg$(ToolExt)')"
     />
-    <!-- ffprobe is not bundled (it only adds burn-in progress and is ~110 MB); the app works without it -->
+    <!-- ffprobe: frame rate, duration and frame times for the eyd command-line tool and burn-in progress -->
+    <None
+      Include="ffprobe$(ToolExt)"
+      CopyToOutputDirectory="PreserveNewest"
+      Condition="Exists('ffprobe$(ToolExt)')"
+    />
     <None
       Include="yt-dlp$(ToolExt)"
       CopyToOutputDirectory="PreserveNewest"
@@ -121,7 +126,7 @@
   <Target
     Name="DownloadFFmpeg"
     BeforeTargets="Restore;PreBuildEvent"
-    Condition="$(DownloadFFmpeg) AND !Exists('ffmpeg$(ToolExt)')"
+    Condition="$(DownloadFFmpeg) AND (!Exists('ffmpeg$(ToolExt)') OR !Exists('ffprobe$(ToolExt)'))"
   >
     <Exec
       Command="$(PowerShellExe) -ExecutionPolicy Bypass -File $(ProjectDir)/Download-FFmpeg.ps1 -Platform $(RuntimeIdentifier) -OutputPath $(ProjectDir)"

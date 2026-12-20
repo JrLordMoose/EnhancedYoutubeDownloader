@@ -1,0 +1,16 @@
+{
+  "name": "eyd-tools",
+  "owner": {
+    "name": "JrLordMoose"
+  },
+  "metadata": {
+    "description": "Enhanced YouTube Downloader (EYD) for Claude Code: download videos or segments, frames, contact sheets and transcripts."
+  },
+  "plugins": [
+    {
+      "name": "eyd",
+      "source": "./eyd",
+      "description": "Download a video or part of one, pull keyframes or frames, make labelled contact sheets and timestamped transcripts, and return paths plus fps, resolution and duration."
+    }
+  ]
+}

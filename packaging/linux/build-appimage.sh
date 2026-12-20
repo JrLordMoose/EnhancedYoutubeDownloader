@@ -17,14 +17,14 @@ if [ -n "${PUBLISHED_DIR:-}" ]; then
   # Testing: package an existing publish folder instead of building
   echo "== Using published app from $PUBLISHED_DIR"
   mkdir -p "$WORK/app" && cp -a "$PUBLISHED_DIR/." "$WORK/app/"
-  chmod +x "$WORK/app/"{EnhancedYoutubeDownloader,yt-dlp,ffmpeg,qjs}
+  chmod +x "$WORK/app/"{EnhancedYoutubeDownloader,yt-dlp,ffmpeg,ffprobe,qjs}
 else
   echo "== Publishing $RID"
   dotnet publish src/Desktop/EnhancedYoutubeDownloader.csproj -c Release -r "$RID" \
     --self-contained true -p:Version="$VERSION" -o "$WORK/app"
 fi
 
-for tool in yt-dlp ffmpeg qjs EnhancedYoutubeDownloader; do
+for tool in yt-dlp ffmpeg ffprobe qjs EnhancedYoutubeDownloader; do
   test -x "$WORK/app/$tool" || { echo "Missing or not executable: $tool"; exit 1; }
 done
 

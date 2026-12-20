@@ -113,6 +113,23 @@ if (Test-Path $FFmpegPath) {
 }
 Write-Host ""
 
+# ffprobe: needed by the eyd command-line tool (frame rate, duration, frame times)
+$FFprobePath = Join-Path $PublishDir "ffprobe.exe"
+if (-not (Test-Path $FFprobePath)) {
+    $SourceFFprobe = Join-Path (Join-Path $ProjectRoot "src\Desktop") "ffprobe.exe"
+    if (-not (Test-Path $SourceFFprobe)) {
+        & powershell -ExecutionPolicy Bypass -File (Join-Path $ProjectRoot "src\Desktop\Download-FFmpeg.ps1") -OutputPath (Join-Path $ProjectRoot "src\Desktop")
+    }
+    if (Test-Path $SourceFFprobe) {
+        Copy-Item $SourceFFprobe $FFprobePath -Force
+    } else {
+        Write-Host "  ERROR: ffprobe.exe not found (needed by the eyd command-line tool)" -ForegroundColor Red
+        exit 1
+    }
+}
+Write-Host "  - ffprobe found: $([math]::Round((Get-Item $FFprobePath).Length / 1MB, 2)) MB" -ForegroundColor Green
+Write-Host ""
+
 # Step 5: Verify and download yt-dlp if needed
 Write-Host "[5/6] Verifying yt-dlp..." -ForegroundColor Yellow
 $YtDlpPath = Join-Path $PublishDir "yt-dlp.exe"
