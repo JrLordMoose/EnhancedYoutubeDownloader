@@ -19,7 +19,8 @@ The task prompt gives you the private IDs: `LEDGER`, `ACTIVITY_LOG`, `BUG_SHEET`
 start, keep the values in memory, and at the end write back only the keys you changed (column B, valid JSON; `null` to clear).
 Keys: `lastBugRow`, `lastNotifiedVersion`, `notifiedRows`, `pendingDraft {draftId, version, rows, createdAt, heroFile, sendAt?}`,
 `pendingImageUpdate {file, threadId, createdAt, outdatedPlaces, remindedAt?}`,
-`pendingDeploy {version, branch, threadId, createdAt, source, summary, remindedAt?, approvedAt?}`, `unsubscribeFormUrl`, `webAppUrl`.
+`pendingDeploy {version, branch, threadId, createdAt, source, summary, remindedAt?, approvedAt?}`, `unsubscribeFormUrl`, `webAppUrl`,
+`pendingAnnouncement {draftId, subject, contactIds, createdAt, sendAt}` (a one-off non-release email the owner approved in Claude; Step 4.5).
 The State tab may hold Gmail ids but NEVER names or emails.
 
 **Log**: append one row per run to the ledger's **TaskLog** tab: `When (ET) | feedback | <check-in|full> | <result>`.
@@ -44,8 +45,9 @@ or an error). Quiet runs send nothing.
    Every commit message ends with `Co-Authored-By: Claude <noreply@anthropic.com>`.
 
 ## Step 0: Mode
-- **Check-in** (every run except the 10:00 run on the 1st or 15th): run ONLY Step 1, Step 1B, Step 3, Step 3B, Step 4.0 and
-  Step 4.3. If Step 1B found nothing new, `pendingDraft`, `pendingDeploy` and `pendingImageUpdate` are all null AND Step 4.0
+- **Check-in** (every run except the 10:00 run on the 1st or 15th): run ONLY Step 1, Step 1B, Step 3, Step 3B, Step 4.0,
+  Step 4.3 and Step 4.5. If Step 1B found nothing new, `pendingDraft`, `pendingDeploy`, `pendingImageUpdate` and
+  `pendingAnnouncement` are all null AND Step 4.0
   finds nothing, append "check-in: nothing pending" to TaskLog and STOP. No email.
 - **Full run:** the 10:00 run on the 1st or 15th, or a run started manually ("Run now"). Do Steps 1–5.
 
@@ -180,6 +182,18 @@ If `pendingImageUpdate` exists:
       places, and "Reply **replace** and I'll update them, push and report back. Reply **skip** to leave them. You can also say
       'replace main image' or 'skip main image' to Claude in the project folder. The release email uses the new image either
       way." Save `pendingImageUpdate`. Never change the site without a "replace".
+
+5. **(Every run) Announcement** when `pendingAnnouncement` exists. The owner approved this email in Claude, which made the
+   draft; never change its text. In order:
+   a. **Already sent?** Search Gmail Sent for the exact `subject` after `createdAt`. Found → record it (below, `SentBy=owner`),
+      clear the key, never send again. Not in Sent and `get_draft` finds no draft → cancelled by the owner: clear the key, log it.
+   b. **Due?** now (Eastern) ≥ `sendAt`: check every ContactID in `contactIds` is still `Status=subscribed`. Anyone not → create a
+      new draft without them (same subject, body and inline image), delete the old one. Nobody left → delete the draft, clear, log.
+      Then `send_message(draftId)`.
+   c. **Record:** Sends row with Version = `announcement`, SentAt, SentBy (`auto`), RecipientCount, ContactIDs, DraftId,
+      Notes = the subject. Set those Contacts' `LastEmailedAt` only (NOT `LastEmailedVersion`: it isn't a release). Clear the
+      key, TaskLog "announcement sent to N", and email team@: "Announcement '<subject>' sent to N subscribers."
+   d. Not due → leave it.
 
 ## Step 5: Finish
 Write changed State keys, append the TaskLog row, email the owner only if something happened, and end with a 2–3 line summary.
