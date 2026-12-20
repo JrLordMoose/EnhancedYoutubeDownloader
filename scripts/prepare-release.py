@@ -148,7 +148,7 @@ def add_blog_post(version: str, released: date | None = None):
 
 """
     text = re.sub(r"\n\s*<span class=\"badge-new\">NEW</span>", "", text)  # only the newest post is NEW
-    first = re.search(r"^ *<!-- v[\d.]+ Release -->", text, re.M)
+    first = re.search(r"^ *<!-- (v[\d.]+ Release|Announcement)", text, re.M)
     if not first:
         sys.exit("docs/blog.html: no '<!-- vX.Y.Z Release -->' post to insert before")
     blog.write_text(text[:first.start()] + post + text[first.start():], encoding="utf-8")

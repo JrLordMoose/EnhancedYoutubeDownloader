@@ -54,6 +54,14 @@ body.menu-open { overflow: hidden; }
 .menu-home span, .menu-subscribe span:last-child { display: flex; flex-direction: column; line-height: 1.3; }
 .menu-home small, .menu-subscribe small { color: var(--text-3); font-size: 12.5px; }
 
+/* Temporary outage notice */
+.outage { background: rgba(249, 168, 37, 0.08); border: 1px solid rgba(249, 168, 37, 0.45); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.outage p { margin: 0 0 8px; }
+.outage-title { color: var(--text); font-weight: 700; font-size: 15px; }
+.outage-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 10px; }
+.outage-links .btn { padding: 10px 8px; text-align: center; }
+.outage a:not(.btn) { color: var(--primary); }
+
 /* Subscribe banner */
 .subscribe-banner { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 15; max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; padding: 14px; background: var(--surface-2); border: 1px solid rgba(249, 168, 37, 0.4); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); animation: rise 0.35s ease-out; }
 .sb-icon { font-size: 26px; }
