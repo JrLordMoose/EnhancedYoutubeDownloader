@@ -256,7 +256,7 @@ When the owner says **"deploy"** or **"approve"** in Claude:
 - A draft or sent email that names an older version than the latest release is re-drafted for the latest one. So publish a
   release BEFORE its email goes out, never after.
 - Every release email has a web-version block from the State tab's `webAppUrl` (set → "Open the web version" button).
-- **Web app is live** (2026-12-08): https://enhanced-youtube-downloader-web.fly.dev/ — Fly.io app `enhanced-youtube-downloader-web`, org slug `personal`. Redeploy from the repo root every week or two: `fly deploy --config src/Web/fly.toml --dockerfile src/Web/Dockerfile --ha=false --remote-only` (one machine only: jobs are in memory).
+- **Web app is live** on Render's free plan (moved from Fly.io on 2026-12-20, Fly's trial ended): https://enhanced-youtube-downloader-web.onrender.com/ — Blueprint `render.yaml`, Render account = JrLordMoose's GitHub. Not auto-deployed: after web changes, and every week or two for a fresh yt-dlp, Render › Blueprints › **Manual sync**. Sleeps when idle (about a minute to wake); YouTube often blocks its shared IPs (429).
 
 When the owner says **"send the release email now"**: read `pendingDraft` in the State tab. If it's empty, say so. Otherwise, first check Gmail Sent so nothing is sent twice. Then send it with the Gmail connector's `send_message(draftId)` and record it the way the task does (ledger Sends/Contacts, `lastNotifiedVersion`, `pendingDraft` → null, TaskLog row). Never send release drafts from Gmail's compose window: the inline screenshot is lost. Hosted image links (Imgur etc.) are stripped by the connector too.
 

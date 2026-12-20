@@ -7,7 +7,7 @@
 > **Who is this for?** Developers who want an AI coding agent (Claude Code, Codex, Cursor, Gemini CLI,
 > GitHub Copilot and others) to download videos, cut clips, pull frames and get transcripts.
 > If you just want to save videos, use the [desktop app](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
-> or the [web app](https://enhanced-youtube-downloader-web.fly.dev/) instead: no setup needed.
+> or the [web app](https://enhanced-youtube-downloader-web.onrender.com/) instead: no setup needed.
 
 **eyd** is a command-line version of Enhanced YouTube Downloader. It downloads a video or only part of
 it, extracts frames, makes contact sheets and transcripts, and prints the result as JSON (file paths,

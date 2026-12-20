@@ -1,6 +1,6 @@
 # Enhanced YouTube Downloader — Web
 
-**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [📱 Open the web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
+**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [📱 Open the web app](https://enhanced-youtube-downloader-web.onrender.com/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 
 The web version of the app, for people who only have a phone. Visitors paste a link,
 pick MP4 or MP3, the server downloads it with yt-dlp + FFmpeg, and the visitor saves the
@@ -54,14 +54,21 @@ Jobs are kept in memory and run by a fixed pool of workers, so **run one instanc
 - **Headers:** strict CSP, no framing, no referrer. Static files revalidate on every load.
 - yt-dlp's raw errors are only logged; visitors see a plain-language message.
 
-## Deploy (Fly.io)
+## Deploy (Render, free plan — live since 2026-12-20)
 
-1. Install flyctl and sign in: `fly auth login`.
-2. From the repository root: `fly launch --no-deploy --config src/Web/fly.toml --dockerfile src/Web/Dockerfile`
-   (keep the existing config, pick an app name, update `app =` in `fly.toml`).
-3. `fly deploy --config src/Web/fly.toml --dockerfile src/Web/Dockerfile`
-4. `fly scale count 1 --config src/Web/fly.toml` — Fly starts 2 machines by default, but jobs
-   are in memory, so status checks must reach the same machine.
+`render.yaml` in the repository root is a Render Blueprint: Docker image from `src/Web/Dockerfile`,
+free plan (512 MB, 0.1 CPU, sleeps after 15 minutes without visitors, about a minute to wake),
+one download at a time, 150-second lookups (YouTube's JavaScript check is slow on 0.1 CPU),
+visitor IP from Cloudflare's `True-Client-IP`.
+
+1. Sign in at render.com with GitHub, open
+   `https://render.com/deploy?repo=https://github.com/JrLordMoose/EnhancedYoutubeDownloader`, Deploy Blueprint.
+2. **Updates:** Render isn't connected to the repo for auto-deploys. After changing the web app or
+   `render.yaml`, open Blueprints › the Blueprint › **Manual sync** (deploys the latest commit and applies
+   `render.yaml`). Do it every week or two anyway to get a fresh yt-dlp.
+3. Known limit: YouTube often answers Render's shared addresses with HTTP 429 ("limiting requests").
+
+`fly.toml` is kept for Fly.io (needs a card since the free trial ended on 2026-12-20).
 
 Any Docker host works the same way: `docker build -f src/Web/Dockerfile -t eyd-web .` from
 the repo root, run with `-p 8080:8080`, and set `Downloader__TrustForwardedHeaders=true`
@@ -74,7 +81,7 @@ week or two (or when downloads start failing) to pick up site fixes.
 
 - **Bot checks:** YouTube often asks data-center IPs to "confirm you're not a bot". If that
   happens a lot, set `Downloader__CookiesFile` to a cookies.txt from a **throwaway** account
-  (mount it as a Fly secret/volume). Never use a personal account.
+  (mount it as a secret file on the host). Never use a personal account.
 - **Bandwidth:** every download passes through the server twice (in and out). Watch the
   hosting bill; lower `MaxFileSizeMb` / `MaxVideoHeight` if needed.
 - **Terms:** the page links the existing Terms of Use and Privacy Policy. They don't yet
@@ -84,7 +91,7 @@ week or two (or when downloads start failing) to pick up site fixes.
 
 ## Launch checklist
 
-1. ✅ Deployed 2026-12-08: **https://enhanced-youtube-downloader-web.fly.dev** (Fly.io app `enhanced-youtube-downloader-web`, org "Thiink Media Graphics Team" (`personal`), region iad, 1 machine). Steps 2–4 below are done.
+1. ✅ Deployed 2026-12-08: on Fly.io; moved to Render on 2026-12-20: **https://enhanced-youtube-downloader-web.onrender.com**. Steps 2–4 below are done.
 2. GitHub README: a "Coming soon" note and table row are already at the top. Replace them
    with these, swapping in `WEB_URL`:
 
@@ -108,6 +115,6 @@ to accept it.
 
 ---
 
-**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [📱 Open the web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
+**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [📱 Open the web app](https://enhanced-youtube-downloader-web.onrender.com/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 
 <sub>More: [🐞 Report a bug](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) · [💬 Share feedback or an idea](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) · [📬 Get new-release emails](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) · [⭐ GitHub repository](https://github.com/JrLordMoose/EnhancedYoutubeDownloader)</sub>

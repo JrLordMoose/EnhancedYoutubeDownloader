@@ -1,6 +1,6 @@
 # Web app: technical guide
 
-**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [🌐 Open the web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
+**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [🌐 Open the web app](https://enhanced-youtube-downloader-web.onrender.com/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 
 For any device with a browser: desktop (Windows, Mac, Linux, Chromebook), tablet or phone (iPhone, iPad, Android). Nothing to download or install, no account.
 Looking for plain, step-by-step instructions? Use the
@@ -32,7 +32,7 @@ Other systems: [Windows](windows.md) · [macOS](macos.md) · [Linux](linux.md) �
 ## How to use it
 
 1. Copy a video link (in the YouTube, TikTok, Instagram… app: **Share › Copy link**).
-2. Open **<https://enhanced-youtube-downloader-web.fly.dev/>** and paste it (the **Paste** button reads your clipboard).
+2. Open **<https://enhanced-youtube-downloader-web.onrender.com/>** and paste it (the **Paste** button reads your clipboard).
 3. Tap **Get video**, choose **MP4** (video) or **MP3** (audio) and a quality, then **Download**.
 4. When it's ready, tap **Save video** and save the file.
 
@@ -124,7 +124,7 @@ More help: [TROUBLESHOOTING.md › Web app](../TROUBLESHOOTING.md#web-app) · [H
 
 ## Run your own copy
 
-The web app is ASP.NET Core 9 with yt-dlp and FFmpeg, packaged as a Docker image. Endpoints, safety measures, every setting and Fly.io deployment
+The web app is ASP.NET Core 9 with yt-dlp and FFmpeg, packaged as a Docker image. Endpoints, safety measures, every setting and Render deployment
 are in [src/Web/README.md](../src/Web/README.md).
 
 ```bash
@@ -135,6 +135,6 @@ dotnet run --project src/Web
 
 ---
 
-**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [🌐 Open the web app](https://enhanced-youtube-downloader-web.fly.dev/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
+**[← Back to Download Options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html#web)** · [🌐 Open the web app](https://enhanced-youtube-downloader-web.onrender.com/) · [📖 Help Center](https://whimsical-shock-d5d.notion.site/Enhanced-YouTube-Downloader-Help-Center-Wiki-429eeb9638a0810eb904c0bf06b032d2)
 
 <sub>More: [🐞 Report a bug](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) · [💬 Share feedback or an idea](https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform) · [📬 Get new-release emails](https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform) · [⭐ GitHub repository](https://github.com/JrLordMoose/EnhancedYoutubeDownloader)</sub>

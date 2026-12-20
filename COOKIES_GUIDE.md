@@ -28,7 +28,7 @@ On Windows, **Chrome, Edge, Brave, Opera and other Chromium browsers encrypt the
 
 ## Set it up (about 3 minutes)
 
-You need a computer for this (Windows, Mac or Linux). Phones and tablets can't export cookies, and the [web app](https://enhanced-youtube-downloader-web.fly.dev/) never uses your sign-in, so sign-in downloads need the desktop app.
+You need a computer for this (Windows, Mac or Linux). Phones and tablets can't export cookies, and the [web app](https://enhanced-youtube-downloader-web.onrender.com/) never uses your sign-in, so sign-in downloads need the desktop app.
 
 > **About the extension:** we recommend **Get cookies.txt LOCALLY**, a free, open-source browser extension made by an independent developer. **We are not affiliated with, endorsed by, or sponsored by it or its developer.** We suggest it because it saves the file only on your computer (it doesn't upload anything) and its code is public. Install and use it at your own choice, under its own terms. See our [Terms of Use](https://whimsical-shock-d5d.notion.site/Terms-of-Use-429eeb9638a08106bd23e321ff5b2ea5) (section 4).
 >

@@ -127,7 +127,7 @@ Native downloads for macOS and Linux are available since v0.5.0. Full install gu
 
 ## Web app
 
-The [web app](https://enhanced-youtube-downloader-web.fly.dev/) runs on a small shared server, so it has limits the desktop app doesn't. What each one means: [guides/web.md › Limits, explained](guides/web.md#limits-explained).
+The [web app](https://enhanced-youtube-downloader-web.onrender.com/) runs on a small shared server, so it has limits the desktop app doesn't. What each one means: [guides/web.md › Limits, explained](guides/web.md#limits-explained).
 
 | Problem | What to do |
 |---|---|

@@ -60,7 +60,7 @@ C) **Release channel.** `curl -s https://api.github.com/repos/JrLordMoose/Enhanc
    `python3 scripts/prepare-release.py blog X.Y.Z --date <release date>` for each missing version.
 E) **Web app (live server), report only.** `python3 tools/HealthCheck/web_check.py --out <scratch>/web` (read-only, calls the
    public /api/info endpoint). **FAIL**/**DOWN** → "Action needed": recommend the owner redeploy (command in CLAUDE.md). Never
-   deploy, restart or change the Fly app. **LIMITED** → report only. **CHANGED** → action item "update MediaUrl.BlockedSites /
+   deploy, restart or change the hosted web app. **LIMITED** → report only. **CHANGED** → action item "update MediaUrl.BlockedSites /
    the messages". The "From this PC" column now means "from the cloud runner". Don't change web code; a removed test URL may
    be swapped in `web-sites.json` (logged).
 D) **Automatic-update (pseudo-update) test: not run in the cloud** (it needs Windows and Onova). Write "not run (needs the

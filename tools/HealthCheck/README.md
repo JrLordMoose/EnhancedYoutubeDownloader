@@ -39,7 +39,7 @@ Exit code `0` means every `"expected": "pass"` platform passed, `1` means at lea
 ## Web app check (live server)
 
 `python tools/HealthCheck/web_check.py --out <folder>` asks the live web app
-(https://enhanced-youtube-downloader-web.fly.dev) about every site in `web-sites.json` and writes
+(https://enhanced-youtube-downloader-web.onrender.com) about every site in `web-sites.json` and writes
 `web-results.json` / `web-results.md`. For a site that fails on the server, it also runs the
 bundled `src/Desktop/yt-dlp.exe` from this PC (no cookies) to show whether the desktop route still works.
 
