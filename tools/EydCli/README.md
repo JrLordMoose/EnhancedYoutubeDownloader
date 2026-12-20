@@ -10,6 +10,8 @@ fps (measured with ffprobe), resolution, duration and the source URL.
 The **`eyd` Claude Code plugin** (`packaging/claude-plugin/eyd`) wraps it in a skill that works in
 every project on this PC. **EYD downloads and cuts; the `watch` skill explains what is in a video.**
 
+**Tutorials:** [1. Install](../../guides/eyd-install.md) · [2. Claude Code](../../guides/claude-code.md) · [3. Other AI agents](../../guides/ai-agents.md) · [4. Prompt library](../../guides/eyd-prompts.md) · instructions for any agent: [`packaging/agents/eyd-instructions.md`](../../packaging/agents/eyd-instructions.md)
+
 ## Install
 
 ```powershell

@@ -1064,13 +1064,25 @@
 
                 <div class="faq-item" id="faq-claude-code">
                     <button class="faq-question" aria-expanded="false">
-                        <span>Can Claude or other AI coding tools use it?</span>
+                        <span>Can Claude, Codex, Cursor or other AI tools use it?</span>
                         <svg class="faq-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes, for developers on Windows. <strong>eyd</strong> is a command-line version of the downloader with a <strong>Claude Code plugin</strong>: ask Claude to download a video or just part of it, pull keyframes or every Nth frame, make contact sheets labelled with frame numbers and times, or get a timestamped transcript. It returns file paths with the real frame rate, resolution and duration, so Claude can count frames or jump to the right moment. It asks before running, unless you start the message with <code>EYD:</code>. Downloads stay on your computer and out of git. <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/claude-code.md" target="_blank" rel="noopener noreferrer">Claude Code guide</a>.</p>
+                        <p>Yes, for developers on Windows. <strong>eyd</strong> is a command-line version of the downloader that AI coding agents can run: <strong>Claude Code</strong> (with a ready-made plugin), <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, <strong>Gemini CLI</strong>, <strong>GitHub Copilot</strong>, <strong>Windsurf</strong>, <strong>Cline</strong>, <strong>Aider</strong> and others. Ask for a clip, keyframes or every Nth frame, a contact sheet labelled with frame numbers and times, or a timestamped transcript; it returns the files plus the real frame rate, resolution and duration. It asks before running, unless you start the message with <code>EYD:</code>. Downloads stay on your computer and out of git. Browser chats (ChatGPT, claude.ai, Gemini) can't run programs on your PC: run eyd yourself and upload the contact sheet or transcript. <a href="downloads.html#developers">Developer tutorials and copy-ready prompts</a>.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" id="faq-add-to-agent">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do I add it to Claude Code, Codex, Cursor or another AI agent?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Three steps, all on Windows: <strong>1.</strong> Install Git and the <a href="https://dotnet.microsoft.com/download/dotnet/9.0" target="_blank" rel="noopener noreferrer">.NET 9 SDK</a>, then run the install script, or paste our install prompt into your agent and let it do it (<a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/eyd-install.md" target="_blank" rel="noopener noreferrer">Install eyd</a>). <strong>2.</strong> Claude Code: the script adds the plugin for you (<a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/claude-code.md" target="_blank" rel="noopener noreferrer">Claude Code tutorial</a>). Any other agent: paste our <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/packaging/agents/eyd-instructions.md" target="_blank" rel="noopener noreferrer">instructions file</a> into the file it reads, for example <code>AGENTS.md</code> (Codex), <code>.cursor/rules</code> (Cursor), <code>GEMINI.md</code> (Gemini CLI) or <code>.github/copilot-instructions.md</code> (Copilot); <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/ai-agents.md#how-to-add-it-to-each-agent" target="_blank" rel="noopener noreferrer">exact steps and official docs for each agent</a>. <strong>3.</strong> Type <code>EYD: &lt;link&gt; | start=0:10 | end=0:20 | frames=keyframes | sheet</code>. More: <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/eyd-prompts.md" target="_blank" rel="noopener noreferrer">prompt library</a>.</p>
                     </div>
                 </div>
 

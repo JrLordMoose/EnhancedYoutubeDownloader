@@ -152,24 +152,38 @@ Updates replace the app's files in place: your settings, download folder, shortc
 
 ---
 
-## 🤖 Use it with Claude Code (developers)
+## 🤖 Use it with AI agents: Claude Code, Codex, Cursor and more (developers)
 
-**eyd** is a command-line version of the downloader with a [Claude Code](https://code.claude.com) plugin
-(Windows, installed from source). Ask Claude to *"get keyframes from &lt;link&gt; between 0:10 and 0:20"*
-and it restates the settings and asks before running; start a message with `EYD:` to run straight away:
+**eyd** is a command-line version of the downloader that AI coding agents can run (Windows, installed
+from source). It downloads only the part you need, pulls keyframes or every Nth frame, makes contact
+sheets labelled with frame numbers and times, gets timestamped transcripts, and returns paths plus the
+real fps (ffprobe), resolution and duration as JSON. Downloads stay in a git-ignored `_downloads/`
+folder, a cache makes repeat runs instant, and it keeps yt-dlp up to date. EYD downloads and cuts; a
+skill such as `watch` explains what's in a video.
+
+| Step | Tutorial |
+|---|---|
+| 1. Install eyd (yourself, or let your agent do it with a copy-ready prompt) | [guides/eyd-install.md](guides/eyd-install.md) |
+| 2a. Add it to **Claude Code** (ready-made plugin) | [guides/claude-code.md](guides/claude-code.md) |
+| 2b. Add it to **Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, Cline, Aider** or any agent | [guides/ai-agents.md](guides/ai-agents.md) |
+| 3. Copy-ready prompts | [guides/eyd-prompts.md](guides/eyd-prompts.md) |
+
+Quick start (Windows PowerShell, needs Git and the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)):
+
+```powershell
+git clone https://github.com/JrLordMoose/EnhancedYoutubeDownloader.git
+cd EnhancedYoutubeDownloader
+powershell -ExecutionPolicy Bypass -File .\tools\EydCli\install.ps1
+```
+
+Add `-SkipPlugin` for agents other than Claude Code. Then, in your agent:
 
 ```text
 EYD: <link | video name | topic> | res=1080 | start=1:20 | end=1:45 | frames=keyframes | sheet | subs
 ```
 
-It downloads only the part you need, pulls keyframes or every Nth frame, makes contact sheets labelled with
-frame numbers and times, gets timestamped transcripts, and returns paths plus the real fps (ffprobe),
-resolution and duration as JSON. Downloads stay in a git-ignored `_downloads/` folder, a cache makes repeat
-runs instant, and it keeps yt-dlp up to date. EYD downloads and cuts; a skill such as `watch` explains
-what's in a video.
-
-Install with `.\tools\EydCli\install.ps1`. Guide: [guides/claude-code.md](guides/claude-code.md) ·
-command reference: [tools/EydCli/README.md](tools/EydCli/README.md).
+Command reference: [tools/EydCli/README.md](tools/EydCli/README.md) · Help Center:
+[Claude Code & AI agents](https://whimsical-shock-d5d.notion.site/43ceeb9638a08134a896de6e107cb984)
 
 ## 📬 Release emails: sign up or unsubscribe
 

@@ -5,7 +5,7 @@
 For Windows 10 (1809 or later) and Windows 11, 64-bit.
 Looking for plain, step-by-step instructions? Use the
 [Help Center › Install on Windows](https://whimsical-shock-d5d.notion.site/Install-on-Windows-432eeb9638a081588b38c38b1aa934e6) instead.
-Other systems: [macOS](macos.md) · [Linux](linux.md) · [Web app](web.md) · [Claude Code (developers)](claude-code.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
+Other systems: [macOS](macos.md) · [Linux](linux.md) · [Web app](web.md) · [AI agents & Claude Code (developers)](README.md#use-it-with-ai-agents-developers-windows) · [all guides](README.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
 
 ## Contents
 1. [Download](#download)

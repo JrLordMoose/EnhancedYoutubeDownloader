@@ -8,6 +8,9 @@ This guide moved. Pick your system:
 | macOS (beta) | [Install on Mac](https://whimsical-shock-d5d.notion.site/Install-on-Mac-432eeb9638a0813fbe51d80f8b6d854d) | [guides/macos.md](guides/macos.md) |
 | Linux (beta) | [Install on Linux](https://whimsical-shock-d5d.notion.site/Install-on-Linux-432eeb9638a0815cbcf3c4499072c5d6) | [guides/linux.md](guides/linux.md) |
 | Phone / any browser | [Use the web app](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) | [guides/web.md](guides/web.md) |
+| AI coding agents (developers, Windows) | [Install eyd](https://whimsical-shock-d5d.notion.site/43ceeb9638a0817e9e97f1899e28d01e) | [guides/eyd-install.md](guides/eyd-install.md), then [Claude Code](guides/claude-code.md) or [other agents](guides/ai-agents.md) |
+
+Every guide and tutorial: [guides/README.md](guides/README.md).
 
 Old links to sections of this page:
 <a id="windows-smartscreen-warning"></a><a id="smart-app-control-blocked-the-installer"></a>

@@ -32,10 +32,9 @@ foreach ($tool in "yt-dlp.exe", "ffmpeg.exe", "ffprobe.exe", "qjs.exe") {
 if ($SkipPlugin) { return }
 
 Write-Host "[3/3] Installing the Claude Code plugin (user scope)" -ForegroundColor Yellow
-$Marketplace = Join-Path $Root "packaging\claude-plugin"
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
-    Write-Host "  claude CLI not found. In Claude Code run:" -ForegroundColor DarkYellow
-    Write-Host "    /plugin marketplace add $Marketplace"
+    Write-Host "  claude CLI not found. Open Claude Code in $Root and run:" -ForegroundColor DarkYellow
+    Write-Host "    /plugin marketplace add ./packaging/claude-plugin"
     Write-Host "    /plugin install eyd@eyd-tools"
     return
 }

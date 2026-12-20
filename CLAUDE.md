@@ -173,8 +173,10 @@ EnhancedYoutubeDownloader-X.X.X.zip
   `tools/EydCli/install.ps1` publishes eyd to `~/.eyd/bin` and installs the plugin. Docs: `tools/EydCli/README.md`.
 - eyd uses the newer of its own yt-dlp and the installed app's; `eyd update` runs `yt-dlp -U` on its own copy,
   and a failure that looks like an outdated yt-dlp triggers one update-and-retry. Cache limit `EYD_CACHE_MAX`
-  (default 10 GB, longest unused first); `eyd cache clean`. User guide: `guides/claude-code.md` (never name a
-  file `claude.md`: on Windows it loads as CLAUDE.md instructions). Website: downloads.html#developers + FAQ.
+  (default 10 GB, longest unused first); `eyd cache clean`. Tutorials: `guides/eyd-install.md`, `claude-code.md`, `ai-agents.md` (per-agent files + doc
+  links, checked 2026-12), `eyd-prompts.md`, index `guides/README.md`; agent-neutral block `packaging/agents/eyd-instructions.md`.
+  Never name a file `claude.md` (on Windows it loads as CLAUDE.md instructions). Website: downloads.html#developers + FAQ;
+  Notion: page 9 "Claude Code & AI agents" with 4 subpages.
 - ffprobe now ships with the app (installer, AppImage, dmg): eyd and burn-in progress need it. Mention it
   (and eyd) in the next release's What's New.
 

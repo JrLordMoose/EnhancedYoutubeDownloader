@@ -289,7 +289,7 @@
                             <tr><th scope="row">Long videos, highest quality available</th><td class="yes">✓</td><td class="part">Up to 60 min, 1080p</td></tr>
                             <tr><th scope="row">Burned-in subtitles, queue, pause and resume</th><td class="yes">✓</td><td class="no">–</td></tr>
                             <tr><th scope="row">1,800+ sites</th><td class="yes">✓</td><td class="part">Popular sites</td></tr>
-                            <tr><th scope="row">Command line and Claude Code plugin (developers)</th><td class="part">Windows, from source</td><td class="no">–</td></tr>
+                            <tr><th scope="row">Command line for AI agents: Claude Code, Codex, Cursor… (developers)</th><td class="part">Windows, from source</td><td class="no">–</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -297,7 +297,7 @@
                     <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases/tag/v0.5.3" target="_blank" rel="noopener">Release notes</a> |
                     <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/releases" target="_blank" rel="noopener">All releases</a> |
                     <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/TROUBLESHOOTING.md" target="_blank" rel="noopener">Troubleshooting</a> |
-                    <a href="#developers">Claude Code (developers)</a> |
+                    <a href="#developers">AI agents &amp; Claude Code (developers)</a> |
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgvSuqvusqpGBs6UUbUImzUB10YzROqomsvGFZhnp41VTeRg/viewform" target="_blank" rel="noopener">🐞 Report a bug</a> |
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLSdkOHoyhYYekLvWVZDa5oYiTyP32EwcaqBqki8dIvO77KEKew/viewform" target="_blank" rel="noopener">📬 Get new-release emails</a>
                 </p>
@@ -306,14 +306,77 @@
         </section>
         <section class="platform-compare" id="developers" aria-labelledby="developers-title">
             <div class="container">
-                <h2 id="developers-title" class="platform-compare-title">For developers: use it with Claude Code</h2>
-                <p class="platform-hint" style="max-width:760px;margin:0 auto 12px;text-align:center"><strong>eyd</strong> is a command-line version of the downloader with a Claude Code plugin. Ask Claude to <em>"get keyframes from &lt;link&gt; between 0:10 and 0:20"</em> (it asks before running), or start a message with <code>EYD:</code> to run straight away. You get the clip, frames, contact sheets labelled with frame numbers and times, timestamped transcripts, and the real frame rate, resolution and duration. Install it from the source code with one script on Windows.</p>
+                <h2 id="developers-title" class="platform-compare-title">For developers: use it with AI agents</h2>
+                <p class="platform-hint dev-intro"><strong>eyd</strong> is a command-line version of the downloader that AI coding agents can run: <strong>Claude Code</strong> (ready-made plugin), <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, <strong>Gemini CLI</strong>, <strong>GitHub Copilot</strong>, <strong>Windsurf</strong> and more. Ask for a clip, keyframes, a contact sheet labelled with frame numbers and times, or a timestamped transcript, and get back the files plus the real frame rate, resolution and duration. Windows, installed from the source code with one script. Just want to save videos? Use the desktop or web app above.</p>
+                <div class="dev-steps">
+                    <article class="dev-step">
+                        <span class="dev-step-num">Step 1</span>
+                        <h3>Install eyd</h3>
+                        <p>You need Git and the .NET 9 SDK. Run one script, or paste a prompt and let your AI agent install it.</p>
+                        <div class="dev-step-links"><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/eyd-install.md" target="_blank" rel="noopener">GitHub tutorial</a> <a href="https://whimsical-shock-d5d.notion.site/43ceeb9638a0817e9e97f1899e28d01e" target="_blank" rel="noopener">Help Center</a></div>
+                    </article>
+                    <article class="dev-step">
+                        <span class="dev-step-num">Step 2a</span>
+                        <h3>Add to Claude Code</h3>
+                        <p>The installer adds the eyd plugin. Ask “get keyframes from &lt;link&gt;”, or start with EYD: to run straight away.</p>
+                        <div class="dev-step-links"><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/claude-code.md" target="_blank" rel="noopener">GitHub tutorial</a> <a href="https://whimsical-shock-d5d.notion.site/43ceeb9638a081caa145fcb643ca3f50" target="_blank" rel="noopener">Help Center</a></div>
+                    </article>
+                    <article class="dev-step">
+                        <span class="dev-step-num">Step 2b</span>
+                        <h3>Add to other AI agents</h3>
+                        <p>Codex, Cursor, Gemini CLI, Copilot, Windsurf, Cline, Aider: paste one instructions block into the file your agent reads. Exact file and official docs for each.</p>
+                        <div class="dev-step-links"><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/ai-agents.md" target="_blank" rel="noopener">GitHub tutorial</a> <a href="https://whimsical-shock-d5d.notion.site/43ceeb9638a081c4a97eea2585e8eac3" target="_blank" rel="noopener">Help Center</a> <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/packaging/agents/eyd-instructions.md" target="_blank" rel="noopener">Instructions file</a></div>
+                    </article>
+                    <article class="dev-step">
+                        <span class="dev-step-num">Step 3</span>
+                        <h3>Copy-ready prompts</h3>
+                        <p>Clips, frames, contact sheets, transcripts, finding a moment, several clips from one video, counting frames.</p>
+                        <div class="dev-step-links"><a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/eyd-prompts.md" target="_blank" rel="noopener">Prompt library</a> <a href="https://whimsical-shock-d5d.notion.site/43ceeb9638a0816daec7cdbf0911db32" target="_blank" rel="noopener">Help Center</a></div>
+                    </article>
+                </div>
+                <div class="copy-boxes">
+                    <div class="copy-box">
+                        <div class="copy-box-head"><span class="copy-box-title">Let your AI agent install it (paste into Claude Code, Codex, Cursor, Gemini CLI…)</span><button type="button" class="copy-btn" data-copy="cb-1" aria-label="Copy: Let your AI agent install it (paste into Claude Code, Codex, Cursor, Gemini CLI…)">Copy</button></div>
+                        <pre id="cb-1">Install the eyd command-line tool from Enhanced YouTube Downloader on this Windows PC.
+1. Check that git and the .NET 9 SDK are installed ("git --version", "dotnet --list-sdks"). If one is missing, stop and tell me where to download it.
+2. Clone https://github.com/JrLordMoose/EnhancedYoutubeDownloader.git into my home folder (or run "git pull" if it's already there).
+3. In that folder, run: powershell -ExecutionPolicy Bypass -File .\tools\EydCli\install.ps1
+   If you are not Claude Code, add -SkipPlugin at the end.
+4. Run "$HOME\.eyd\bin\eyd.exe doctor" and show me the result.
+Don't download any videos yet. Follow guides/eyd-install.md in that repository if anything is unclear.</pre>
+                        <p class="copy-box-note">The agent shows each command before it runs. Or select the text above to copy it by hand.</p>
+                    </div>
+                    <div class="copy-box">
+                        <div class="copy-box-head"><span class="copy-box-title">Or install it yourself (Windows PowerShell)</span><button type="button" class="copy-btn" data-copy="cb-2" aria-label="Copy: Or install it yourself (Windows PowerShell)">Copy</button></div>
+                        <pre id="cb-2">git clone https://github.com/JrLordMoose/EnhancedYoutubeDownloader.git
+cd EnhancedYoutubeDownloader
+powershell -ExecutionPolicy Bypass -File .\tools\EydCli\install.ps1</pre>
+                        <p class="copy-box-note">Add <code>-SkipPlugin</code> at the end for agents other than Claude Code.</p>
+                    </div>
+                    <div class="copy-box">
+                        <div class="copy-box-head"><span class="copy-box-title">Then try it in your agent</span><button type="button" class="copy-btn" data-copy="cb-3" aria-label="Copy: Then try it in your agent">Copy</button></div>
+                        <pre id="cb-3">EYD: https://www.youtube.com/watch?v=aqz-KE-bpKQ | start=0:10 | end=0:20 | frames=keyframes | sheet</pre>
+                        <p class="copy-box-note">Downloads 10 seconds, its keyframes and a contact sheet into <code>_downloads\eyd</code> in your project.</p>
+                    </div>
+                </div>
                 <p class="download-alt">
-                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/claude-code.md" target="_blank" rel="noopener">Claude Code guide</a> |
-                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/tools/EydCli/README.md" target="_blank" rel="noopener">eyd command reference</a>
+                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/guides/README.md" target="_blank" rel="noopener">All guides</a> |
+                    <a href="https://github.com/JrLordMoose/EnhancedYoutubeDownloader/blob/main/tools/EydCli/README.md" target="_blank" rel="noopener">eyd command reference</a> |
+                    <a href="https://whimsical-shock-d5d.notion.site/43ceeb9638a08134a896de6e107cb984" target="_blank" rel="noopener">Help Center: Claude Code &amp; AI agents</a>
                 </p>
             </div>
         </section>
+        <script>
+            // Copy buttons for the developer prompts (falls back to selecting the text).
+            document.querySelectorAll('.copy-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var pre = document.getElementById(btn.getAttribute('data-copy'));
+                    var done = function () { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+                    var select = function () { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Press Ctrl+C'; };
+                    if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, select); else select();
+                });
+            });
+        </script>
     </main>
 
     <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-dialog-title">

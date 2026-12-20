@@ -5,7 +5,7 @@
 For any device with a browser: desktop (Windows, Mac, Linux, Chromebook), tablet or phone (iPhone, iPad, Android). Nothing to download or install, no account.
 Looking for plain, step-by-step instructions? Use the
 [Help Center › Use the web app](https://whimsical-shock-d5d.notion.site/Use-the-web-app-on-your-phone-432eeb9638a081749996e7fb047bc083) instead.
-Other systems: [Windows](windows.md) · [macOS](macos.md) · [Linux](linux.md) · [Claude Code (developers)](claude-code.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
+Other systems: [Windows](windows.md) · [macOS](macos.md) · [Linux](linux.md) · [AI agents & Claude Code (developers)](README.md#use-it-with-ai-agents-developers-windows) · [all guides](README.md) · [all download options](https://jrlordmoose.github.io/EnhancedYoutubeDownloader/downloads.html)
 
 ## Contents
 1. [Web app or desktop app?](#web-app-or-desktop-app)
@@ -26,6 +26,8 @@ Other systems: [Windows](windows.md) · [macOS](macos.md) · [Linux](linux.md) �
 | Videos | One at a time, up to 60 min and 1080p | Playlists, channels, any length, highest quality available |
 | Sites | 13 popular sites ([list](#supported-sites)) | 1,800+ sites, plus sites that need you signed in |
 | Extras | | Queue, pause/resume, subtitles (embedded, burned-in, AI), tags and cover art |
+
+**Developers:** neither app is driven by AI agents. For that, use **eyd**, the command-line version that Claude Code, Codex, Cursor, Gemini CLI and other coding agents can run on a Windows PC: [how to install and add it](README.md#use-it-with-ai-agents-developers-windows).
 
 ## How to use it
 
