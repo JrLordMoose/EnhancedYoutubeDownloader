@@ -368,7 +368,7 @@
   api('GET', '/api/config').then((c) => {
     limits = c;
     if (c.sites) {
-      el.sites.textContent = 'Works with ' + c.sites.join(', ') + '.';
+      el.sites.textContent = 'Works with ' + c.sites.join(', ') + '. Looking up a video can take up to a minute before the download starts.';
     }
     $('howto-limits').textContent = `Limits: videos up to ${c.maxDurationMinutes} minutes and ${c.maxFileSizeMb} MB, ${c.jobsPerHour || 'a few'} downloads per hour per visitor. Files are deleted from our server ${c.fileLifetimeMinutes} minutes after they're ready.`;
     document.querySelectorAll('[data-limit]').forEach((n) => {
