@@ -23,6 +23,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-20 | [Free Hosts, YouTube 429s, Throwaway Cookies and Chained Git Commands](December%202026/2026-12-20_Context_Session_49.md) | deploy/api/process | Shared free-host IPs get YouTube 429s; Render public-URL Blueprints need Manual sync; export cookies from a window with only the throwaway; `git add` on an ignored path breaks `&&` chains (push as the wrong account). |
 | 2026-12-19 | [Building eyd: yt-dlp Format Sort, Frame Budgets, Plugin Install Paths](December%202026/2026-12-19_Context_Session_48.md) | api/build/process | `-S` res/fps before codec; check frame budget before downloading; SkiaSharp 2.88 API; relative path for `claude plugin marketplace add`; never name a file claude.md on Windows. |
 | 2026-12-14 | [yt-dlp Silent Failures (Progress, Subtitles) and Repo Hygiene Traps](December%202026/2026-12-14_Context_Session_47.md) | api/build/process | See Critical. Embedded MP4 subtitles show in VLC, not the built-in Windows player (open). |
 | 2026-12-12 | [Cloud Scheduled Tasks: connectors, public repo, state](December%202026/2026-12-12_Context_Session_46.md) | process | Name connectors explicitly; IDs in prompts not the public repo; state in ledger State tab; yt-dlp.exe is in git. Addendum: release helper must write the blog post; never name the current version as a "starting with" version. |
