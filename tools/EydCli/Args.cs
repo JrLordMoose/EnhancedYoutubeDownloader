@@ -10,13 +10,13 @@ internal sealed class Args
 {
     private static readonly HashSet<string> Flags =
     [
-        "audio-only", "subs", "sheet", "no-cache", "full", "first", "no-cookies", "no-gitignore", "help",
+        "audio-only", "subs", "sheet", "no-cache", "full", "first", "no-cookies", "no-gitignore", "help", "all",
     ];
 
     private static readonly HashSet<string> KeyWords =
     [
         "res", "fps", "start", "end", "frames", "out", "limit", "lang", "cookies", "browser", "cols",
-        "tile", "per-sheet", "max-frames",
+        "tile", "per-sheet", "max-frames", "older-than", "max",
     ];
 
     private readonly Dictionary<string, string> _options = new(StringComparer.OrdinalIgnoreCase);
@@ -53,7 +53,7 @@ internal sealed class Args
                 _options[a[..e]] = a[(e + 1)..];
                 continue;
             }
-            if (Flags.Contains(a) && a is not "first" and not "help")
+            if (Flags.Contains(a) && a is not "first" and not "help" and not "all")
             {
                 _flags.Add(a);
                 continue;

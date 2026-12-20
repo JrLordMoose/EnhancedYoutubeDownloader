@@ -31,7 +31,8 @@ internal static partial class Program
                       [--out DIR] [--full] [--no-cache] [--first]
           eyd frames  <video file> [--frames ...] [--sheet] [--start T] [--end T] [--out DIR]
           eyd transcript <url|words> [--lang en] [--start T] [--end T] [--out DIR]
-          eyd doctor | eyd cache
+          eyd update                                   update eyd's yt-dlp
+          eyd doctor | eyd cache | eyd cache clean [--older-than 30d] [--max 5GB] [--all]
 
         key=value words work too: eyd get <url> res=720 start=0:10 end=0:20 frames=keyframes sheet
         Sheet options: --cols 5 --tile 384 --per-sheet 30. Frames limit: --max-frames 1000.
@@ -59,7 +60,8 @@ internal static partial class Program
                 "frames" => await FramesAsync(a),
                 "transcript" or "subs" => await TranscriptAsync(a),
                 "doctor" => await DoctorAsync(a),
-                "cache" => CacheReport(),
+                "cache" => a.Input.Equals("clean", StringComparison.OrdinalIgnoreCase) ? CacheStore.Clean(a) : CacheStore.Report(),
+                "update" => await YtDlpTool.UpdateAsync(),
                 _ => throw new EydException($"Unknown command \"{a.Command}\". Run eyd help.", 2),
             };
             Console.WriteLine(result.ToJsonString(JsonOptions));
@@ -99,6 +101,7 @@ internal static partial class Program
             ["cached"] = new JsonArray(CachedMedia(cacheDir!).Select(f => (JsonNode)Path.GetFileName(f)!).ToArray()),
             ["infoFromCache"] = info["fromCache"]?.DeepClone(),
             ["url"] = url,
+            ["notes"] = AddToolNotes([]),
         };
     }
 
@@ -187,7 +190,7 @@ internal static partial class Program
                 ["clipStartsAtText"] = Media.Clock(start ?? 0),
             },
             ["media"] = ProbeJson(probe),
-            ["notes"] = Notes(probe, res, fps),
+            ["notes"] = Notes(probe, a.Get("res") is null ? null : res, fps),
             ["outDir"] = outDir,
             ["gitignore"] = gitignore,
             ["signIn"] = cookies.Kind,
@@ -199,6 +202,10 @@ internal static partial class Program
         if (a.Flag("subs"))
             result["transcript"] = await TranscriptJsonAsync(a, url!, cookies, cacheDir!, outDir, info, start, end, rangeTag);
 
+        AddToolNotes((JsonArray)result["notes"]!);
+        CacheStore.Touch(cacheDir!);
+        if (CacheStore.EnforceLimit(protect: cacheDir!) is { } cleanup)
+            result["cacheCleanup"] = cleanup;
         return result;
     }
 
@@ -243,41 +250,21 @@ internal static partial class Program
         ["eyd"] = typeof(Program).Assembly.GetName().Version?.ToString(3),
         ["tools"] = new JsonObject
         {
-            ["yt-dlp"] = new JsonObject { ["path"] = Tools.Find("yt-dlp"), ["version"] = await Tools.VersionAsync("yt-dlp", "--version") },
+            ["yt-dlp"] = new JsonObject
+            {
+                ["inUse"] = YtDlpTool.Chosen,
+                ["version"] = YtDlpTool.VersionOf(YtDlpTool.Chosen),
+                ["ageDays"] = YtDlpTool.AgeDays(),
+                ["ownCopy"] = File.Exists(YtDlpTool.OwnCopy) ? YtDlpTool.VersionOf(YtDlpTool.OwnCopy) : "missing",
+                ["note"] = "eyd uses the newer of its own copy and the installed app's. `eyd update` updates its own.",
+            },
             ["ffmpeg"] = new JsonObject { ["path"] = Tools.Find("ffmpeg"), ["version"] = await Tools.VersionAsync("ffmpeg", "-version") },
             ["ffprobe"] = new JsonObject { ["path"] = Tools.Find("ffprobe"), ["version"] = await Tools.VersionAsync("ffprobe", "-version") },
             ["qjs"] = new JsonObject { ["path"] = Tools.Find("qjs") },
         },
-        ["cacheDir"] = CacheRoot,
+        ["cacheDir"] = CacheStore.Root,
         ["signIn"] = CookieSource.Resolve(a).Kind,
     };
-
-    private static JsonObject CacheReport()
-    {
-        var videos = new JsonArray();
-        long total = 0;
-        if (Directory.Exists(CacheRoot))
-            foreach (var dir in Directory.GetDirectories(CacheRoot))
-            {
-                var files = Directory.GetFiles(dir);
-                var size = files.Sum(f => new FileInfo(f).Length);
-                total += size;
-                string? title = null;
-                var infoPath = Path.Combine(dir, "info.json");
-                if (File.Exists(infoPath))
-                    title = JsonNode.Parse(File.ReadAllText(infoPath))?["title"]?.GetValue<string>();
-                videos.Add(new JsonObject
-                {
-                    ["dir"] = dir, ["title"] = title, ["sizeMB"] = Math.Round(size / 1048576.0, 1),
-                    ["files"] = new JsonArray(files.Select(f => (JsonNode)Path.GetFileName(f)!).ToArray()),
-                });
-            }
-        return new JsonObject
-        {
-            ["status"] = "ok", ["cacheDir"] = CacheRoot, ["totalMB"] = Math.Round(total / 1048576.0, 1), ["videos"] = videos,
-            ["note"] = "Delete a folder here to free space; eyd downloads it again when needed.",
-        };
-    }
 
     // ---------- pieces ----------
 
@@ -389,25 +376,27 @@ internal static partial class Program
         var index = LoadIndex();
         if (!a.Flag("no-cache") && index.TryGetPropertyValue(url, out var known) && known?.GetValue<string>() is { } d)
         {
-            var infoPath = Path.Combine(CacheRoot, d, "info.json");
+            var infoPath = Path.Combine(CacheStore.Root, d, "info.json");
             if (File.Exists(infoPath) && JsonNode.Parse(File.ReadAllText(infoPath)) is JsonObject cached)
             {
                 cached["fromCache"] = true;
-                return (null, url, cached, Path.Combine(CacheRoot, d));
+                CacheStore.Touch(Path.Combine(CacheStore.Root, d));
+                return (null, url, cached, Path.Combine(CacheStore.Root, d));
             }
         }
 
         Console.Error.WriteLine("eyd: reading video details…");
         var info = await YtDlp.InfoAsync(url, cookies);
         var dirName = Slug($"{info["site"]?.GetValue<string>() ?? "web"}-{info["id"]?.GetValue<string>() ?? Guid.NewGuid().ToString("N")[..8]}", 80);
-        var cacheDir = Path.Combine(CacheRoot, dirName);
+        var cacheDir = Path.Combine(CacheStore.Root, dirName);
         Directory.CreateDirectory(cacheDir);
         File.WriteAllText(Path.Combine(cacheDir, "info.json"), info.ToJsonString(JsonOptions));
         index[url] = dirName;
         if (info["url"]?.GetValue<string>() is { } canonical)
             index[canonical] = dirName;
-        File.WriteAllText(IndexPath, index.ToJsonString(JsonOptions));
+        File.WriteAllText(CacheStore.IndexPath, index.ToJsonString(JsonOptions));
         info["fromCache"] = false;
+        CacheStore.Touch(cacheDir);
         return (null, url, info, cacheDir);
     }
 
@@ -490,19 +479,12 @@ internal static partial class Program
 
     // ---------- helpers ----------
 
-    private static string CacheRoot =>
-        Environment.GetEnvironmentVariable("EYD_CACHE") is { Length: > 0 } c
-            ? c
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".eyd", "cache");
-
-    private static string IndexPath => Path.Combine(CacheRoot, "index.json");
-
     private static JsonObject LoadIndex()
     {
-        Directory.CreateDirectory(CacheRoot);
+        Directory.CreateDirectory(CacheStore.Root);
         try
         {
-            return File.Exists(IndexPath) && JsonNode.Parse(File.ReadAllText(IndexPath)) is JsonObject o ? o : [];
+            return File.Exists(CacheStore.IndexPath) && JsonNode.Parse(File.ReadAllText(CacheStore.IndexPath)) is JsonObject o ? o : [];
         }
         catch (JsonException)
         {
@@ -558,6 +540,15 @@ internal static partial class Program
             notes.Add($"Asked for {f} fps; the best available was {p.Fps:0.###} fps.");
         if (p.HasVideo && Math.Abs(p.Fps - p.AvgFps) > 0.01 && p.AvgFps > 0)
             notes.Add("Frame rate is variable (fps vs avgFps differ): count frames by index, not by time × fps.");
+        return notes;
+    }
+
+    /// <summary>yt-dlp notes: an automatic update during this run, or a copy older than 30 days.</summary>
+    private static JsonArray AddToolNotes(JsonArray notes)
+    {
+        YtDlpTool.AddAgeNote();
+        foreach (var n in YtDlpTool.Notes.Distinct())
+            notes.Add(n);
         return notes;
     }
 

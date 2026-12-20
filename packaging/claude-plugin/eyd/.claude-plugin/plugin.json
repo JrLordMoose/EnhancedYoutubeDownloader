@@ -1,6 +1,6 @@
 {
   "name": "eyd",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Enhanced YouTube Downloader (EYD) skill: download a video or a segment, extract keyframes / every frame / every Nth frame, make contact sheets labelled with frame numbers and times, get timestamped transcripts. Returns paths, fps (ffprobe), resolution and duration as JSON.",
   "author": {
     "name": "JrLordMoose"

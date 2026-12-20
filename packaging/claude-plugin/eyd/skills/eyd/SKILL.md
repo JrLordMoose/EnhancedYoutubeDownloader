@@ -67,7 +67,12 @@ Commands:
 - `eyd search "<words>" --limit 5`: top matches.
 - `eyd transcript <url> [lang=en] [start=… end=…]`: transcript only (find "the part where…").
 - `eyd frames <local file> [frames=… sheet start=… end=…]`: frames from a file already on disk.
-- `eyd doctor`: which tools it found; `eyd cache`: what is cached.
+- `eyd update`: update eyd's yt-dlp (`yt-dlp -U`). eyd always uses the newer of its own copy and
+  the installed app's.
+- `eyd doctor`: which tools it uses and how old yt-dlp is.
+- `eyd cache`: what is cached, total against the limit. `eyd cache clean --older-than 30d` /
+  `--max 5GB` / `--all` removes cached videos (only `~/.eyd/cache`, never `_downloads/`). Run
+  `clean` only when the user asks.
 
 ## 3. Names and topics
 
@@ -102,6 +107,10 @@ Transcript: <transcript.txt> (<transcript.segments> lines)
   means: set up sign-in in the app (Settings > Advanced > Authentication) or pass `--browser
   firefox`. Never ask for passwords.
 - Another skill can read `frames.json` (paths, index, time, fps) directly.
+- If a download fails the way an outdated yt-dlp does, eyd updates yt-dlp once and retries by
+  itself; `notes` says so. A note that yt-dlp is old means: suggest `eyd update`.
+- `cacheCleanup` in the result means eyd trimmed the cache to its limit (default 10 GB, longest
+  unused first, never the video just used). Mention it in one line.
 
 ## 5. First run in a project (per-project setup)
 

@@ -49,7 +49,10 @@ eyd get     <url|words> [res=1080] [fps=60] [start=1:20] [end=1:45]
             [out=DIR] [--full] [--no-cache] [--first]
 eyd frames  <video file> [frames=…] [sheet] [start=…] [end=…] [out=DIR]
 eyd transcript <url|words> [lang=en] [start=…] [end=…] [out=DIR]
-eyd doctor | eyd cache
+eyd update                                       update eyd's own yt-dlp (yt-dlp -U)
+eyd doctor                                       tools in use, yt-dlp version and age
+eyd cache                                        what's cached, total vs the limit
+eyd cache clean [--older-than 30d] [--max 5GB] [--all]
 ```
 
 `--key value` and `key=value` both work. Exit codes: 0 ok, 1 error, 2 bad arguments,
@@ -73,8 +76,29 @@ eyd doctor | eyd cache
 | What | Where |
 |---|---|
 | Results | `./_downloads/eyd/<title>_<id>/` in the folder you run from. `_downloads/` is added to that repository's .gitignore. `out=` overrides (then .gitignore is left alone) |
-| Cache | `~/.eyd/cache/<site>-<id>/` (`EYD_CACHE` overrides). `info.json`, full videos, segments, subtitles. `eyd cache` lists it; delete a folder to free space |
+| Cache | `~/.eyd/cache/<site>-<id>/` (`EYD_CACHE` overrides). `info.json`, full videos, segments, subtitles. Limit 10 GB (see Cache size) |
 | Tools | next to `eyd.exe`, else the installed app (`%LOCALAPPDATA%\Programs\Enhanced YouTube Downloader`), else PATH (`EYD_TOOLS_DIR` overrides) |
+
+## yt-dlp updates
+
+- eyd uses the **newer** of its own yt-dlp (`~/.eyd/bin`) and the installed app's (the app keeps
+  its copy up to date). Versions are cached in `~/.eyd/tool-versions.json`, so this costs nothing
+  per run. `EYD_TOOLS_DIR` overrides the choice.
+- `eyd update` runs `yt-dlp -U` on eyd's own copy and prints the old and new versions.
+- When yt-dlp is more than 30 days old, `notes` says so.
+- When a download fails the way an outdated yt-dlp does (YouTube changed something: nsig /
+  signature / "Unable to extract" / 403 / format not available), eyd updates its copy **once**
+  and tries again, and says so in `notes`. Sign-in errors never trigger this.
+
+## Cache size
+
+- After each `get`, if `~/.eyd/cache` is over its limit (default **10 GB**, `EYD_CACHE_MAX=5GB`,
+  `0` = no limit), eyd deletes whole cached videos, longest unused first, and never the one the
+  command just used. The result then has a `cacheCleanup` entry.
+- Each use stamps `last-used.txt` in the video's cache folder.
+- `eyd cache clean --older-than 30d` / `--max 5GB` / `--all` cleans by hand and prints what it
+  removed. Only `~/.eyd/cache` is ever touched, never `_downloads/` (those results are yours).
+  Deleting from the cache only means a re-download later.
 
 ## Sign-in
 
@@ -90,4 +114,6 @@ reference). Downloaded videos and frames are never committed or uploaded.
 ## Not built yet
 
 - Scene-change frames (`frames=scenes`) and a HealthCheck case for eyd (next round).
+- The automatic update-and-retry has not been seen on a real failure yet (it needs YouTube to break
+  an older yt-dlp); the error patterns it reacts to are in `YtDlpTool.cs`.
 - An MCP server / remote version for cloud sessions.

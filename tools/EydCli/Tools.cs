@@ -34,7 +34,7 @@ internal static class Tools
         Find(tool) ?? throw new EydException(
             $"{tool} was not found. Run tools/EydCli/install.ps1, install the app, or set EYD_TOOLS_DIR.");
 
-    public static string YtDlp => Require("yt-dlp");
+    public static string YtDlp => YtDlpTool.Chosen;
     public static string Ffmpeg => Require("ffmpeg");
     public static string Ffprobe => Require("ffprobe");
 

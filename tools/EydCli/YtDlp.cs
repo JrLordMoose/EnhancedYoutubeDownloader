@@ -29,7 +29,7 @@ internal static class YtDlp
 
     public static async Task<List<SearchHit>> SearchAsync(string query, int limit)
     {
-        var r = await Tools.RunAsync(Tools.YtDlp,
+        var r = await RunAsync(
             ["--flat-playlist", "-J", "--no-warnings", $"ytsearch{Math.Clamp(limit, 1, 20)}:{query}"]);
         Check(r, "Search failed");
         using var doc = JsonDocument.Parse(r.StdOut);
@@ -52,7 +52,7 @@ internal static class YtDlp
     {
         var args = Common(cookies);
         args.AddRange(["-J", url]);
-        var r = await Tools.RunAsync(Tools.YtDlp, args, cookies.Secrets);
+        var r = await RunAsync(args, cookies.Secrets);
         Check(r, "Could not read the video");
         using var doc = JsonDocument.Parse(r.StdOut);
         var e = doc.RootElement;
@@ -123,7 +123,7 @@ internal static class YtDlp
         args.AddRange(["--no-part", "--no-mtime", "-o", outBase + ".%(ext)s", "--print", "after_move:filepath", url]);
 
         Console.Error.WriteLine("eyd: downloading…");
-        var result = await Tools.RunAsync(Tools.YtDlp, args, cookies.Secrets);
+        var result = await RunAsync(args, cookies.Secrets);
         Check(result, "Download failed");
         var path = result.StdOut.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).LastOrDefault();
         if (path is null || !File.Exists(path))
@@ -140,7 +140,7 @@ internal static class YtDlp
             "--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", $"{lang},{lang}-orig,{lang}.*",
             "--sub-format", "vtt/best", "--convert-subs", "vtt", "-o", outBase + ".%(ext)s", url,
         ]);
-        var r = await Tools.RunAsync(Tools.YtDlp, args, cookies.Secrets);
+        var r = await RunAsync(args, cookies.Secrets);
         Check(r, "Could not get subtitles");
         var dir = Path.GetDirectoryName(outBase)!;
         var name = Path.GetFileName(outBase);
@@ -148,6 +148,31 @@ internal static class YtDlp
             .OrderBy(f => Path.GetFileName(f).Contains("-orig", StringComparison.Ordinal) ? 1 : 0)
             .ThenBy(f => f.Length)
             .FirstOrDefault();
+    }
+
+    private static bool _updatedThisRun;
+
+    /// <summary>
+    /// Runs yt-dlp. If it fails the way an outdated yt-dlp does ("YouTube changed something"),
+    /// updates eyd's copy once and tries again.
+    /// </summary>
+    private static async Task<Tools.Result> RunAsync(IEnumerable<string> args, IEnumerable<string>? secrets = null)
+    {
+        var list = args.ToList();
+        var r = await Tools.RunAsync(Tools.YtDlp, list, secrets);
+        if (r.ExitCode == 0 || _updatedThisRun || !YtDlpTool.LooksOutdated(r.StdErr) || !File.Exists(YtDlpTool.OwnCopy))
+            return r;
+
+        _updatedThisRun = true;
+        var update = await YtDlpTool.UpdateAsync();
+        if (update["updated"]?.GetValue<bool>() != true)
+        {
+            YtDlpTool.Notes.Add($"yt-dlp failed in a way an update usually fixes, but {update["after"]} is already the newest.");
+            return r;
+        }
+        YtDlpTool.Notes.Add($"yt-dlp failed, so eyd updated it ({update["before"]} → {update["after"]}) and tried again.");
+        Console.Error.WriteLine("eyd: yt-dlp updated, trying again…");
+        return await Tools.RunAsync(Tools.YtDlp, list, secrets);
     }
 
     private static void Check(Tools.Result r, string what)
