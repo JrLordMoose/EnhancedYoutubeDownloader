@@ -1,6 +1,6 @@
 # Context Learning Index
 
-**Last Updated**: 2026-12-14 · **Total**: 16 · **Critical**: 7
+**Last Updated**: 2026-12-19 · **Total**: 17 · **Critical**: 7
 
 ---
 
@@ -23,6 +23,7 @@
 
 | Date | Title | Category | Key Takeaway |
 |---|---|---|---|
+| 2026-12-19 | [Building eyd: yt-dlp Format Sort, Frame Budgets, Plugin Install Paths](December%202026/2026-12-19_Context_Session_48.md) | api/build/process | `-S` res/fps before codec; check frame budget before downloading; SkiaSharp 2.88 API; relative path for `claude plugin marketplace add`; never name a file claude.md on Windows. |
 | 2026-12-14 | [yt-dlp Silent Failures (Progress, Subtitles) and Repo Hygiene Traps](December%202026/2026-12-14_Context_Session_47.md) | api/build/process | See Critical. Embedded MP4 subtitles show in VLC, not the built-in Windows player (open). |
 | 2026-12-12 | [Cloud Scheduled Tasks: connectors, public repo, state](December%202026/2026-12-12_Context_Session_46.md) | process | Name connectors explicitly; IDs in prompts not the public repo; state in ledger State tab; yt-dlp.exe is in git. Addendum: release helper must write the blog post; never name the current version as a "starting with" version. |
 | 2026-12-11 | [Web App Failures Are Server-Side Blocks](December%202026/2026-12-11_Context_Session_45.md) | api | Read `fly logs` and test the URL from the server (`fly ssh console`); TikTok sensitive posts need a signed-in adult; never route via ssstik/app API or accept cookies on the web; null vcodec = video. |
