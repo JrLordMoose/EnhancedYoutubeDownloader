@@ -34,3 +34,7 @@ services:
       # 0.1 CPU: YouTube's JavaScript check alone can take over a minute.
       - key: Downloader__InfoTimeoutSeconds
         value: "150"
+      # cookies.txt (base64) of a THROWAWAY YouTube account, age NOT verified (so no age-restricted videos).
+      # Set in the Render dashboard only; never in the repo. Helps when YouTube blocks the shared server.
+      - key: Downloader__CookiesBase64
+        sync: false

@@ -30,8 +30,8 @@ public sealed class WebDownloaderOptions
     /// <summary>
     /// The same cookies.txt, base64-encoded, for hosts that only take secrets as environment
     /// variables (Fly.io: <c>fly secrets set Downloader__CookiesBase64=...</c>). Used when
-    /// <see cref="CookiesFile"/> is empty. Deliberately left unset: the web app never uses
-    /// a sign-in (Terms v1.4, decision of 2026-12-11).
+    /// <see cref="CookiesFile"/> is empty. Since 2026-12-20 set on Render to a THROWAWAY account whose age
+    /// isn't verified (no age-restricted videos); never the visitor's sign-in (Terms v1.4 §4).
     /// </summary>
     public string? CookiesBase64 { get; set; }
 
