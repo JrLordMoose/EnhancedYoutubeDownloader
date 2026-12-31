@@ -518,8 +518,14 @@ public partial class SettingsViewModel : DialogViewModelBase
             TraceLog.Write("[SETTINGS] Reset All Settings confirmed. Resetting to defaults.");
 
             // Cogwheel resets every property to its default; keep the one-time migration flag
+            // and the terms acceptance (a settings reset is not a new agreement: without this,
+            // Linux/macOS users, who have no installer registry value, were asked again).
+            var acceptedTermsVersion = Settings.AcceptedTermsVersion;
+            var acceptedTermsAt = Settings.AcceptedTermsAt;
             Settings.Reset();
             Settings.AutoStartMigrationDone = true;
+            Settings.AcceptedTermsVersion = acceptedTermsVersion;
+            Settings.AcceptedTermsAt = acceptedTermsAt;
             Settings.Save();
             TraceLog.Write("[SETTINGS] Reset settings saved to disk.");
         }
