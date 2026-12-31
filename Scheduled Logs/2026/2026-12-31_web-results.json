@@ -1,0 +1,263 @@
+{
+  "baseUrl": "https://enhanced-youtube-downloader-web.onrender.com",
+  "checkedAt": "2026-12-31 14:13",
+  "total": 16,
+  "pass": 0,
+  "limited": 0,
+  "problems": 16,
+  "results": [
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [youtube] jNQXAC9IVRw: Unable to download API page: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbid"
+      }
+    },
+    {
+      "id": "youtube-short",
+      "name": "YouTube Short",
+      "url": "https://www.youtube.com/shorts/tPEE9ZwTmy0",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [youtube] tPEE9ZwTmy0: Unable to download API page: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbid"
+      }
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@scout2015/video/6718335390845095173",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [TikTok] 6718335390845095173: Unable to download webpage: Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https://curl.se/libcurl/c/libcurl-errors.html first for more details. (caused by ProxyError('Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See ht"
+      }
+    },
+    {
+      "id": "twitter",
+      "name": "X / Twitter",
+      "url": "https://x.com/SpaceX/status/1732824684683784516",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [twitter] 1732824684683784516: Unable to download JSON metadata: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection faile"
+      }
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "url": "https://www.facebook.com/watch/?v=10153231379946729",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [facebook] 10153231379946729: Unable to download webpage: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection failed: 403 "
+      }
+    },
+    {
+      "id": "dailymotion",
+      "name": "Dailymotion",
+      "url": "https://www.dailymotion.com/video/x7tgad0",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [dailymotion] x7tgad0: Unable to download JSON metadata: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection failed: 403 F"
+      }
+    },
+    {
+      "id": "twitch-clip",
+      "name": "Twitch clip",
+      "url": "https://clips.twitch.tv/FaintLightGullWholeWheat",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [twitch:clips] FaintLightGullWholeWheat: Unable to download JSON metadata: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connec"
+      }
+    },
+    {
+      "id": "soundcloud",
+      "name": "SoundCloud",
+      "url": "https://soundcloud.com/forss/flickermood",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [soundcloud] Unable to download webpage: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent "
+      }
+    },
+    {
+      "id": "streamable",
+      "name": "Streamable",
+      "url": "https://streamable.com/dnd1",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [Streamable] dnd1: Unable to download JSON metadata: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbi"
+      }
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "url": "https://www.pinterest.com/pin/664281013778109217/",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [Pinterest] 664281013778109217: Unable to download JSON metadata: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection fail"
+      }
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "url": "https://bsky.app/profile/bsky.app/post/3l3vgf77uco2g",
+      "expected": "pass",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.2,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [Bluesky] 3l3vgf77uco2g: Unable to download JSON metadata: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection failed: 403"
+      }
+    },
+    {
+      "id": "instagram-post",
+      "name": "Instagram post",
+      "url": "https://www.instagram.com/p/aye83DjauH/",
+      "expected": "site-limited",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.0,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [Instagram] aye83DjauH: Unable to download webpage: Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https://curl.se/libcurl/c/libcurl-errors.html first for more details. (caused by ProxyError('Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https://"
+      }
+    },
+    {
+      "id": "instagram-reel",
+      "name": "Instagram reel",
+      "url": "https://www.instagram.com/reel/Chunk8-jurw/",
+      "expected": "site-limited",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.1,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [Instagram] Chunk8-jurw: Unable to download webpage: Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https://curl.se/libcurl/c/libcurl-errors.html first for more details. (caused by ProxyError('Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https:/"
+      }
+    },
+    {
+      "id": "bilibili",
+      "name": "Bilibili",
+      "url": "https://www.bilibili.com/video/BV1bK411W797",
+      "expected": "refused",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [BiliBili] 1bK411W797: Unable to download webpage: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidd"
+      }
+    },
+    {
+      "id": "rumble",
+      "name": "Rumble",
+      "url": "https://rumble.com/vdmum1-moose-the-dog-helps-girls-dig-a-snow-fort.html",
+      "expected": "refused",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": {
+        "ok": false,
+        "error": "ERROR: [Rumble] vdmum1-moose-the-dog-helps-girls-dig-a-snow-fort.html: Unable to download webpage: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')) (caused by ProxyError(\"('Unable to connect to proxy', OSErr"
+      }
+    },
+    {
+      "id": "tiktok-sensitive",
+      "name": "Sensitive post (sign-in gate)",
+      "url": "https://www.tiktok.com/t/ZPFdnb36g/",
+      "expected": "gated",
+      "verdict": "DOWN",
+      "http": 0,
+      "note": "server unreachable",
+      "seconds": 0.3,
+      "title": null,
+      "hasVideo": null,
+      "local": null
+    }
+  ]
+}
