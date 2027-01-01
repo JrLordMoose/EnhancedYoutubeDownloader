@@ -10,8 +10,8 @@
 | **App version tested** | v0.5.3 (commit `be76ea4`) |
 | **yt-dlp** | bundled 2026.11.23, latest 2026.12.12: **update pending** (not verified, see section 2) |
 | **Cookies file** | none (cloud, by design) |
-| **Pushed to GitHub?** | No: GitHub refused every push from this session (403, "Claude doesn't have GitHub access"). This file was committed locally only and is delivered by email |
-| **Release** | none |
+| **Pushed to GitHub?** | Log only, on 2027-01-01 after the owner restored GitHub access (pushes on 12-31 were refused with 403) |
+| **Release** | none. Fix ready on `fix/2026-12-31`, awaiting approval as v0.5.4 |
 | **Session log** | none (no code reached main) |
 
 ## 1. Build & tests
@@ -61,16 +61,16 @@ Not checked: the cloud proxy also refuses `enhanced-youtube-downloader-web.onren
 
 ## 5. Fixes made
 - **Reset All keeps the terms acceptance.** `src/Desktop/ViewModels/Dialogs/SettingsViewModel.cs`: save `AcceptedTermsVersion` / `AcceptedTermsAt` before `Settings.Reset()` and put them back, like `AutoStartMigrationDone`. Verified: build 0 errors (same 13 Linux-only warnings), 200/200 tests. No unit test added (the test project doesn't reference Desktop). Not update code, so no pseudo-update test is needed.
-- Committed locally as `d9256f36` on `fix/2026-12-31`, but **the push was refused** (GitHub 403), so no `pendingDeploy` was recorded and no approval was requested. The 9-line diff is in the email for the owner to apply on the PC.
+- The push was refused on 12-31 (GitHub 403). The owner pushed the identical change to `fix/2026-12-31` (`43c882e`) and restored access; on 2027-01-01 `pendingDeploy` was set to v0.5.4 and the approval email was sent.
 
 ## 6. Site-side limits (not app bugs)
 None seen: every site was blocked by the cloud network before reaching it.
 
 ## 7. Action needed from you
-1. **Restore Claude's GitHub write access** for JrLordMoose/EnhancedYoutubeDownloader (install/re-link the Claude GitHub App). Until then the cloud tasks can't push logs or fix branches.
+1. ~~Restore Claude's GitHub write access~~ Done 2027-01-01. **Approve v0.5.4** (reply to the approval email or say deploy in Claude).
 2. **Allow the video sites in the cloud environment's network settings** (or run the check on the PC): `dotnet run -c Release --project tools/HealthCheck -- --out <folder>` and `python tools/HealthCheck/web_check.py --out <folder>`. Also allow `builds.dotnet.microsoft.com` so the .NET 9 SDK installs.
 3. **Update the bundled yt-dlp** to 2026.12.12 on the PC after the harness passes with it (ships as a patch release).
-4. Apply the Reset All terms fix (diff in the email), and decide whether `IsAutoUpdateEnabled` gets a toggle or gets removed.
+4. Decide whether `IsAutoUpdateEnabled` gets a toggle or gets removed.
 5. Check the web app yourself (https://enhanced-youtube-downloader-web.onrender.com/), since it couldn't be reached from here.
 
 ## 8. Ideas for future development
